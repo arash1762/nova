@@ -203,4 +203,66 @@
  if(token){loadAll().then(showApp).catch(e=>{if(e.status===401){token="";localStorage.removeItem(KEY)}loginView("نشست معتبر نیست یا ارتباط برقرار نشد. "+e.message)})}else loginView();
 })();
 </script>
+
+<!-- NOVA_POSTHOG_BRIDGE: privacy-first server-side analytics -->
+<script>
+(function () {
+  const endpoint = "https://arash-ai-os.arash-tavakoli-arta-ba3.workers.dev/api/analytics";
+  const area = "service";
+  const page = "service.html";
+  let distinctId = "";
+  try {
+    distinctId = sessionStorage.getItem("nova_analytics_session") || "";
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(distinctId)) {
+      distinctId = crypto.randomUUID();
+      sessionStorage.setItem("nova_analytics_session", distinctId);
+    }
+  } catch (_) { distinctId = crypto.randomUUID(); }
+  function track(event, extra) {
+    try {
+      fetch(endpoint, {
+        method: "POST",
+        mode: "cors",
+        keepalive: true,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          event: event,
+          distinct_id: distinctId,
+          properties: Object.assign({ app_area: area, page: page }, extra || {})
+        })
+      }).catch(function () {});
+    } catch (_) {}
+  }
+  window.NOVAAnalytics = { track: track };
+  const events = {
+    "/api/dashboard/login": "nova_login_succeeded",
+    "/api/workshop/login": "nova_login_succeeded",
+    "/api/dashboard/service-records": "nova_service_record_created",
+    "/api/workshop/service-records": "nova_workshop_service_created",
+    "/api/workshop/customers": "nova_customer_created",
+    "/api/workshop/invoices": "nova_invoice_created",
+    "/api/workshop/payments": "nova_payment_created",
+    "/api/workshop/inventory/movement": "nova_inventory_movement_created",
+    "/api/workshop/expenses": "nova_expense_created"
+  };
+  const originalFetch = window.fetch.bind(window);
+  window.fetch = async function () {
+    const args = arguments;
+    const response = await originalFetch.apply(null, args);
+    try {
+      const requestUrl = typeof args[0] === "string" ? args[0] : args[0] && args[0].url;
+      const method = String((args[1] && args[1].method) || (args[0] && args[0].method) || "GET").toUpperCase();
+      const path = new URL(requestUrl, location.href).pathname;
+      if (method === "POST" && path !== "/api/analytics") {
+        if (response.ok && events[path]) track(events[path]);
+        else if (response.status >= 400 && response.status <= 599 && events[path]) {
+          track("nova_api_error", { status_code: response.status });
+        }
+      }
+    } catch (_) {}
+    return response;
+  };
+  track("nova_app_opened");
+})();
+</script>
 </body></html>
