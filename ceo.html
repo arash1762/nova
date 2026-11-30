@@ -45,7 +45,7 @@
   <div class="grid-projects" id="projectsGrid"></div>
  </section>
  <section id="approvals" class="section">
-  <div class="section-head"><div><h2>مرکز تأیید مدیرعامل</h2><p>هیچ اقدام بیرونی بدون اجازه صریح تو اجرا نمی‌شود.</p></div><button class="btn primary" id="newApprovalBtn">＋ درخواست جدید</button></div>
+  <div class="section-head"><div><h2>مرکز تأیید مدیرعامل</h2><p>درخواست‌ها ثبت و بررسی می‌شوند؛ اجرای بیرونی هنوز به اتصال ابزار و مجوز نهایی نیاز دارد.</p></div><button class="btn primary" id="newApprovalBtn">＋ درخواست جدید</button></div>
   <div id="approvalList" class="list"></div>
   <div id="approvalForm" class="card" style="padding:15px;margin-top:12px;display:none">
    <div class="section-head"><h2>ثبت درخواست برای بررسی</h2><button class="btn" id="cancelApprovalBtn">بستن</button></div>
@@ -57,10 +57,10 @@
     <div class="field full"><button class="btn primary" type="submit">ثبت در صف بررسی</button></div>
    </form>
   </div>
-  <div class="notice">تأیید در این نسخه فقط مجوز را ثبت می‌کند؛ اجرای خودکار عملیات به اتصال ابزار مربوط و مرحله تأیید نهایی جداگانه نیاز دارد.</div>
+  <div class="notice">نکته شفاف: این نسخه صف درخواست‌ها، تصمیم‌ها و سیاست‌های دسترسی را ذخیره می‌کند؛ هنوز دروازه اجرای ابزارهای بیرونی به این سیاست‌ها متصل نشده است. بنابراین تأیید اینجا به‌تنهایی هیچ پیام، خرید، انتشار یا تغییر بیرونی را اجرا نمی‌کند.</div>
  </section>
  <section id="permissions" class="section">
-  <div class="section-head"><div><h2>کنترل مجوزهای دستیار</h2><p>دسترسی هر پروژه مستقل است؛ عملیات حساس همیشه نیازمند تأیید می‌ماند.</p></div></div>
+  <div class="section-head"><div><h2>کنترل مجوزهای دستیار</h2><p>سیاست هر پروژه جدا ذخیره می‌شود؛ اتصال این سیاست‌ها به اجرای ابزارها در مرحله بعد تکمیل می‌شود.</p></div></div>
   <div id="permissionList" class="list"></div>
  </section>
  <section id="activity" class="section">
@@ -88,7 +88,7 @@ async function api(path,options){const headers={"Content-Type":"application/json
 function showLogin(message){$("app").classList.add("hidden");$("login").classList.remove("hidden");$("loginError").textContent=message||""}
 function showApp(){$("login").classList.add("hidden");$("app").classList.remove("hidden")}
 async function login(password){const r=await api("/api/dashboard/login",{method:"POST",body:{password}});token=r.token;localStorage.setItem(KEY,token);await load();showApp()}
-function renderProjects(projects){$("projectsGrid").innerHTML=(projects||[]).map(p=>'<article class="card project"><div class="project-top"><div class="symbol">'+esc(projectSymbols[p.id]||"•")+'</div><span class="status">متصل به هسته</span></div><h3>'+esc(p.name)+'</h3><p>'+esc(p.role)+'</p></article>').join("")}
+function renderProjects(projects){$("projectsGrid").innerHTML=(projects||[]).map(p=>'<article class="card project"><div class="project-top"><div class="symbol">'+esc(projectSymbols[p.id]||"•")+'</div><span class="status">در نقشه اکوسیستم</span></div><h3>'+esc(p.name)+'</h3><p>'+esc(p.role)+'</p></article>').join("")}
 function renderApprovals(items){const pending=(items||[]).filter(x=>x.status==="pending");$("approvalList").innerHTML=pending.length?pending.map(x=>'<article class="card approval"><div class="approval-top"><div><h3>'+esc(x.title)+'</h3><p>'+esc(x.details||"بدون توضیحات تکمیلی")+'</p></div><span class="status pending">منتظر تصمیم</span></div><div class="meta"><span>'+esc(projectNames[x.project]||x.project)+'</span><span>نوع: '+esc(x.action_type)+'</span><span>'+date(x.created_at)+'</span><span>درخواست‌کننده: '+(x.requested_by==="CEO"?"مدیرعامل":"دستیار")+'</span></div><div class="actions"><button class="btn good" data-decision="approve" data-id="'+esc(x.id)+'">تأیید مجوز</button><button class="btn danger" data-decision="reject" data-id="'+esc(x.id)+'">رد درخواست</button></div></article>').join(""):'<div class="empty">در حال حاضر درخواست منتظر تأیید نداری. عالیه؛ فعلاً همه‌چیز تحت کنترله.</div>'}
 function renderPermissions(items){const groups={};(items||[]).forEach(p=>(groups[p.project]||(groups[p.project]=[])).push(p));$("permissionList").innerHTML=Object.keys(projectNames).map(project=>'<article class="card permission perm-project"><h3>'+projectNames[project]+'</h3>'+((groups[project]||[]).map(p=>'<div class="perm-row"><div class="perm-label"><b>'+esc(labels[p.capability]||p.capability)+'</b><small>'+(p.requires_approval?'با تأیید مدیرعامل':'بدون تأیید جداگانه')+'</small></div><input class="switch" type="checkbox" data-project="'+project+'" data-capability="'+esc(p.capability)+'" '+(p.allowed?'checked':'')+' aria-label="'+esc(labels[p.capability]||p.capability)+'"></div>').join("")||'<p class="tiny">هنوز مجوزی تعریف نشده است.</p>')+'</article>').join("")}
 function renderActivity(items){$("activityList").innerHTML=(items||[]).length?items.map(x=>'<article class="card activity"><span class="dot"></span><div><b>'+esc(x.summary)+'</b><small>'+esc(projectNames[x.project]||x.project)+' · '+date(x.created_at)+'</small></div></article>').join(""):'<div class="empty">هنوز رویدادی ثبت نشده است.</div>'}
