@@ -89,7 +89,7 @@
  const view=["service","history","stats","review"].includes(requestedView)?requestedView:"service";
  const showView=()=>{
   const sections={service:document.getElementById("serviceForm"),history:document.getElementById("history"),stats:document.getElementById("stats"),market:document.getElementById("market")};
-  Object.entries(sections).forEach(([key,node])=>{if(!node)return;const visible=view==="stats"?(key==="stats"||key==="market"):view==="history"||view==="review"?key==="history":key==="service";node.style.display=visible?"block":"none"});
+  Object.entries(sections).forEach(([key,node])=>{if(!node)return;const visible=view==="stats"?(key==="stats"||key==="market"):view==="history"||view==="review"?key==="history":key==="service";node.style.display=visible?(key==="stats"?"grid":"block"):"none"});
   const review=view==="review";
   if(review){sections.history.style.display="block";sections.service.style.display="none";sections.stats.style.display="none";sections.market.style.display="none";}
   const titles={service:["ثبت سریع سرویس","اطلاعات خودرو و اقلام واقعاً مصرف‌شده را ثبت کن؛ تاریخ به‌صورت پیش‌فرض امروز است."],history:["سوابق سرویس‌ها","جست‌وجو و مرور سوابق ثبت‌شده."],stats:["آمار و تحلیل بازار","شاخص‌های عملکرد و الگوی مصرف روغن و فیلتر."],review:["بررسی داخلی داده‌ها","این بخش فقط برای مدیریت ARASH است."]};
