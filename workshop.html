@@ -69,6 +69,51 @@
 </form>
 </div>
 <div class="card"><h2>سوابق سرویس‌های این تعمیرگاه</h2><div id="serviceHistory" class="list"><div class="muted">در حال بارگذاری…</div></div></div>
+
+<div class="card">
+<h2>نمای کلی تعمیرگاه</h2>
+<div class="grid">
+<div><span class="muted">سوابق سرویس</span><h2 id="metricRecords">۰</h2></div>
+<div><span class="muted">مشتریان</span><h2 id="metricCustomers">۰</h2></div>
+<div><span class="muted">کالاهای انبار</span><h2 id="metricInventory">۰</h2></div>
+<div><span class="muted">نیازمند سفارش</span><h2 id="metricLowStock">۰</h2></div>
+</div></div>
+<div class="card"><h2>دفتر مشتریان</h2>
+<form id="customerForm"><div class="grid">
+<div class="field"><label for="newCustomerName">نام مشتری *</label><input id="newCustomerName" maxlength="120" required></div>
+<div class="field"><label for="newCustomerPhone">شماره تماس</label><input id="newCustomerPhone" maxlength="40" inputmode="tel"></div>
+<div class="field full"><label for="newCustomerVehicle">خودرو / توضیح</label><input id="newCustomerVehicle" maxlength="160"></div>
+</div><div class="actions"><button id="customerSaveBtn" type="submit">ثبت مشتری</button><span id="customerMessage" class="success"></span></div></form>
+<div id="customerList" class="list" style="margin-top:12px"></div></div>
+<div class="card"><h2>انبار هوشمند</h2>
+<form id="inventoryForm"><div class="grid">
+<div class="field"><label for="newItemName">نام کالا *</label><input id="newItemName" maxlength="140" required></div>
+<div class="field"><label for="newItemSku">کد کالا</label><input id="newItemSku" maxlength="60"></div>
+<div class="field"><label for="newItemCategory">دسته</label><input id="newItemCategory" maxlength="40" placeholder="روغن، فیلتر، قطعه"></div>
+<div class="field"><label for="newItemUnit">واحد</label><input id="newItemUnit" maxlength="20" value="عدد"></div>
+<div class="field"><label for="newItemMin">حداقل موجودی</label><input id="newItemMin" type="number" min="0" step="0.1" value="0"></div>
+<div class="field"><label for="newItemPrice">قیمت فروش (تومان)</label><input id="newItemPrice" inputmode="numeric" value="0"></div>
+</div><div class="actions"><button id="itemSaveBtn" type="submit">افزودن کالا</button><span id="itemMessage" class="success"></span></div></form>
+<div style="height:1px;background:var(--line);margin:18px 0"></div>
+<h2>ورود خرید / اصلاح موجودی</h2>
+<form id="movementForm"><div class="grid">
+<div class="field full"><label for="movementItem">انتخاب کالا</label><select id="movementItem" required><option value="">ابتدا کالا را انتخاب کن</option></select></div>
+<div class="field"><label for="movementType">نوع گردش</label><select id="movementType"><option value="purchase">خرید جدید</option><option value="adjustment_in">افزایش موجودی</option><option value="adjustment_out">کاهش موجودی</option></select></div>
+<div class="field"><label for="movementQty">تعداد / مقدار</label><input id="movementQty" type="number" min="0.01" step="0.01" required></div>
+<div class="field"><label for="movementCost">بهای خرید هر واحد (تومان)</label><input id="movementCost" inputmode="numeric" value="0"></div>
+</div><div class="actions"><button id="movementSaveBtn" type="submit">ثبت گردش انبار</button><span id="movementMessage" class="success"></span></div></form>
+<div id="inventoryList" class="list" style="margin-top:12px"></div>
+<p class="muted">بهای میانگین خرید برای هر کالا محاسبه می‌شود. کاهش موجودی بیش از مقدار واقعی مجاز نیست.</p></div>
+<div class="card"><h2>هزینه‌های تعمیرگاه</h2>
+<form id="expenseForm"><div class="grid">
+<div class="field"><label for="expenseTitle">عنوان هزینه *</label><input id="expenseTitle" maxlength="140" required></div>
+<div class="field"><label for="expenseCategory">دسته</label><input id="expenseCategory" maxlength="40" value="other"></div>
+<div class="field"><label for="expenseAmount">مبلغ (تومان) *</label><input id="expenseAmount" inputmode="numeric" required></div>
+<div class="field"><label for="expenseDate">تاریخ</label><input id="expenseDate" type="date" required></div>
+<div class="field"><label for="expenseMethod">روش پرداخت</label><select id="expenseMethod"><option value="cash">نقدی</option><option value="card">کارت</option><option value="transfer">انتقال</option><option value="other">سایر</option></select></div>
+<div class="field full"><label for="expenseNote">یادداشت</label><input id="expenseNote" maxlength="800"></div>
+</div><div class="actions"><button id="expenseSaveBtn" type="submit">ثبت هزینه</button><span id="expenseMessage" class="success"></span></div></form>
+<div id="expenseList" class="list" style="margin-top:12px"></div></div>
 <div class="card">
 <h2>مرحله بعدی NOVA</h2>
 <p class="muted">ثبت سرویس اختصاصی، پرونده مشتری، فاکتور، انبار و حساب دخل‌وخرج در حال اتصال به حساب مستقل هر تعمیرگاه است. تا پایان تست جداسازی اطلاعات، این بخش‌ها برای حساب‌های جدید فعال نشده‌اند.</p>
@@ -84,6 +129,7 @@ const API="https://arash-ai-os.arash-tavakoli-arta-ba3.workers.dev";
 const KEY="nova_workshop_session";
 const $=id=>document.getElementById(id);
 let token=localStorage.getItem(KEY)||"";
+function esc(v){return String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll(String.fromCharCode(34),"&quot;").replaceAll(String.fromCharCode(39),"&#39;")}
 async function api(path,options){
  const headers={"Content-Type":"application/json"};if(token)headers.Authorization="Bearer "+token;
  const res=await fetch(API+path,{method:options?.method||"GET",headers,body:options?.body?JSON.stringify(options.body):undefined,cache:"no-store"});
@@ -94,12 +140,17 @@ function showLogin(message){$("profileCard").classList.add("hidden");$("loginCar
 function showProfile(w){$("loginCard").classList.add("hidden");$("profileCard").classList.remove("hidden");$("welcome").textContent="خوش آمدی، "+w.name;$("shopName").value=w.name||"";$("city").value=w.city||"";$("phone").value=w.phone||"";$("accountUsername").value=w.username||"";$("plan").textContent="طرح: "+(w.plan||"آزمایشی")}
 function tehranToday(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tehran",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}
 function clearServiceForm(){$("serviceForm").reset();$("serviceDate").value=tehranToday()}
-function renderServiceHistory(records){$("serviceHistory").innerHTML=(records||[]).length?records.map(r=>'<article class="card" style="padding:12px;margin:0;background:#0b1524"><b>'+String(r.vehicle_make||"")+' '+String(r.vehicle_model||"")+'</b><div class="muted">'+String(r.service_date||"")+' · '+String(r.customer_name||"مشتری ثبت‌نشده")+' · '+String(r.engine_oil_brand||"بدون ثبت روغن")+' '+String(r.engine_oil_viscosity||"")+'</div><div class="muted">کیلومتر: '+(r.odometer_km??"—")+' · شماره: '+String(r.customer_phone||"—")+'</div></article>').join(""):'<div class="empty">هنوز سرویسی برای این تعمیرگاه ثبت نشده است.</div>'}
+function renderServiceHistory(records){$("serviceHistory").innerHTML=(records||[]).length?records.map(r=>'<article class="card" style="padding:12px;margin:0;background:#0b1524"><b>'+esc(r.vehicle_make)+' '+esc(r.vehicle_model)+'</b><div class="muted">'+esc(r.service_date)+' · '+esc(r.customer_name||"مشتری ثبت‌نشده")+' · '+esc(r.engine_oil_brand||"بدون ثبت روغن")+' '+esc(r.engine_oil_viscosity)+'</div><div class="muted">کیلومتر: '+esc(r.odometer_km??"—")+' · شماره: '+esc(r.customer_phone||"—")+'</div></article>').join(""):'<div class="empty">هنوز سرویسی برای این تعمیرگاه ثبت نشده است.</div>'}
 async function loadServiceHistory(){const r=await api("/api/workshop/service-records");renderServiceHistory(r.records)}
-async function loadProfile(){const r=await api("/api/workshop/me");showProfile(r.workshop);clearServiceForm();await loadServiceHistory()}
+async function loadProfile(){const r=await api("/api/workshop/me");showProfile(r.workshop);clearServiceForm();$("expenseDate").value=tehranToday();await loadOperations()}
+async function loadOperations(){const [dash,records,customers,inventory,expenses]=await Promise.all([api("/api/workshop/dashboard"),api("/api/workshop/service-records"),api("/api/workshop/customers"),api("/api/workshop/inventory"),api("/api/workshop/expenses")]);$("metricRecords").textContent=dash.summary.service_records;$("metricCustomers").textContent=dash.summary.customers;$("metricInventory").textContent=dash.summary.inventory_items;$("metricLowStock").textContent=dash.summary.low_stock;renderServiceHistory(records.records);$("customerList").innerHTML=customers.customers.length?customers.customers.map(x=>'<article class="card" style="padding:10px;margin:0;background:#0b1524"><b>'+esc(x.name)+'</b><div class="muted">'+esc(x.phone||"بدون شماره")+' · '+esc(x.vehicle_note||"خودرو ثبت نشده")+'</div></article>').join(""):'<div class="empty">هنوز مشتری ثبت نشده است.</div>';$("inventoryList").innerHTML=inventory.items.length?inventory.items.map(x=>'<article class="card" style="padding:10px;margin:0;background:#0b1524"><b>'+esc(x.name)+'</b><div class="muted">موجودی: '+esc(x.quantity)+' '+esc(x.unit)+' · میانگین خرید: '+esc(x.average_cost_toman)+' تومان · فروش: '+esc(x.sale_price_toman)+' تومان · حداقل: '+esc(x.min_quantity)+'</div></article>').join(""):'<div class="empty">هنوز کالایی در انبار ثبت نشده است.</div>';$("movementItem").innerHTML='<option value="">انتخاب کالا</option>'+inventory.items.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+' · موجودی '+esc(x.quantity)+'</option>').join("");$("expenseList").innerHTML=expenses.expenses.length?expenses.expenses.slice(0,30).map(x=>'<article class="card" style="padding:10px;margin:0;background:#0b1524"><b>'+esc(x.title)+'</b><div class="muted">'+esc(x.expense_date)+' · '+Number(x.amount_toman).toLocaleString("fa-IR")+' تومان · '+esc(x.category)+'</div></article>').join(""):'<div class="empty">هنوز هزینه‌ای ثبت نشده است.</div>'}
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginBtn").disabled=true;$("loginMessage").textContent="";try{const r=await api("/api/workshop/login",{method:"POST",body:{username:$("username").value.trim(),password:$("password").value}});token=r.token;localStorage.setItem(KEY,token);showProfile(r.workshop)}catch(err){$("loginMessage").textContent=err.message}finally{$("loginBtn").disabled=false}});
 $("profileForm").addEventListener("submit",async e=>{e.preventDefault();$("saveBtn").disabled=true;$("profileMessage").textContent="";try{const r=await api("/api/workshop/profile",{method:"POST",body:{name:$("shopName").value.trim(),city:$("city").value.trim(),phone:$("phone").value.trim()}});showProfile(r.workshop);$("profileMessage").textContent="تنظیمات تعمیرگاه ذخیره شد."}catch(err){$("profileMessage").textContent=err.message}finally{$("saveBtn").disabled=false}});
 $("serviceForm").addEventListener("submit",async e=>{e.preventDefault();$("serviceSaveBtn").disabled=true;$("serviceMessage").textContent="";try{const body={customer_name:$("customerName").value.trim(),customer_phone:$("customerPhone").value.trim(),vehicle_make:$("vehicleMake").value.trim(),vehicle_model:$("vehicleModel").value.trim(),vehicle_year:$("vehicleYear").value.trim(),vehicle_trim:$("vehicleTrim").value.trim(),odometer_km:$("odometer").value.trim(),service_date:$("serviceDate").value,engine_oil_brand:$("oilBrand").value.trim(),engine_oil_product:$("oilProduct").value.trim(),engine_oil_viscosity:$("oilViscosity").value.trim(),engine_oil_spec:$("oilSpec").value.trim(),engine_oil_liters:$("oilLiters").value,oil_filter_brand:$("oilFilter").value.trim(),air_filter_brand:$("airFilter").value.trim(),cabin_filter_brand:$("cabinFilter").value.trim(),gearbox_oil_brand:$("gearBrand").value.trim(),gearbox_oil_product:$("gearProduct").value.trim(),gearbox_oil_viscosity:$("gearViscosity").value.trim(),gearbox_oil_liters:$("gearLiters").value,notes:$("serviceNotes").value.trim()};await api("/api/workshop/service-records",{method:"POST",body});$("serviceMessage").textContent="سرویس با موفقیت ثبت شد.";clearServiceForm();await loadServiceHistory()}catch(err){$("serviceMessage").textContent=err.message}finally{$("serviceSaveBtn").disabled=false}});
+$("customerForm").addEventListener("submit",async e=>{e.preventDefault();$("customerSaveBtn").disabled=true;$("customerMessage").textContent="";try{await api("/api/workshop/customers",{method:"POST",body:{name:$("newCustomerName").value.trim(),phone:$("newCustomerPhone").value.trim(),vehicle_note:$("newCustomerVehicle").value.trim()}});$("customerForm").reset();$("customerMessage").textContent="مشتری ثبت شد.";await loadOperations()}catch(err){$("customerMessage").textContent=err.message}finally{$("customerSaveBtn").disabled=false}});
+$("inventoryForm").addEventListener("submit",async e=>{e.preventDefault();$("itemSaveBtn").disabled=true;$("itemMessage").textContent="";try{await api("/api/workshop/inventory",{method:"POST",body:{name:$("newItemName").value.trim(),sku:$("newItemSku").value.trim(),category:$("newItemCategory").value.trim(),unit:$("newItemUnit").value.trim(),min_quantity:$("newItemMin").value,sale_price_toman:Number($("newItemPrice").value.replace(/[^0-9]/g,"")||0)}});$("inventoryForm").reset();$("newItemUnit").value="عدد";$("newItemMin").value="0";$("newItemPrice").value="0";$("itemMessage").textContent="کالا به انبار اضافه شد.";await loadOperations()}catch(err){$("itemMessage").textContent=err.message}finally{$("itemSaveBtn").disabled=false}});
+$("movementForm").addEventListener("submit",async e=>{e.preventDefault();$("movementSaveBtn").disabled=true;$("movementMessage").textContent="";try{await api("/api/workshop/inventory/movement",{method:"POST",body:{item_id:$("movementItem").value,movement_type:$("movementType").value,quantity:$("movementQty").value,unit_cost_toman:Number($("movementCost").value.replace(/[^0-9]/g,"")||0)}});$("movementForm").reset();$("movementMessage").textContent="گردش انبار ثبت شد.";await loadOperations()}catch(err){$("movementMessage").textContent=err.message}finally{$("movementSaveBtn").disabled=false}});
+$("expenseForm").addEventListener("submit",async e=>{e.preventDefault();$("expenseSaveBtn").disabled=true;$("expenseMessage").textContent="";try{await api("/api/workshop/expenses",{method:"POST",body:{title:$("expenseTitle").value.trim(),category:$("expenseCategory").value.trim(),amount_toman:Number($("expenseAmount").value.replace(/[^0-9]/g,"")),expense_date:$("expenseDate").value,method:$("expenseMethod").value,note:$("expenseNote").value.trim()}});$("expenseForm").reset();$("expenseDate").value=tehranToday();$("expenseCategory").value="other";$("expenseMessage").textContent="هزینه ثبت شد.";await loadOperations()}catch(err){$("expenseMessage").textContent=err.message}finally{$("expenseSaveBtn").disabled=false}});
 $("logoutBtn").addEventListener("click",()=>{token="";localStorage.removeItem(KEY);showLogin("از حساب خارج شدی.")});
 if(token){loadProfile().catch(err=>{token="";localStorage.removeItem(KEY);showLogin(err.message)})}
 })();
