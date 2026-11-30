@@ -22,6 +22,7 @@
   <div class="metric"><span class="small">سرویس‌های ثبت‌شده شما</span><b id="countRecords">۰</b></div>
   <div class="metric"><span class="small">خودروهای تأییدشده در کاتالوگ</span><b id="countVehicles">۰</b></div>
   <div class="metric"><span class="small">داده‌های مجاز تحلیل بازار</span><b id="countConsented">۰</b></div>
+  <div class="metric"><span class="small">در انتظار بررسی شما</span><b id="countPending">۰</b></div>
   <div class="metric"><span class="small">حداقل نمونه برای گزارش منطقه</span><b>۵</b></div>
  </section>
  <section class="card" id="serviceForm">
@@ -49,11 +50,8 @@
     <div class="field"><label>استاندارد روغن</label><input id="oilSpec" placeholder="API / ACEA / OEM"></div>
     <div class="field"><label>حجم مصرف‌شده (لیتر)</label><input id="oilLiters" type="number" min="0" step="0.1" placeholder="مثلاً ۳.۷"></div>
     <div class="field"><label>فیلتر روغن؛ برند</label><input id="oilFilterBrand" placeholder="برند"></div>
-    <div class="field"><label>کد فیلتر روغن</label><input id="oilFilterCode" placeholder="کد قطعه"></div>
     <div class="field"><label>فیلتر هوا؛ برند</label><input id="airFilterBrand" placeholder="برند"></div>
-    <div class="field"><label>کد فیلتر هوا</label><input id="airFilterCode" placeholder="کد قطعه"></div>
     <div class="field"><label>فیلتر کابین؛ برند</label><input id="cabinFilterBrand" placeholder="برند"></div>
-    <div class="field"><label>کد فیلتر کابین</label><input id="cabinFilterCode" placeholder="کد قطعه"></div>
     <div class="field"><label>روغن گیربکس؛ برند</label><input id="gearBrand" placeholder="برند"></div>
     <div class="field"><label>مدل / نوع روغن گیربکس</label><input id="gearProduct" placeholder="ATF / CVT / MTF…"></div>
     <div class="field"><label>گرانروی / استاندارد گیربکس</label><input id="gearViscosity" placeholder="مشخصات درج‌شده روی محصول"></div>
@@ -62,16 +60,18 @@
     <div class="field"><label>روغن پیشنهادی NOVA؛ گرانروی</label><input id="recommendedViscosity" placeholder="پیشنهاد فنی تأییدشده"></div>
     <div class="field wide"><label>یادداشت سرویس</label><textarea id="notes" placeholder="موارد مهم، نشتی، وضعیت فیلتر و…"></textarea></div>
    </div>
-   <label class="check"><input id="analyticsConsent" type="checkbox"><span>اجازه می‌دهم اطلاعات غیرشخصی این سرویس (خودرو، روغن، فیلتر و منطقه) به‌صورت تجمیعی و بدون نام یا شماره مشتری برای تحلیل تقاضای بازار استفاده شود.</span></label>
+   <label class="check"><input id="analyticsConsent" type="checkbox"><span>اجازه می‌دهم اطلاعات غیرشخصی این سرویس، پس از تأیید صحت ثبت، به‌صورت تجمیعی و بدون نام یا شماره مشتری برای تحلیل آماری بازار استفاده شود.</span></label>
+   <label class="check"><input id="marketingConsent" type="checkbox"><span>به‌طور جداگانه اجازه می‌دهم نتایج تجمیعی و ناشناس برای تحلیل تجاری و طراحی کمپین‌های تبلیغاتی برندهای روغن و فیلتر استفاده شود؛ اطلاعات خام و مشخصات تماس مشتری در اختیار برندها قرار نمی‌گیرد.</span></label>
    <div class="actions"><button id="saveBtn">ثبت سرویس</button><span class="small">نام و شماره مشتری در گزارش بازار نمایش داده نمی‌شود.</span></div>
   </form>
  </section>
  <section class="card" id="market">
   <div class="section"><div><h2>تحلیل تقاضای بازار</h2><div class="sub">مصرف واقعی روغن، فیلتر و خودرو به تفکیک منطقه</div></div><button id="refreshBtn" type="button">به‌روزرسانی</button></div>
-  <div class="hint">برای جلوگیری از شناسایی افراد، هر گروه منطقه‌ای فقط وقتی نمایش داده می‌شود که حداقل ۵ سرویسِ دارای اجازه ثبت شده باشد. در شروع ممکن است هنوز داده کافی وجود نداشته باشد.</div>
+  <div class="hint">برای جلوگیری از شناسایی افراد، هر گروه منطقه‌ای فقط وقتی نمایش داده می‌شود که حداقل ۵ سرویسِ تأییدشده و دارای رضایت ثبت شده باشد. در شروع ممکن است هنوز داده کافی وجود نداشته باشد.</div>
   <div class="section"><h2>روغن‌های موتور</h2></div><div id="oilStats" class="list"></div>
   <div class="section"><h2>فیلترهای روغن</h2></div><div id="oilFilterStats" class="list"></div>
   <div class="section"><h2>فیلترهای هوا</h2></div><div id="airFilterStats" class="list"></div>
+  <div class="section"><h2>فیلترهای کابین</h2></div><div id="cabinFilterStats" class="list"></div>
   <div class="section"><h2>خودروهای پرتکرار</h2></div><div id="vehicleStats" class="list"></div>
   <div class="section"><h2>حجم داده به تفکیک منطقه</h2></div><div id="regionStats" class="list"></div>
  </section>
@@ -117,15 +117,13 @@
   $("engine").value=[v.engine_code,v.engine_name].filter(Boolean).join(" · ");$("transmission").value=v.transmission||"";
   if(v.engine_oil_viscosity)$("oilViscosity").value=v.engine_oil_viscosity;
   if(v.engine_oil_spec)$("oilSpec").value=v.engine_oil_spec;
-  if(v.oil_filter_code)$("oilFilterCode").value=v.oil_filter_code;
-  if(v.air_filter_code)$("airFilterCode").value=v.air_filter_code;
   $("catalogHint").textContent="منبع: "+v.source_name+" · وضعیت: تأییدشده"+(v.engine_oil_capacity_l?" · ظرفیت روغن موتور: "+v.engine_oil_capacity_l+" لیتر":"")+(v.gearbox_oil_spec?" · مشخصات گیربکس: "+v.gearbox_oil_spec:"");
  });
  async function loadAll(){
   $("syncStatus").textContent="در حال دریافت اطلاعات…";
   const results=await Promise.all([api("/api/dashboard/service-data"),api("/api/dashboard/service-analytics")]);
   vehicles=results[0].vehicles||[];records=results[0].records||[];analytics=results[1];
-  $("countRecords").textContent=fa(records.length);$("countConsented").textContent=fa(analytics.consented_service_count||0);
+  $("countRecords").textContent=fa(records.length);$("countPending").textContent=fa(records.filter(r=>r.analytics_status==="pending").length);$("countConsented").textContent=fa(analytics.consented_service_count||0);
   populateCatalog();renderRecords();renderAnalytics();$("syncStatus").textContent="اتصال ابری برقرار است · "+new Date().toLocaleTimeString("fa-IR");
  }
  $("recordForm").addEventListener("submit",async e=>{
@@ -135,10 +133,9 @@
    vehicle_catalog_id:val("vehicleSelect"),vehicle_make:val("make"),vehicle_model:val("model"),vehicle_year:val("year")?Number(val("year")):null,
    vehicle_trim:val("trim"),engine_code:val("engine"),transmission:val("transmission"),odometer_km:val("odometer")?Number(val("odometer")):null,
    service_date:val("serviceDate"),engine_oil_brand:val("oilBrand"),engine_oil_product:val("oilProduct"),engine_oil_viscosity:val("oilViscosity"),engine_oil_spec:val("oilSpec"),engine_oil_liters:val("oilLiters"),
-   oil_filter_brand:val("oilFilterBrand"),oil_filter_code:val("oilFilterCode"),air_filter_brand:val("airFilterBrand"),air_filter_code:val("airFilterCode"),
-   cabin_filter_brand:val("cabinFilterBrand"),cabin_filter_code:val("cabinFilterCode"),gearbox_oil_brand:val("gearBrand"),gearbox_oil_product:val("gearProduct"),
+   oil_filter_brand:val("oilFilterBrand"),air_filter_brand:val("airFilterBrand"),cabin_filter_brand:val("cabinFilterBrand"),gearbox_oil_brand:val("gearBrand"),gearbox_oil_product:val("gearProduct"),
    gearbox_oil_viscosity:val("gearViscosity"),gearbox_oil_liters:val("gearLiters"),recommended_oil_brand:val("recommendedBrand"),recommended_oil_viscosity:val("recommendedViscosity"),
-   consent_analytics:$("analyticsConsent").checked,notes:val("notes")
+   consent_analytics:$("analyticsConsent").checked,consent_marketing:$("marketingConsent").checked,notes:val("notes")
   };
   try{await api("/api/dashboard/service-records",{method:"POST",body});$("recordForm").reset();$("city").value=body.city;$("serviceDate").value=body.service_date;$("syncStatus").textContent="سرویس با موفقیت ثبت شد.";await loadAll()}
   catch(err){alert("ثبت سرویس انجام نشد: "+err.message)}
@@ -150,15 +147,22 @@
  }
  function renderAnalytics(){
   const a=analytics||{};statList("oilStats",a.oils,x=>[x.city,x.district,x.brand,x.viscosity].filter(Boolean).join(" · "));
-  statList("oilFilterStats",a.oil_filters,x=>[x.city,x.district,x.brand,x.code].filter(Boolean).join(" · "));
-  statList("airFilterStats",a.air_filters,x=>[x.city,x.district,x.brand,x.code].filter(Boolean).join(" · "));
+  statList("oilFilterStats",a.oil_filters,x=>[x.city,x.district,x.brand].filter(Boolean).join(" · "));
+  statList("airFilterStats",a.air_filters,x=>[x.city,x.district,x.brand].filter(Boolean).join(" · "));
+  statList("cabinFilterStats",a.cabin_filters,x=>[x.city,x.district,x.brand].filter(Boolean).join(" · "));
   statList("vehicleStats",a.vehicles,x=>[x.city,x.district,x.make,x.model].filter(Boolean).join(" · "));
   statList("regionStats",a.regions,x=>[x.city,x.district].filter(Boolean).join(" · "));
  }
  function renderRecords(){
   const q=val("recordSearch").toLowerCase();const list=records.filter(r=>[r.customer_name,r.customer_phone,r.vehicle_make,r.vehicle_model,r.engine_oil_brand,r.oil_filter_brand].join(" ").toLowerCase().includes(q));
-  $("records").innerHTML=list.length?list.map(r=>'<article class="record"><strong>'+esc([r.vehicle_make,r.vehicle_model,r.vehicle_year].filter(Boolean).join(" "))+' · '+esc(r.customer_name||"بدون نام")+'</strong><p>'+esc([r.city,r.district,r.service_date,r.odometer_km?fa(r.odometer_km)+" کیلومتر":""].filter(Boolean).join(" · "))+'</p><p>روغن مصرف‌شده: '+esc([r.engine_oil_brand,r.engine_oil_product,r.engine_oil_viscosity,r.engine_oil_liters? r.engine_oil_liters+" لیتر":""].filter(Boolean).join(" / ")||"ثبت نشده")+'</p><p>فیلتر روغن: '+esc([r.oil_filter_brand,r.oil_filter_code].filter(Boolean).join(" / ")||"ثبت نشده")+' · فیلتر هوا: '+esc([r.air_filter_brand,r.air_filter_code].filter(Boolean).join(" / ")||"ثبت نشده")+'</p></article>').join(""):'<div class="empty">هنوز سرویسی ثبت نشده است.</div>';
+  $("records").innerHTML=list.length?list.map(r=>{
+   const status=r.analytics_status||"pending";
+   const label=status==="approved"?"تأیید شده":status==="rejected"?"رد شده":"در انتظار بررسی";
+   const controls=status==="pending"?'<div class="actions"><button type="button" data-review="approved" data-id="'+esc(r.id)+'">تأیید برای تحلیل بازار</button><button type="button" data-review="rejected" data-id="'+esc(r.id)+'">رد ثبت</button></div>':"";
+   return '<article class="record"><strong>'+esc([r.vehicle_make,r.vehicle_model,r.vehicle_year].filter(Boolean).join(" "))+' · '+esc(r.customer_name||"بدون نام")+'</strong><p>'+esc([r.city,r.district,r.service_date,r.odometer_km?fa(r.odometer_km)+" کیلومتر":""].filter(Boolean).join(" · "))+'</p><p>روغن مصرف‌شده: '+esc([r.engine_oil_brand,r.engine_oil_product,r.engine_oil_viscosity,r.engine_oil_liters? r.engine_oil_liters+" لیتر":""].filter(Boolean).join(" / ")||"ثبت نشده")+'</p><p>فیلتر روغن: '+esc(r.oil_filter_brand||"ثبت نشده")+' · فیلتر هوا: '+esc(r.air_filter_brand||"ثبت نشده")+' · فیلتر کابین: '+esc(r.cabin_filter_brand||"ثبت نشده")+'</p><p>وضعیت اعتبارسنجی: <b>'+label+'</b> · رضایت تحلیل: '+(r.consent_analytics?"بله":"خیر")+' · رضایت بازاریابی: '+(r.consent_marketing?"بله":"خیر")+'</p>'+controls+'</article>';
+  }).join(""):'<div class="empty">هنوز سرویسی ثبت نشده است.</div>';
  }
+ $("records").addEventListener("click",async e=>{const b=e.target.closest("[data-review]");if(!b)return;b.disabled=true;try{await api("/api/dashboard/service-records/"+encodeURIComponent(b.dataset.id)+"/review",{method:"POST",body:{status:b.dataset.review}});await loadAll()}catch(err){alert("ثبت نتیجه بررسی انجام نشد: "+err.message);b.disabled=false}});
  $("recordSearch").addEventListener("input",renderRecords);
  $("refreshBtn").addEventListener("click",()=>loadAll().catch(e=>alert(e.message)));
  if(token){loadAll().then(showApp).catch(e=>{if(e.status===401){token="";localStorage.removeItem(KEY)}loginView("نشست معتبر نیست یا ارتباط برقرار نشد. "+e.message)})}else loginView();
