@@ -39,6 +39,37 @@
 </form>
 </div>
 <div class="card">
+<h2>ثبت سریع سرویس</h2>
+<p class="muted">اطلاعات هر سرویس به همین تعمیرگاه متصل می‌شود و در سوابق اختصاصی خودتان می‌ماند.</p>
+<form id="serviceForm">
+<div class="grid">
+<div class="field"><label for="customerName">نام مشتری</label><input id="customerName" maxlength="120" placeholder="نام مشتری"></div>
+<div class="field"><label for="customerPhone">موبایل مشتری</label><input id="customerPhone" maxlength="40" inputmode="tel" placeholder="اختیاری"></div>
+<div class="field"><label for="vehicleMake">سازنده خودرو *</label><input id="vehicleMake" required maxlength="100" placeholder="مثلاً ایران‌خودرو"></div>
+<div class="field"><label for="vehicleModel">مدل خودرو *</label><input id="vehicleModel" required maxlength="100" placeholder="مثلاً پژو ۲۰۶"></div>
+<div class="field"><label for="vehicleYear">سال ساخت</label><input id="vehicleYear" inputmode="numeric" placeholder="مثلاً ۱۳۹۸"></div>
+<div class="field"><label for="vehicleTrim">تیپ / نسخه</label><input id="vehicleTrim" maxlength="100"></div>
+<div class="field"><label for="odometer">کارکرد (کیلومتر)</label><input id="odometer" inputmode="numeric"></div>
+<div class="field"><label for="serviceDate">تاریخ سرویس *</label><input id="serviceDate" type="date" required></div>
+<div class="field"><label for="oilBrand">برند روغن موتور</label><input id="oilBrand" maxlength="100"></div>
+<div class="field"><label for="oilProduct">نام محصول روغن</label><input id="oilProduct" maxlength="120"></div>
+<div class="field"><label for="oilViscosity">گرانروی</label><input id="oilViscosity" maxlength="40" placeholder="10W-40"></div>
+<div class="field"><label for="oilSpec">استاندارد</label><input id="oilSpec" maxlength="80" placeholder="API / ACEA"></div>
+<div class="field"><label for="oilLiters">حجم روغن (لیتر)</label><input id="oilLiters" type="number" min="0" max="1000" step="0.1"></div>
+<div class="field"><label for="oilFilter">فیلتر روغن</label><input id="oilFilter" maxlength="100"></div>
+<div class="field"><label for="airFilter">فیلتر هوا</label><input id="airFilter" maxlength="100"></div>
+<div class="field"><label for="cabinFilter">فیلتر کابین</label><input id="cabinFilter" maxlength="100"></div>
+<div class="field"><label for="gearBrand">برند روغن گیربکس</label><input id="gearBrand" maxlength="100"></div>
+<div class="field"><label for="gearProduct">نوع / محصول گیربکس</label><input id="gearProduct" maxlength="120"></div>
+<div class="field"><label for="gearViscosity">مشخصات گیربکس</label><input id="gearViscosity" maxlength="80"></div>
+<div class="field"><label for="gearLiters">حجم گیربکس (لیتر)</label><input id="gearLiters" type="number" min="0" max="1000" step="0.1"></div>
+<div class="field full"><label for="serviceNotes">یادداشت</label><textarea id="serviceNotes" rows="2" placeholder="توضیحات تکمیلی"></textarea></div>
+</div>
+<div class="actions"><button id="serviceSaveBtn" type="submit">ثبت سرویس</button><span id="serviceMessage" class="success"></span></div>
+</form>
+</div>
+<div class="card"><h2>سوابق سرویس‌های این تعمیرگاه</h2><div id="serviceHistory" class="list"><div class="muted">در حال بارگذاری…</div></div></div>
+<div class="card">
 <h2>مرحله بعدی NOVA</h2>
 <p class="muted">ثبت سرویس اختصاصی، پرونده مشتری، فاکتور، انبار و حساب دخل‌وخرج در حال اتصال به حساب مستقل هر تعمیرگاه است. تا پایان تست جداسازی اطلاعات، این بخش‌ها برای حساب‌های جدید فعال نشده‌اند.</p>
 <div class="notice">اطلاعات ثبت‌شده در این صفحه فقط به همین حساب تعمیرگاه متصل است. مدیر اصلی برای پشتیبانی، دسترسی جداگانه و ثبت‌شده خواهد داشت.</div>
@@ -61,9 +92,14 @@ async function api(path,options){
 }
 function showLogin(message){$("profileCard").classList.add("hidden");$("loginCard").classList.remove("hidden");$("loginMessage").textContent=message||""}
 function showProfile(w){$("loginCard").classList.add("hidden");$("profileCard").classList.remove("hidden");$("welcome").textContent="خوش آمدی، "+w.name;$("shopName").value=w.name||"";$("city").value=w.city||"";$("phone").value=w.phone||"";$("accountUsername").value=w.username||"";$("plan").textContent="طرح: "+(w.plan||"آزمایشی")}
-async function loadProfile(){const r=await api("/api/workshop/me");showProfile(r.workshop)}
+function tehranToday(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tehran",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}
+function clearServiceForm(){$("serviceForm").reset();$("serviceDate").value=tehranToday()}
+function renderServiceHistory(records){$("serviceHistory").innerHTML=(records||[]).length?records.map(r=>'<article class="card" style="padding:12px;margin:0;background:#0b1524"><b>'+String(r.vehicle_make||"")+' '+String(r.vehicle_model||"")+'</b><div class="muted">'+String(r.service_date||"")+' · '+String(r.customer_name||"مشتری ثبت‌نشده")+' · '+String(r.engine_oil_brand||"بدون ثبت روغن")+' '+String(r.engine_oil_viscosity||"")+'</div><div class="muted">کیلومتر: '+(r.odometer_km??"—")+' · شماره: '+String(r.customer_phone||"—")+'</div></article>').join(""):'<div class="empty">هنوز سرویسی برای این تعمیرگاه ثبت نشده است.</div>'}
+async function loadServiceHistory(){const r=await api("/api/workshop/service-records");renderServiceHistory(r.records)}
+async function loadProfile(){const r=await api("/api/workshop/me");showProfile(r.workshop);clearServiceForm();await loadServiceHistory()}
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginBtn").disabled=true;$("loginMessage").textContent="";try{const r=await api("/api/workshop/login",{method:"POST",body:{username:$("username").value.trim(),password:$("password").value}});token=r.token;localStorage.setItem(KEY,token);showProfile(r.workshop)}catch(err){$("loginMessage").textContent=err.message}finally{$("loginBtn").disabled=false}});
 $("profileForm").addEventListener("submit",async e=>{e.preventDefault();$("saveBtn").disabled=true;$("profileMessage").textContent="";try{const r=await api("/api/workshop/profile",{method:"POST",body:{name:$("shopName").value.trim(),city:$("city").value.trim(),phone:$("phone").value.trim()}});showProfile(r.workshop);$("profileMessage").textContent="تنظیمات تعمیرگاه ذخیره شد."}catch(err){$("profileMessage").textContent=err.message}finally{$("saveBtn").disabled=false}});
+$("serviceForm").addEventListener("submit",async e=>{e.preventDefault();$("serviceSaveBtn").disabled=true;$("serviceMessage").textContent="";try{const body={customer_name:$("customerName").value.trim(),customer_phone:$("customerPhone").value.trim(),vehicle_make:$("vehicleMake").value.trim(),vehicle_model:$("vehicleModel").value.trim(),vehicle_year:$("vehicleYear").value.trim(),vehicle_trim:$("vehicleTrim").value.trim(),odometer_km:$("odometer").value.trim(),service_date:$("serviceDate").value,engine_oil_brand:$("oilBrand").value.trim(),engine_oil_product:$("oilProduct").value.trim(),engine_oil_viscosity:$("oilViscosity").value.trim(),engine_oil_spec:$("oilSpec").value.trim(),engine_oil_liters:$("oilLiters").value,oil_filter_brand:$("oilFilter").value.trim(),air_filter_brand:$("airFilter").value.trim(),cabin_filter_brand:$("cabinFilter").value.trim(),gearbox_oil_brand:$("gearBrand").value.trim(),gearbox_oil_product:$("gearProduct").value.trim(),gearbox_oil_viscosity:$("gearViscosity").value.trim(),gearbox_oil_liters:$("gearLiters").value,notes:$("serviceNotes").value.trim()};await api("/api/workshop/service-records",{method:"POST",body});$("serviceMessage").textContent="سرویس با موفقیت ثبت شد.";clearServiceForm();await loadServiceHistory()}catch(err){$("serviceMessage").textContent=err.message}finally{$("serviceSaveBtn").disabled=false}});
 $("logoutBtn").addEventListener("click",()=>{token="";localStorage.removeItem(KEY);showLogin("از حساب خارج شدی.")});
 if(token){loadProfile().catch(err=>{token="";localStorage.removeItem(KEY);showLogin(err.message)})}
 })();
