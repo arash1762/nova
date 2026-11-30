@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="مرکز فرماندهی مدیرعامل ARASH AI">
+<link rel="manifest" href="./ceo-manifest.webmanifest">
+<title>ARASH AI | CEO Console</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#101d2d;--panel2:#142438;--line:#24384e;--text:#eaf2fb;--muted:#91a5ba;--cyan:#69d5d0;--blue:#6ca9e8;--gold:#e7bc70;--red:#e58b8b;--green:#80d2a7;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -15%,#16334a 0,transparent 42%),var(--bg);color:var(--text);font-family:Tahoma,"Segoe UI",sans-serif;font-size:14px;line-height:1.75}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}.wrap{max-width:1080px;margin:auto;padding:20px 16px 70px}.hidden{display:none!important}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.5px}.brand-mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#8de7df,#3b9ab2);color:#06202a;display:grid;place-items:center;font-size:18px}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:500;letter-spacing:1.5px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.top-actions{display:flex;gap:8px}.btn{padding:9px 13px;border-radius:11px;background:#1a3045;color:var(--text);border:1px solid var(--line);font-size:12px}.btn.primary{background:linear-gradient(110deg,#8ce8e2,#55b7c8);color:#06202a;font-weight:800;border:0}.btn.danger{background:#3a2029;color:#ffc1c1;border:1px solid #68404a}.btn.good{background:#17372f;color:#a8ebc6;border:1px solid #2d604d}.btn:disabled{opacity:.5;cursor:wait}.hero{padding:24px;border:1px solid #29445a;border-radius:24px;background:linear-gradient(115deg,rgba(23,54,76,.96),rgba(14,29,46,.94));position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #477184;border-radius:50%;left:-55px;top:-105px;box-shadow:0 0 0 24px rgba(80,150,166,.06),0 0 0 50px rgba(80,150,166,.04)}.eyebrow{font-size:10px;color:var(--cyan);letter-spacing:2px}.hero h1{font-size:clamp(22px,4vw,32px);margin:7px 0 5px}.hero p{margin:0;color:#b5c8d8;max-width:620px;font-size:13px}.hero-foot{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}.chip{font-size:10px;border:1px solid #3c596c;border-radius:30px;padding:4px 9px;color:#c5d8e6;background:#0d2132}.section{margin-top:23px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}.section h2{font-size:16px;margin:0}.section-head p{font-size:11px;color:var(--muted);margin:2px 0 0}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.stat,.card{background:linear-gradient(150deg,var(--panel),#0d1928);border:1px solid var(--line);border-radius:var(--radius)}.stat{padding:13px}.stat b{font-size:24px;display:block;font-variant-numeric:tabular-nums}.stat span{font-size:10px;color:var(--muted)}.grid-projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.project{padding:15px;position:relative;overflow:hidden}.project .project-top{display:flex;justify-content:space-between;align-items:center}.project h3{margin:7px 0 1px;font-size:15px}.project p{margin:0;color:var(--muted);font-size:11px}.project .symbol{width:34px;height:34px;border-radius:12px;background:#1a3549;display:grid;place-items:center;color:var(--cyan);font-weight:900}.status{font-size:9px;border-radius:30px;padding:3px 8px;background:#15372f;color:#9ce3ba}.status.pending{background:#3b3020;color:#f0d091}.list{display:grid;gap:10px}.approval,.activity,.permission{padding:14px}.approval-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.approval h3{font-size:13px;margin:0 0 4px}.approval p{font-size:11px;color:var(--muted);margin:0;white-space:pre-wrap}.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.meta span{font-size:10px;color:var(--muted)}.actions{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed #34485c;border-radius:14px;font-size:12px}.perm-project{margin-bottom:13px}.perm-project h3{font-size:13px;margin:0 0 8px;color:#cfe4f1}.perm-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(54,75,97,.55)}.perm-row:last-child{border-bottom:0}.perm-label b{display:block;font-size:11px}.perm-label small{display:block;color:var(--muted);font-size:9px}.switch{appearance:none;width:39px;height:23px;border-radius:20px;background:#35475a;position:relative;flex:0 0 auto;transition:.2s}.switch:before{content:"";position:absolute;width:17px;height:17px;top:3px;right:3px;border-radius:50%;background:#c5d2df;transition:.2s}.switch:checked{background:#237f79}.switch:checked:before{right:19px;background:white}.activity{display:flex;gap:10px;align-items:flex-start}.dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);margin-top:7px;flex:0 0 auto}.activity b{font-size:11px}.activity small{display:block;color:var(--muted);font-size:10px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:10px;color:var(--muted)}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:11px;background:#091522;color:var(--text);padding:10px;outline:none}.field textarea{min-height:75px;resize:vertical}.notice{padding:11px 13px;border-radius:12px;background:#29261d;border:1px solid #625233;color:#e8d39e;font-size:10px;margin-top:12px}.nav{position:sticky;top:0;z-index:5;display:flex;gap:7px;overflow:auto;padding:10px 0;background:rgba(7,17,31,.92);backdrop-filter:blur(12px)}.nav a{white-space:nowrap;text-decoration:none;color:#b8c8d8;border:1px solid var(--line);border-radius:30px;padding:6px 11px;font-size:10px}.nav a:hover{border-color:var(--cyan);color:var(--cyan)}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#d9f4ed;color:#09251f;border-radius:12px;padding:10px 16px;z-index:20;font-size:12px;box-shadow:0 10px 35px #0008;max-width:90vw}.login{max-width:390px;margin:12vh auto;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:22px}.login h1{font-size:22px;margin:18px 0 3px}.login p{color:var(--muted);font-size:12px;margin:0 0 17px}.login input{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#091522;color:white;margin-bottom:10px}.foot{text-align:center;color:#71869b;font-size:10px;margin-top:35px}.badge{display:inline-block;font-size:9px;padding:2px 7px;border-radius:20px;background:#1d3043;color:#b9d1e4}.warn{color:#f0d091}.ok{color:#8eddb4}
+@media(max-width:650px){.wrap{padding:14px 12px 55px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-projects{grid-template-columns:1fr}.hero{padding:19px}.hero h1{font-size:23px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.top{align-items:flex-start}.top-actions .btn{padding:7px 9px}.stat b{font-size:21px}}
+</style>
+</head>
+<body>
+<div id="login" class="login">
+ <div class="brand"><div class="brand-mark">A</div><div>ARASH AI<small>CEO COMMAND CENTER · PHOENIX 72</small></div></div>
+ <h1>ورود مدیرعامل</h1><p>با همان نشست NOVA وارد شو؛ اگر قبلاً وارد شده باشی، نیازی به رمز دوباره نیست.</p>
+ <form id="loginForm"><input id="password" type="password" autocomplete="current-password" placeholder="رمز ورود مشترک" required><button class="btn primary" id="loginBtn" style="width:100%">ورود به مرکز فرماندهی</button><div id="loginError" class="tiny" style="margin-top:9px"></div></form>
+</div>
+<div id="app" class="wrap hidden">
+ <header class="top">
+  <div class="brand"><div class="brand-mark">A</div><div>ARASH AI<small>CEO COMMAND CENTER</small></div></div>
+  <div class="top-actions"><button class="btn" id="refreshBtn">به‌روزرسانی</button><button class="btn" id="logoutBtn">خروج</button></div>
+ </header>
+ <section class="hero">
+  <div class="eyebrow">YOUR BUSINESS · YOUR COMMAND</div>
+  <h1>سلام مدیرعامل؛ فرمان دست توست.</h1>
+  <p>یک مرکز برای دیدن وضعیت پروژه‌ها، مدیریت کارها، بررسی درخواست‌ها و کنترل مجوزهای دستیار هوشمند.</p>
+  <div class="hero-foot"><span class="chip">ورود یکپارچه NOVA</span><span class="chip">مالکیت و تصمیم نهایی با تو</span><span class="chip">موبایل‌محور</span></div>
+ </section>
+ <nav class="nav"><a href="#overview">نمای کلی</a><a href="#projects">پروژه‌ها</a><a href="#approvals">تأییدها</a><a href="#permissions">مجوزها</a><a href="#activity">تاریخچه</a></nav>
+ <section id="overview" class="section">
+  <div class="section-head"><div><h2>وضعیت لحظه‌ای</h2><p>اطلاعات ذخیره‌شده در زیرساخت فعلی</p></div><span class="badge" id="lastSync">در حال دریافت…</span></div>
+  <div class="stats">
+   <div class="stat"><b id="pendingCount">۰</b><span>درخواست منتظر تأیید</span></div>
+   <div class="stat"><b id="taskCount">۰</b><span>وظیفه باز</span></div>
+   <div class="stat"><b id="noteCount">۰</b><span>یادداشت ثبت‌شده</span></div>
+   <div class="stat"><b id="permissionCount">۰</b><span>سیاست دسترسی تعریف‌شده</span></div>
+  </div>
+ </section>
+ <section id="projects" class="section">
+  <div class="section-head"><div><h2>پروژه‌های تحت مدیریت</h2><p>سه بازوی اصلی اکوسیستم</p></div></div>
+  <div class="grid-projects" id="projectsGrid"></div>
+ </section>
+ <section id="approvals" class="section">
+  <div class="section-head"><div><h2>مرکز تأیید مدیرعامل</h2><p>هیچ اقدام بیرونی بدون اجازه صریح تو اجرا نمی‌شود.</p></div><button class="btn primary" id="newApprovalBtn">＋ درخواست جدید</button></div>
+  <div id="approvalList" class="list"></div>
+  <div id="approvalForm" class="card" style="padding:15px;margin-top:12px;display:none">
+   <div class="section-head"><h2>ثبت درخواست برای بررسی</h2><button class="btn" id="cancelApprovalBtn">بستن</button></div>
+   <form id="requestForm" class="form-grid">
+    <div class="field"><label for="reqProject">پروژه</label><select id="reqProject"><option value="arash-ai">ARASH AI</option><option value="nova">NOVA</option><option value="phoenix72">Phoenix 72</option></select></div>
+    <div class="field"><label for="reqType">نوع اقدام</label><select id="reqType"><option value="external_action">اقدام بیرونی</option><option value="content_publish">انتشار محتوا</option><option value="message">ارسال پیام</option><option value="purchase">خرید یا پرداخت</option><option value="account_change">تغییر حساب یا تنظیمات</option><option value="data_change">تغییر اطلاعات</option></select></div>
+    <div class="field full"><label for="reqTitle">عنوان درخواست</label><input id="reqTitle" maxlength="200" required placeholder="مثلاً انتشار پست معرفی محصول"></div>
+    <div class="field full"><label for="reqDetails">جزئیات و اثر اقدام</label><textarea id="reqDetails" maxlength="4000" placeholder="چه کاری قرار است انجام شود؟"></textarea></div>
+    <div class="field full"><button class="btn primary" type="submit">ثبت در صف بررسی</button></div>
+   </form>
+  </div>
+  <div class="notice">تأیید در این نسخه فقط مجوز را ثبت می‌کند؛ اجرای خودکار عملیات به اتصال ابزار مربوط و مرحله تأیید نهایی جداگانه نیاز دارد.</div>
+ </section>
+ <section id="permissions" class="section">
+  <div class="section-head"><div><h2>کنترل مجوزهای دستیار</h2><p>دسترسی هر پروژه مستقل است؛ عملیات حساس همیشه نیازمند تأیید می‌ماند.</p></div></div>
+  <div id="permissionList" class="list"></div>
+ </section>
+ <section id="activity" class="section">
+  <div class="section-head"><div><h2>تاریخچه فعالیت‌ها</h2><p>درخواست‌ها، تصمیم‌ها و تغییر مجوزها</p></div></div>
+  <div id="activityList" class="list"></div>
+ </section>
+ <div class="foot">ARASH AI · NOVA · PHOENIX 72<br>تو تصمیم‌گیرنده‌ای؛ دستیار اجرا را با اجازه تو پیش می‌برد.</div>
+</div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+(function(){
+"use strict";
+const API="https://arash-ai-os.arash-tavakoli-arta-ba3.workers.dev";
+const KEY="nova_dashboard_session";
+const $=id=>document.getElementById(id);
+let token=localStorage.getItem(KEY)||"",state=null,toastTimer=null;
+const labels={read_project_data:"مشاهده اطلاعات پروژه",draft_content:"تهیه پیش‌نویس محتوا",manage_tasks:"مدیریت وظایف",write_business_data:"تغییر اطلاعات کسب‌وکار",publish_content:"انتشار محتوا",send_messages:"ارسال پیام",purchases:"خرید و پرداخت",account_changes:"تغییر حساب و تنظیمات"};
+const projectNames={"arash-ai":"ARASH AI","nova":"NOVA","phoenix72":"Phoenix 72"};
+const projectSymbols={"arash-ai":"A","nova":"N","phoenix72":"72"};
+function toast(message){$("toast").textContent=message;$("toast").classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),2800)}
+function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function fa(value){return new Intl.NumberFormat("fa-IR").format(Number(value||0))}
+function date(value){if(!value)return "";const d=new Date(value.includes("Z")?value:value.replace(" ","T")+"Z");return Number.isNaN(d.getTime())?value:new Intl.DateTimeFormat("fa-IR",{dateStyle:"medium",timeStyle:"short"}).format(d)}
+async function api(path,options){const headers={"Content-Type":"application/json"};if(token)headers.Authorization="Bearer "+token;const res=await fetch(API+path,{method:options?.method||"GET",headers,body:options?.body?JSON.stringify(options.body):undefined,cache:"no-store"});let data={};try{data=await res.json()}catch{}if(!res.ok){const e=new Error(data.error||"خطای ارتباط با سرور");e.status=res.status;throw e}return data}
+function showLogin(message){$("app").classList.add("hidden");$("login").classList.remove("hidden");$("loginError").textContent=message||""}
+function showApp(){$("login").classList.add("hidden");$("app").classList.remove("hidden")}
+async function login(password){const r=await api("/api/dashboard/login",{method:"POST",body:{password}});token=r.token;localStorage.setItem(KEY,token);await load();showApp()}
+function renderProjects(projects){$("projectsGrid").innerHTML=(projects||[]).map(p=>'<article class="card project"><div class="project-top"><div class="symbol">'+esc(projectSymbols[p.id]||"•")+'</div><span class="status">متصل به هسته</span></div><h3>'+esc(p.name)+'</h3><p>'+esc(p.role)+'</p></article>').join("")}
+function renderApprovals(items){const pending=(items||[]).filter(x=>x.status==="pending");$("approvalList").innerHTML=pending.length?pending.map(x=>'<article class="card approval"><div class="approval-top"><div><h3>'+esc(x.title)+'</h3><p>'+esc(x.details||"بدون توضیحات تکمیلی")+'</p></div><span class="status pending">منتظر تصمیم</span></div><div class="meta"><span>'+esc(projectNames[x.project]||x.project)+'</span><span>نوع: '+esc(x.action_type)+'</span><span>'+date(x.created_at)+'</span><span>درخواست‌کننده: '+(x.requested_by==="CEO"?"مدیرعامل":"دستیار")+'</span></div><div class="actions"><button class="btn good" data-decision="approve" data-id="'+esc(x.id)+'">تأیید مجوز</button><button class="btn danger" data-decision="reject" data-id="'+esc(x.id)+'">رد درخواست</button></div></article>').join(""):'<div class="empty">در حال حاضر درخواست منتظر تأیید نداری. عالیه؛ فعلاً همه‌چیز تحت کنترله.</div>'}
+function renderPermissions(items){const groups={};(items||[]).forEach(p=>(groups[p.project]||(groups[p.project]=[])).push(p));$("permissionList").innerHTML=Object.keys(projectNames).map(project=>'<article class="card permission perm-project"><h3>'+projectNames[project]+'</h3>'+((groups[project]||[]).map(p=>'<div class="perm-row"><div class="perm-label"><b>'+esc(labels[p.capability]||p.capability)+'</b><small>'+(p.requires_approval?'با تأیید مدیرعامل':'بدون تأیید جداگانه')+'</small></div><input class="switch" type="checkbox" data-project="'+project+'" data-capability="'+esc(p.capability)+'" '+(p.allowed?'checked':'')+' aria-label="'+esc(labels[p.capability]||p.capability)+'"></div>').join("")||'<p class="tiny">هنوز مجوزی تعریف نشده است.</p>')+'</article>').join("")}
+function renderActivity(items){$("activityList").innerHTML=(items||[]).length?items.map(x=>'<article class="card activity"><span class="dot"></span><div><b>'+esc(x.summary)+'</b><small>'+esc(projectNames[x.project]||x.project)+' · '+date(x.created_at)+'</small></div></article>').join(""):'<div class="empty">هنوز رویدادی ثبت نشده است.</div>'}
+async function load(){const [ceo,data]=await Promise.all([api("/api/dashboard/ceo"),api("/api/dashboard/data")]);state={...ceo,data};$("pendingCount").textContent=fa(ceo.summary?.pending_approvals);$("taskCount").textContent=fa(ceo.summary?.open_tasks);$("noteCount").textContent=fa(ceo.summary?.notes_count);$("permissionCount").textContent=fa((ceo.permissions||[]).length);$("lastSync").textContent="به‌روزرسانی "+new Intl.DateTimeFormat("fa-IR",{hour:"2-digit",minute:"2-digit"}).format(new Date());renderProjects(ceo.projects);renderApprovals(ceo.approvals);renderPermissions(ceo.permissions);renderActivity(ceo.activity)}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginBtn").disabled=true;try{await login($("password").value)}catch(err){$("loginError").textContent=err.message}finally{$("loginBtn").disabled=false}});
+$("refreshBtn").addEventListener("click",()=>load().then(()=>toast("اطلاعات به‌روز شد.")).catch(handleError));
+$("logoutBtn").addEventListener("click",()=>{token="";localStorage.removeItem(KEY);showLogin("از حساب خارج شدی.")});
+$("newApprovalBtn").addEventListener("click",()=>{$("approvalForm").style.display="block";$("reqTitle").focus()});
+$("cancelApprovalBtn").addEventListener("click",()=>{$("approvalForm").style.display="none"});
+$("requestForm").addEventListener("submit",async e=>{e.preventDefault();const button=e.submitter;button.disabled=true;try{await api("/api/dashboard/ceo/approvals",{method:"POST",body:{project:$("reqProject").value,action_type:$("reqType").value,title:$("reqTitle").value,details:$("reqDetails").value,requested_by:"CEO"}});$("requestForm").reset();$("approvalForm").style.display="none";await load();toast("درخواست در صف ثبت شد.")}catch(err){toast(err.message)}finally{button.disabled=false}});
+$("approvalList").addEventListener("click",async e=>{const b=e.target.closest("[data-decision]");if(!b)return;const action=b.dataset.decision;const confirmText=action==="approve"?"مجوز این درخواست ثبت شود؟ اجرای اقدام بیرونی همچنان جداگانه است.":"این درخواست رد شود؟";if(!confirm(confirmText))return;b.disabled=true;try{await api("/api/dashboard/ceo/approvals/decision",{method:"POST",body:{id:b.dataset.id,decision:action}});await load();toast(action==="approve"?"مجوز ثبت شد؛ اجرا نشده است.":"درخواست رد شد.")}catch(err){toast(err.message)}finally{b.disabled=false}});
+$("permissionList").addEventListener("change",async e=>{const input=e.target.closest("[data-capability]");if(!input)return;input.disabled=true;try{const result=await api("/api/dashboard/ceo/permissions",{method:"POST",body:{project:input.dataset.project,capability:input.dataset.capability,allowed:input.checked}});toast(result.allowed?"مجوز فعال شد.":"مجوز غیرفعال شد.");await load()}catch(err){input.checked=!input.checked;toast(err.message)}finally{input.disabled=false}});
+function handleError(err){if(err.status===401){token="";localStorage.removeItem(KEY);showLogin("نشست ورود منقضی شده؛ دوباره وارد شو.")}else toast(err.message)}
+if(token){load().then(showApp).catch(err=>{handleError(err);if(err.status!==401)showLogin("اتصال برقرار نشد: "+err.message)})}else showLogin();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./ceo-sw.js").catch(()=>{}))}
+})();
+</script>
+</body>
+</html>
