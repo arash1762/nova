@@ -241,10 +241,38 @@ footer {
     font-size: 13px;
   }
 }
+
+/* NOVA cloud login and sync */
+.nova-lock-screen{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(5,12,23,.94);backdrop-filter:blur(12px)}
+.nova-lock-card{width:100%;max-width:390px;background:#1c293b;border:1px solid #34445b;border-radius:20px;padding:24px;box-shadow:0 24px 80px #0008}
+.nova-lock-card h2{color:#70e1f5;margin:0 0 8px}
+.nova-lock-card p{color:#aab7c9;font-size:13px;line-height:2}
+.nova-lock-card button{width:100%;margin-top:5px}
+.nova-lock-card .nova-error{color:#ff9aa8;min-height:22px;font-size:12px;margin-top:10px}
+body.nova-locked .container{filter:blur(5px);pointer-events:none;user-select:none}
+.nova-sync-bar{position:fixed;z-index:20;bottom:12px;left:12px;right:12px;max-width:650px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;border:1px solid #34445b;border-radius:13px;background:#182638ed;box-shadow:0 8px 30px #0005;font-size:11px;color:#b8c6d9}
+.nova-sync-bar button{padding:8px 11px;font-size:11px;white-space:nowrap}
+
 </style>
 </head>
 
-<body>
+<body class="nova-locked">
+
+<div id="novaLoginScreen" class="nova-lock-screen">
+  <form class="nova-lock-card" onsubmit="novaLogin(event)">
+    <div class="logo">✦ NOVA</div>
+    <h2>ورود امن به داشبورد</h2>
+    <p>برای دسترسی به اطلاعات شخصی و همگام‌سازی با ققنوس ۷۲، رمز داشبورد را وارد کن.</p>
+    <input id="novaPassword" type="password" autocomplete="current-password" placeholder="رمز داشبورد" required>
+    <button id="novaLoginButton" type="submit">ورود به NOVA</button>
+    <div id="novaLoginError" class="nova-error"></div>
+  </form>
+</div>
+
+<div class="nova-sync-bar">
+  <span id="novaSyncStatus">در انتظار ورود امن</span>
+  <button type="button" onclick="novaSyncNow()">همگام‌سازی</button>
+</div>
 
 <div class="container">
 
@@ -407,7 +435,7 @@ footer {
 </section>
 
 <footer>
-  NOVA PERSONAL ASSISTANT · VERSION 2.0
+  NOVA PERSONAL ASSISTANT · PHOENIX 72
 </footer>
 
 </div>
@@ -1015,6 +1043,238 @@ renderTasks();
 renderNotes();
 renderFinance();
 
+</script>
+
+
+<script>
+(() => {
+  "use strict";
+
+  const API = "https://arash-ai-os.arash-tavakoli-arta-ba3.workers.dev";
+  const TOKEN_KEY = "nova_dashboard_session";
+  const loginScreen = document.getElementById("novaLoginScreen");
+  const loginError = document.getElementById("novaLoginError");
+  const loginButton = document.getElementById("novaLoginButton");
+  const statusNode = document.getElementById("novaSyncStatus");
+
+  let token = localStorage.getItem(TOKEN_KEY) || "";
+  let syncTimer = null;
+  let syncing = false;
+  let syncAgain = false;
+  let authenticated = false;
+
+  function status(message) {
+    statusNode.textContent = message;
+  }
+
+  function showLogin(message = "") {
+    authenticated = false;
+    document.body.classList.add("nova-locked");
+    loginScreen.style.display = "flex";
+    loginError.textContent = message;
+    status("نیاز به ورود امن");
+  }
+
+  function showApp() {
+    authenticated = true;
+    document.body.classList.remove("nova-locked");
+    loginScreen.style.display = "none";
+    loginError.textContent = "";
+  }
+
+  async function api(path, options = {}) {
+    const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+    if (token && !path.endsWith("/login")) headers.Authorization = "Bearer " + token;
+
+    const response = await fetch(API + path, {
+      method: options.method || "GET",
+      headers,
+      body: options.body ? JSON.stringify(options.body) : undefined,
+      cache: "no-store"
+    });
+
+    let data = {};
+    try { data = await response.json(); } catch {}
+    if (!response.ok) {
+      const error = new Error(data.error || ("خطای ارتباط با سرور: " + response.status));
+      error.status = response.status;
+      throw error;
+    }
+    return data;
+  }
+
+  function mergeById(localItems, remoteItems, normalize) {
+    const merged = new Map();
+    (remoteItems || []).forEach(item => {
+      const value = normalize(item);
+      if (value && value.id) merged.set(String(value.id), value);
+    });
+    (localItems || []).forEach(item => {
+      if (item && item.id) merged.set(String(item.id), item);
+    });
+    return [...merged.values()];
+  }
+
+  function normalizeRemoteTransaction(item) {
+    return {
+      id: String(item.id), type: item.type, amount: Number(item.amount),
+      title: item.title || "", category: item.category || "",
+      account: item.account || "", method: item.method || "",
+      date: item.date, description: item.description || "",
+      createdAt: item.created_at || item.date
+    };
+  }
+
+  function normalizeRemoteTask(item) {
+    return {
+      id: String(item.id), text: item.text || "",
+      done: item.done === true || item.done === 1
+    };
+  }
+
+  function normalizeRemoteNote(item) {
+    return {
+      id: String(item.id), title: item.title || "",
+      text: item.text || item.content || "",
+      createdAt: item.created_at || new Date().toISOString()
+    };
+  }
+
+  function localPayload() {
+    return {
+      transactions: transactions.map(item => ({
+        id: String(item.id), type: item.type, amount: Number(item.amount),
+        title: item.title, category: item.category || "",
+        account: item.account || "", method: item.method || "",
+        date: item.date, description: item.description || ""
+      })),
+      tasks: tasks.map(item => ({
+        id: String(item.id), text: item.text, done: !!item.done
+      })),
+      notes: notes.map(item => ({
+        id: String(item.id), title: item.title,
+        content: item.text || item.content || ""
+      }))
+    };
+  }
+
+  async function syncData() {
+    if (!authenticated || !token) return;
+    if (syncing) { syncAgain = true; return; }
+    syncing = true;
+    status("در حال همگام‌سازی…");
+    try {
+      const payload = localPayload();
+      const result = await api("/api/dashboard/sync", { method: "POST", body: payload });
+      status("همگام شد · " + new Date().toLocaleTimeString("fa-IR", {hour:"2-digit",minute:"2-digit"}));
+      if (result.synced) {
+        status("همگام‌سازی ابری فعال · " + (result.synced.transactions + result.synced.tasks + result.synced.notes) + " مورد");
+      }
+    } catch (error) {
+      if (error.status === 401) {
+        token = "";
+        localStorage.removeItem(TOKEN_KEY);
+        showLogin("نشست منقضی شده؛ دوباره وارد شو.");
+      } else {
+        status("خطای همگام‌سازی · اطلاعات این دستگاه محفوظ است");
+        console.error("NOVA sync:", error);
+      }
+    } finally {
+      syncing = false;
+      if (syncAgain) {
+        syncAgain = false;
+        syncData();
+      }
+    }
+  }
+
+  function scheduleSync() {
+    if (!authenticated) return;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(syncData, 700);
+  }
+
+  async function connectSession() {
+    status("در حال دریافت اطلاعات از ققنوس ۷۲…");
+    const remote = await api("/api/dashboard/data");
+    transactions = mergeById(transactions, remote.transactions, normalizeRemoteTransaction);
+    tasks = mergeById(tasks, remote.tasks, normalizeRemoteTask);
+    notes = mergeById(notes, remote.notes, normalizeRemoteNote);
+
+    // Persist the merged copy locally before attempting upload.
+    localStorage.setItem("nova_transactions", JSON.stringify(transactions));
+    localStorage.setItem("nova_tasks", JSON.stringify(tasks));
+    localStorage.setItem("nova_notes", JSON.stringify(notes));
+
+    renderFinance();
+    renderTasks();
+    renderNotes();
+    showApp();
+    await syncData();
+  }
+
+  window.novaLogin = async function(event) {
+    event.preventDefault();
+    const password = document.getElementById("novaPassword").value;
+    if (!password) return;
+    loginButton.disabled = true;
+    loginButton.textContent = "در حال ورود…";
+    loginError.textContent = "";
+    try {
+      const result = await api("/api/dashboard/login", {
+        method: "POST",
+        body: { password }
+      });
+      if (!result.token) throw new Error("پاسخ ورود سرور معتبر نیست.");
+      token = result.token;
+      localStorage.setItem(TOKEN_KEY, token);
+      document.getElementById("novaPassword").value = "";
+      await connectSession();
+    } catch (error) {
+      token = "";
+      localStorage.removeItem(TOKEN_KEY);
+      showLogin(error.status === 401 ? "رمز واردشده درست نیست." : error.message);
+    } finally {
+      loginButton.disabled = false;
+      loginButton.textContent = "ورود به NOVA";
+    }
+  };
+
+  window.novaSyncNow = async function() {
+    if (!authenticated) {
+      document.getElementById("novaPassword").focus();
+      return;
+    }
+    await syncData();
+  };
+
+  const originalSaveData = window.saveData;
+  window.saveData = function() {
+    originalSaveData();
+    scheduleSync();
+  };
+
+  async function restoreSession() {
+    if (!token) {
+      showLogin();
+      return;
+    }
+    try {
+      await connectSession();
+    } catch (error) {
+      if (error.status === 401) {
+        token = "";
+        localStorage.removeItem(TOKEN_KEY);
+        showLogin("نشست منقضی شده؛ دوباره وارد شو.");
+      } else {
+        showLogin("ارتباط با سرور برقرار نشد. اینترنت را بررسی و دوباره تلاش کن.");
+        console.error("NOVA restore:", error);
+      }
+    }
+  }
+
+  restoreSession();
+})();
 </script>
 
 </body>
