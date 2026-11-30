@@ -22,8 +22,7 @@
   <div class="metric"><span class="small">سرویس‌های ثبت‌شده شما</span><b id="countRecords">۰</b></div>
   <div class="metric"><span class="small">خودروهای تأییدشده در کاتالوگ</span><b id="countVehicles">۰</b></div>
   <div class="metric"><span class="small">داده‌های مجاز تحلیل بازار</span><b id="countConsented">۰</b></div>
-  <div class="metric"><span class="small">در انتظار بررسی شما</span><b id="countPending">۰</b></div>
-  <div class="metric"><span class="small">حداقل نمونه برای گزارش منطقه</span><b>۵</b></div>
+    <div class="metric"><span class="small">حداقل نمونه برای گزارش منطقه</span><b>۵</b></div>
  </section>
  <section class="card" id="serviceForm">
   <div class="section"><div><h2>ثبت سرویس جدید</h2><div class="sub">مشتری، خودرو، اقلام مصرفی و کیلومتر</div></div></div>
@@ -61,7 +60,7 @@
     <div class="field wide"><label>یادداشت سرویس</label><textarea id="notes" placeholder="موارد مهم، نشتی، وضعیت فیلتر و…"></textarea></div>
    </div>
    <label class="check"><input id="analyticsConsent" type="checkbox"><span>اجازه می‌دهم اطلاعات فنی و مصرفی این سرویس، بدون نام و شماره مشتری، برای تحلیل بازار و برنامه‌ریزی تبلیغات استفاده شود.</span></label>
-   <p class="small">نام، شماره تماس و مشخصات شناسایی مشتری در اختیار برندها قرار نمی‌گیرد.</p>
+   <p class="small">هیچ اطلاعات خام یا مشخصات مشتری به برندها داده نمی‌شود؛ فقط آمار کلی و ناشناس استفاده می‌شود.</p>
    <div class="actions"><button id="saveBtn">ثبت سرویس</button><span class="small">نام و شماره مشتری در گزارش بازار نمایش داده نمی‌شود.</span></div>
   </form>
  </section>
@@ -138,7 +137,7 @@
   $("syncStatus").textContent="در حال دریافت اطلاعات…";
   const results=await Promise.all([api("/api/dashboard/service-data"),api("/api/dashboard/service-analytics")]);
   vehicles=results[0].vehicles||[];records=results[0].records||[];analytics=results[1];
-  $("countRecords").textContent=fa(records.length);$("countPending").textContent=fa(records.filter(r=>r.analytics_status==="pending").length);$("countConsented").textContent=fa(analytics.consented_service_count||0);
+  $("countRecords").textContent=fa(records.length);$("countConsented").textContent=fa(analytics.consented_service_count||0);
   populateCatalog();renderRecords();renderAnalytics();$("syncStatus").textContent="اتصال ابری برقرار است · "+new Date().toLocaleTimeString("fa-IR");
  }
  $("recordForm").addEventListener("submit",async e=>{
