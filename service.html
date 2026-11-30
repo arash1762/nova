@@ -85,16 +85,13 @@
  const API="https://arash-ai-os.arash-tavakoli-arta-ba3.workers.dev";
  const KEY="nova_dashboard_session";
  const requestedView=new URLSearchParams(location.search).get("view")||"service";
- const view=["service","history","stats","review"].includes(requestedView)?requestedView:"service";
+ const view=["service","history","stats"].includes(requestedView)?requestedView:"service";
  const showView=()=>{
   const sections={service:document.getElementById("serviceForm"),history:document.getElementById("history"),stats:document.getElementById("stats"),market:document.getElementById("market")};
-  Object.entries(sections).forEach(([key,node])=>{if(!node)return;const visible=view==="stats"?(key==="stats"||key==="market"):view==="history"||view==="review"?key==="history":key==="service";node.style.display=visible?(key==="stats"?"grid":"block"):"none"});
-  const review=view==="review";
-  if(review){sections.history.style.display="block";sections.service.style.display="none";sections.stats.style.display="none";sections.market.style.display="none";}
-  const titles={service:["ثبت سریع سرویس","اطلاعات خودرو و اقلام واقعاً مصرف‌شده را ثبت کن؛ تاریخ به‌صورت پیش‌فرض امروز است."],history:["سوابق سرویس‌ها","جست‌وجو و مرور سوابق ثبت‌شده."],stats:["آمار و تحلیل بازار","شاخص‌های عملکرد و الگوی مصرف روغن و فیلتر."],review:["بررسی داخلی داده‌ها","این بخش فقط برای مدیریت ARASH است."]};
+  Object.entries(sections).forEach(([key,node])=>{if(!node)return;const visible=view==="stats"?(key==="stats"||key==="market"):view==="history"?key==="history":key==="service";node.style.display=visible?(key==="stats"?"grid":"block"):"none"});
+   const titles={service:["ثبت سریع سرویس","اطلاعات خودرو و اقلام واقعاً مصرف‌شده را ثبت کن؛ تاریخ به‌صورت پیش‌فرض امروز است."],history:["سوابق سرویس‌ها","جست‌وجو و مرور سوابق ثبت‌شده."],stats:["آمار و تحلیل بازار","شاخص‌های عملکرد و الگوی مصرف روغن و فیلتر."]};
   $("viewTitle").textContent=(titles[view]||titles.service)[0];$("viewDescription").textContent=(titles[view]||titles.service)[1];
   if(view==="history")$("recordSearch").placeholder="جست‌وجوی مشتری یا خودرو";
-  if(review){$("recordSearch").placeholder="جست‌وجوی رکورد برای بررسی";$("recordsHeading").textContent="صف بررسی داخلی";}
  };
 
  let token=localStorage.getItem(KEY)||"", records=[], vehicles=[], analytics=null;
@@ -170,16 +167,13 @@
  function renderRecords(){
   const q=val("recordSearch").toLowerCase();
   let list=records.filter(r=>[r.customer_name,r.customer_phone,r.vehicle_make,r.vehicle_model,r.engine_oil_brand,r.oil_filter_brand].join(" ").toLowerCase().includes(q));
-  if(view==="review") list=list.filter(r=>(r.analytics_status||"pending")==="pending");
-  $("recordsHeading").textContent=view==="review"?"بررسی داخلی داده‌ها":"سوابق سرویس‌ها";
+  $("recordsHeading").textContent="سوابق سرویس‌ها";
   $("records").innerHTML=list.length?list.map(r=>{
-   const status=r.analytics_status||"pending";
-   const controls=view==="review"?'<div class="actions"><button type="button" data-review="approved" data-id="'+esc(r.id)+'">تأیید صحت</button><button type="button" data-review="rejected" data-id="'+esc(r.id)+'">رد داده</button></div>':"";
-   const statusLine=view==="review"?'<p>ثبت: '+esc(status==="pending"?"در انتظار بررسی":status)+'</p>':"";
+   const controls="";
+   const statusLine="";
    return '<article class="record"><strong>'+esc([r.vehicle_make,r.vehicle_model,r.vehicle_year].filter(Boolean).join(" "))+' · '+esc(r.customer_name||"بدون نام")+'</strong><p>'+esc([r.city,r.district,r.service_date,r.odometer_km?fa(r.odometer_km)+" کیلومتر":""].filter(Boolean).join(" · "))+'</p><p>روغن مصرف‌شده: '+esc([r.engine_oil_brand,r.engine_oil_product,r.engine_oil_viscosity,r.engine_oil_liters?r.engine_oil_liters+" لیتر":""].filter(Boolean).join(" / ")||"ثبت نشده")+'</p><p>فیلتر روغن: '+esc(r.oil_filter_brand||"—")+' · فیلتر هوا: '+esc(r.air_filter_brand||"—")+' · فیلتر کابین: '+esc(r.cabin_filter_brand||"—")+'</p>'+statusLine+controls+'</article>';
-  }).join(""):'<div class="empty">'+(view==="review"?"موردی برای بررسی باقی نمانده است.":"هنوز سرویسی ثبت نشده است.")+'</div>';
+  }).join(""):'<div class="empty">'+"هنوز سرویسی ثبت نشده است."+'</div>';
  }
- $("records").addEventListener("click",async e=>{const b=e.target.closest("[data-review]");if(!b)return;b.disabled=true;try{await api("/api/dashboard/service-records/"+encodeURIComponent(b.dataset.id)+"/review",{method:"POST",body:{status:b.dataset.review}});await loadAll()}catch(err){alert("ثبت نتیجه بررسی انجام نشد: "+err.message);b.disabled=false}});
  $("recordSearch").addEventListener("input",renderRecords);
  $("refreshBtn").addEventListener("click",()=>loadAll().catch(e=>alert(e.message)));
  if(token){loadAll().then(showApp).catch(e=>{if(e.status===401){token="";localStorage.removeItem(KEY)}loginView("نشست معتبر نیست یا ارتباط برقرار نشد. "+e.message)})}else loginView();
