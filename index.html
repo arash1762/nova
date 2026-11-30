@@ -1,444 +1,217 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>Nova | دستیار شخصی</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090f1c">
+<title>NOVA | فضای مدیریت شخصی</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  padding: 18px;
-  font-family: Tahoma, sans-serif;
-  background: #101827;
-  color: #fff;
-}
-
-.container {
-  max-width: 650px;
-  margin: auto;
-}
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 25px;
-}
-
-.logo {
-  font-size: 28px;
-  font-weight: bold;
-  color: #70e1f5;
-}
-
-.subtitle {
-  color: #9ba8bb;
-  font-size: 12px;
-  margin-top: 7px;
-}
-
-.card {
-  background: #1c293b;
-  border: 1px solid #29394e;
-  border-radius: 18px;
-  padding: 18px;
-  margin-bottom: 17px;
-}
-
-h2 {
-  font-size: 17px;
-  margin-top: 0;
-}
-
-input, textarea, select {
-  width: 100%;
-  padding: 13px;
-  border-radius: 10px;
-  border: 1px solid #34445b;
-  background: #101827;
-  color: white;
-  font-size: 14px;
-  margin-bottom: 10px;
-  outline: none;
-  font-family: Tahoma, sans-serif;
-}
-
-input::placeholder,
-textarea::placeholder {
-  color: #8795a9;
-}
-
-textarea {
-  resize: vertical;
-  min-height: 75px;
-}
-
-button {
-  border: none;
-  padding: 12px 16px;
-  border-radius: 10px;
-  background: #45c7df;
-  color: #10202b;
-  font-weight: bold;
-  cursor: pointer;
-  font-family: Tahoma, sans-serif;
-  font-size: 13px;
-}
-
-button.delete {
-  background: #9e4050;
-  color: white;
-}
-
-button.edit {
-  background: #d5a84c;
-  color: #18202c;
-}
-
-button.secondary {
-  background: #34445b;
-  color: white;
-}
-
-.item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: #26364b;
-  padding: 12px;
-  border-radius: 10px;
-  margin-top: 10px;
-  overflow-wrap: anywhere;
-}
-
-.item span {
-  flex: 1;
-}
-
-.done {
-  text-decoration: line-through;
-  opacity: .5;
-}
-
-.empty {
-  color: #8795a9;
-  font-size: 13px;
-  margin-top: 15px;
-  text-align: center;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.stat {
-  background: #26364b;
-  padding: 14px;
-  border-radius: 12px;
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-
-.stat small {
-  display: block;
-  color: #aab7c9;
-  margin-bottom: 9px;
-  font-size: 12px;
-}
-
-.stat strong {
-  font-size: 15px;
-  display: block;
-}
-
-.income {
-  color: #61dda1;
-}
-
-.expense {
-  color: #ff8c9b;
-}
-
-.balance {
-  color: #70e1f5;
-}
-
-.transaction {
-  background: #26364b;
-  padding: 13px;
-  border-radius: 12px;
-  margin-top: 11px;
-}
-
-.transaction-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  align-items: center;
-}
-
-.transaction-title {
-  font-weight: bold;
-  font-size: 14px;
-}
-
-.transaction-details {
-  color: #aab7c9;
-  font-size: 11px;
-  line-height: 2;
-  margin-top: 7px;
-  overflow-wrap: anywhere;
-}
-
-.transaction-actions {
-  display: flex;
-  gap: 7px;
-  margin-top: 10px;
-}
-
-.transaction-actions button {
-  padding: 7px 11px;
-}
-
-.amount {
-  font-weight: bold;
-  font-size: 13px;
-  white-space: nowrap;
-}
-
-.section-label {
-  color: #70e1f5;
-  font-size: 12px;
-  margin: 12px 0 7px;
-}
-
-footer {
-  text-align: center;
-  color: #64748b;
-  font-size: 11px;
-  margin: 30px 0 15px;
-}
-
-@media(max-width: 380px) {
-  body {
-    padding: 12px;
-  }
-
-  .card {
-    padding: 14px;
-  }
-
-  .stat strong {
-    font-size: 13px;
-  }
-}
-
-/* NOVA cloud login and sync */
-.nova-lock-screen{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(5,12,23,.94);backdrop-filter:blur(12px)}
-.nova-lock-card{width:100%;max-width:390px;background:#1c293b;border:1px solid #34445b;border-radius:20px;padding:24px;box-shadow:0 24px 80px #0008}
-.nova-lock-card h2{color:#70e1f5;margin:0 0 8px}
-.nova-lock-card p{color:#aab7c9;font-size:13px;line-height:2}
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#090f1c;--panel:#101a2b;--panel2:#142238;--line:#24344c;--text:#f3f6fb;--muted:#93a2b8;--cyan:#6ee7ef;--gold:#e6bd78;--green:#69d9a5;--red:#ff8294;--radius:22px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:28px}
+body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1a3150 0,transparent 38%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.app-shell{max-width:1440px;margin:auto;display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;padding:28px 18px;border-left:1px solid var(--line);background:#0b1422d9;backdrop-filter:blur(18px);display:flex;flex-direction:column;gap:34px}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px}
+.brand-mark{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#a0f1ef,#4b9cae);color:#071522;font-size:25px;font-weight:900;box-shadow:0 8px 28px #55dce52b}
+.brand-name{font-size:22px;font-weight:900;letter-spacing:2px;color:#f7fbff}
+.brand-sub{font-size:10px;color:var(--muted);margin-top:1px}
+.nav-label{font-size:10px;color:#62738c;padding:0 12px;margin-bottom:10px;letter-spacing:1px}
+.nav{display:grid;gap:7px}
+.nav a{display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:13px;color:#9eacc0;font-size:13px;transition:.2s}
+.nav a:hover,.nav a.active{background:#1a2b42;color:var(--cyan)}
+.nav-icon{width:22px;text-align:center;font-size:17px}
+.sidebar-bottom{margin-top:auto;padding:15px;border:1px solid var(--line);border-radius:16px;background:#111e30}
+.sidebar-bottom strong{display:block;font-size:12px;margin-bottom:5px}
+.sidebar-bottom span{font-size:10px;color:var(--muted);line-height:1.9}
+.main{min-width:0;padding:28px clamp(16px,3vw,42px) 110px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:28px}
+.eyebrow{font-size:11px;color:var(--muted)}
+.top-title{font-size:17px;font-weight:700;margin-top:3px}
+.top-actions{display:flex;align-items:center;gap:10px}
+.cloud-pill{display:flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid #29465a;border-radius:99px;background:#112b36;color:#9de8df;font-size:10px}
+.cloud-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+.icon-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:9px 13px;font-size:11px}
+.welcome{position:relative;overflow:hidden;padding:28px 30px;border:1px solid #29465a;border-radius:26px;background:linear-gradient(112deg,#142d40 0%,#17243a 58%,#29253a 100%);margin-bottom:22px}
+.welcome:after{content:"✦";position:absolute;left:7%;top:-44px;font-size:190px;color:#c0f7f20c;transform:rotate(12deg);pointer-events:none}
+.welcome-kicker{font-size:11px;color:#9ddde1;margin-bottom:8px}
+.welcome h1{font-size:clamp(22px,3vw,32px);line-height:1.5;margin:0 0 8px;font-weight:800}
+.welcome p{font-size:12px;color:#aebed0;margin:0;line-height:2}
+.welcome-date{display:inline-flex;margin-top:18px;padding:7px 12px;border-radius:10px;background:#07152155;color:#c5d7e7;font-size:11px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 14px}
+.section-head h2{font-size:16px;margin:0;font-weight:800}
+.section-head p{font-size:10px;color:var(--muted);margin:4px 0 0}
+.mini-label{font-size:10px;color:#8193aa}
+.overview-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.metric{position:relative;overflow:hidden;padding:17px 18px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,#142238,#101a2b)}
+.metric:after{content:"";position:absolute;width:75px;height:75px;border-radius:50%;left:-25px;bottom:-35px;background:#6ee7ef0a}
+.metric-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:10px}
+.metric-icon{width:31px;height:31px;border-radius:11px;display:grid;place-items:center;background:#20364c;font-size:15px}
+.metric strong{display:block;margin-top:13px;font-size:clamp(13px,1.5vw,19px);font-weight:800;overflow-wrap:anywhere}
+.income{color:var(--green)!important}.expense{color:var(--red)!important}.balance{color:var(--cyan)!important}
+.quick-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 28px}
+.quick-card{display:flex;align-items:center;gap:12px;text-align:right;padding:14px 16px;border:1px solid var(--line);border-radius:17px;background:#111d2e;transition:.2s}
+.quick-card:hover{transform:translateY(-2px);border-color:#477184;background:#16273b}
+.quick-icon{width:38px;height:38px;flex:none;border-radius:13px;display:grid;place-items:center;background:#1d3448;font-size:18px}
+.quick-card strong{display:block;font-size:12px}.quick-card small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.card{background:linear-gradient(145deg,#121f32,#101a2a);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:18px;min-width:0;box-shadow:0 12px 36px #00000012}
+.card h2{font-size:16px;margin:0 0 6px}
+.card-intro{font-size:11px;color:var(--muted);margin:0 0 18px}
+.finance-layout{display:grid;grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr);gap:20px;align-items:start}
+.form-panel{padding:17px;border:1px solid #25364d;border-radius:17px;background:#0d1726}
+.panel-title{font-size:12px;font-weight:700;margin:0 0 14px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.form-grid .wide{grid-column:1/-1}
+input,textarea,select{width:100%;padding:12px 13px;border-radius:12px;border:1px solid #2a3b53;background:#0b1524;color:#f3f6fb;font-size:12px;margin-bottom:10px;outline:none;min-width:0}
+input:focus,textarea:focus,select:focus{border-color:#5dc6d1;box-shadow:0 0 0 3px #5dc6d115}
+input::placeholder,textarea::placeholder{color:#687b94}
+textarea{resize:vertical;min-height:82px}
+button{border:0;padding:11px 15px;border-radius:12px;background:linear-gradient(110deg,#8ce8e7,#56b8c9);color:#09202b;font-size:12px;font-weight:800}
+button:disabled{opacity:.55;cursor:wait}
+button.secondary,.icon-btn{background:#24364d;color:#dce8f5}
+button.delete{background:#59303d;color:#ffc3cc}
+button.edit{background:#51432c;color:#f2d69e}
+.form-actions{display:flex;gap:8px;flex-wrap:wrap}
+.form-actions button{flex:1}
+.field-label{display:block;font-size:10px;color:#93a4b9;margin:2px 0 7px}
+.list-tools{display:grid;grid-template-columns:1fr 160px;gap:9px;margin-bottom:10px}
+.list-tools input,.list-tools select{margin:0}
+.transaction{padding:14px 15px;border:1px solid #24364b;border-radius:15px;background:#142238;margin-top:10px}
+.transaction-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.transaction-title{font-weight:700;font-size:12px}
+.transaction-details{color:#91a2b8;font-size:10px;line-height:2.1;margin-top:8px;overflow-wrap:anywhere}
+.transaction-actions{display:flex;gap:7px;margin-top:10px}
+.transaction-actions button{padding:7px 11px;font-size:10px}
+.amount{font-weight:800;font-size:12px;white-space:nowrap}
+.item{display:flex;align-items:center;gap:10px;background:#142238;padding:12px;border:1px solid #263950;border-radius:13px;margin-top:9px;overflow-wrap:anywhere}
+.item span{flex:1;font-size:12px;line-height:1.8}
+.item input[type=checkbox]{width:auto;margin:0;accent-color:#6ee7ef}
+.done{text-decoration:line-through;opacity:.48}
+.empty{color:#7f91a9;font-size:11px;margin:18px 0;text-align:center;padding:18px;border:1px dashed #2b3b52;border-radius:13px}
+.workspace-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.workspace-grid .card{height:100%}
+.note-copy{font-size:11px!important;color:#9cacc0!important;margin-top:5px;white-space:pre-wrap}
+footer{text-align:center;color:#53647b;font-size:10px;margin:34px 0 10px;letter-spacing:.5px}
+.nova-lock-screen{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:22px;background:#050b16ed;backdrop-filter:blur(18px)}
+.nova-lock-card{width:100%;max-width:390px;background:linear-gradient(145deg,#17283e,#101a2b);border:1px solid #344c62;border-radius:25px;padding:28px;box-shadow:0 28px 90px #0009}
+.nova-lock-card h2{color:var(--cyan);margin:17px 0 7px;font-size:19px}
+.nova-lock-card p{color:#aabbd0;font-size:12px;line-height:2}
 .nova-lock-card button{width:100%;margin-top:5px}
-.nova-lock-card .nova-error{color:#ff9aa8;min-height:22px;font-size:12px;margin-top:10px}
-body.nova-locked .container{filter:blur(5px);pointer-events:none;user-select:none}
-.nova-sync-bar{position:fixed;z-index:20;bottom:12px;left:12px;right:12px;max-width:650px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;border:1px solid #34445b;border-radius:13px;background:#182638ed;box-shadow:0 8px 30px #0005;font-size:11px;color:#b8c6d9}
-.nova-sync-bar button{padding:8px 11px;font-size:11px;white-space:nowrap}
-
+.nova-lock-card .nova-error{color:#ff9aa8;min-height:22px;font-size:11px;margin-top:10px}
+body.nova-locked .app-shell{filter:blur(5px);pointer-events:none;user-select:none}
+.nova-sync-bar{position:fixed;z-index:30;bottom:16px;left:18px;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 13px;border:1px solid #31465d;border-radius:14px;background:#101d2eeF;box-shadow:0 10px 34px #0007;font-size:10px;color:#b9c9dc;backdrop-filter:blur(15px)}
+.nova-sync-bar button{padding:8px 11px;font-size:10px}
+@media(max-width:1050px){.overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.finance-layout{grid-template-columns:1fr}.form-panel{order:0}}
+@media(max-width:760px){.app-shell{display:block}.sidebar{position:relative;top:auto;height:auto;padding:14px 16px;border-left:0;border-bottom:1px solid var(--line);gap:13px}.brand{padding:0}.brand-mark{width:36px;height:36px}.brand-name{font-size:19px}.nav-wrap{overflow-x:auto}.nav-label,.sidebar-bottom{display:none}.nav{display:flex;gap:6px;width:max-content}.nav a{padding:9px 12px;font-size:11px;white-space:nowrap}.nav-icon{font-size:14px}.main{padding:18px 14px 110px}.topbar{margin-bottom:18px}.welcome{padding:23px 20px;border-radius:21px}.welcome h1{font-size:23px}.overview-grid{gap:9px}.metric{padding:13px}.metric strong{font-size:14px}.quick-actions{gap:8px}.quick-card{padding:11px 9px;gap:8px}.quick-icon{width:31px;height:31px;font-size:15px}.quick-card strong{font-size:10px}.quick-card small{font-size:9px}.card{padding:16px;border-radius:18px}.workspace-grid{grid-template-columns:1fr}.nova-sync-bar{bottom:10px;left:10px;right:10px;justify-content:space-between}.list-tools{grid-template-columns:1fr 125px}}
+@media(max-width:390px){.quick-card{flex-direction:column;align-items:flex-start}.quick-card small{display:none}.overview-grid{grid-template-columns:1fr 1fr}.top-title{font-size:14px}.cloud-pill{font-size:9px;padding:8px}}
 </style>
 </head>
-
 <body class="nova-locked">
-
 <div id="novaLoginScreen" class="nova-lock-screen">
   <form class="nova-lock-card" onsubmit="novaLogin(event)">
-    <div class="logo">✦ NOVA</div>
-    <h2>ورود امن به داشبورد</h2>
-    <p>برای دسترسی به اطلاعات شخصی و همگام‌سازی با ققنوس ۷۲، رمز داشبورد را وارد کن.</p>
+    <div class="brand"><div class="brand-mark">✦</div><div><div class="brand-name">NOVA</div><div class="brand-sub">PERSONAL COMMAND CENTER</div></div></div>
+    <h2>خوش برگشتی</h2>
+    <p>برای ورود به فضای شخصی و دریافت اطلاعات همگام‌شده با ققنوس ۷۲، رمز داشبورد را وارد کن.</p>
     <input id="novaPassword" type="password" autocomplete="current-password" placeholder="رمز داشبورد" required>
-    <button id="novaLoginButton" type="submit">ورود به NOVA</button>
+    <button id="novaLoginButton" type="submit">ورود به فضای شخصی ←</button>
     <div id="novaLoginError" class="nova-error"></div>
   </form>
 </div>
 
-<div class="nova-sync-bar">
-  <span id="novaSyncStatus">در انتظار ورود امن</span>
-  <button type="button" onclick="novaSyncNow()">همگام‌سازی</button>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">✦</div><div><div class="brand-name">NOVA</div><div class="brand-sub">PERSONAL OS · PHOENIX 72</div></div></div>
+    <div class="nav-wrap">
+      <div class="nav-label">فضای کاری</div>
+      <nav class="nav">
+        <a class="active" href="#overview"><span class="nav-icon">⌂</span> نمای کلی</a>
+        <a href="#financeSection"><span class="nav-icon">◈</span> امور مالی</a>
+        <a href="#tasksSection"><span class="nav-icon">✓</span> کارها</a>
+        <a href="#notesSection"><span class="nav-icon">▤</span> یادداشت‌ها</a>
+      </nav>
+    </div>
+    <div class="sidebar-bottom"><strong>✦ یک قدم در هر روز</strong><span>تمرکز، نظم و آگاهی؛ ابزارهایی برای اینکه کنترل روزت دست خودت باشد.</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">PERSONAL COMMAND CENTER</div><div class="top-title">فضای مدیریت شخصی</div></div>
+      <div class="top-actions"><div class="cloud-pill"><span class="cloud-dot"></span> اتصال ققنوس ۷۲</div></div>
+    </header>
+
+    <section class="welcome" id="overview">
+      <div class="welcome-kicker">✦ خوش اومدی به فضای خودت</div>
+      <h1>امروز رو آگاهانه بساز.</h1>
+      <p>اینجا مرکز مدیریت کارها، امور مالی و یادداشت‌های توست.<br>یک نگاه کلی بنداز و از مهم‌ترین قدم شروع کن.</p>
+      <div class="welcome-date" id="date"></div>
+    </section>
+
+    <div class="section-head"><div><h2>نمای کلی</h2><p>خلاصه وضعیت ثبت‌شده در NOVA</p></div><span class="mini-label">LIVE OVERVIEW</span></div>
+    <section class="overview-grid">
+      <div class="metric"><div class="metric-top"><span>مانده حساب</span><span class="metric-icon">◉</span></div><strong class="balance" id="balance">۰ تومان</strong></div>
+      <div class="metric"><div class="metric-top"><span>مجموع درآمد</span><span class="metric-icon">↗</span></div><strong class="income" id="totalIncome">۰ تومان</strong></div>
+      <div class="metric"><div class="metric-top"><span>مجموع هزینه</span><span class="metric-icon">↘</span></div><strong class="expense" id="totalExpense">۰ تومان</strong></div>
+      <div class="metric"><div class="metric-top"><span>هزینه امروز</span><span class="metric-icon">◷</span></div><strong id="todayExpense">۰ تومان</strong></div>
+    </section>
+
+    <div class="section-head"><div><h2>دسترسی سریع</h2><p>مستقیم برو سراغ کاری که می‌خواهی انجام بدهی</p></div></div>
+    <section class="quick-actions">
+      <a class="quick-card" href="#financeSection"><span class="quick-icon">＋</span><span><strong>ثبت تراکنش</strong><small>درآمد یا هزینه جدید</small></span></a>
+      <a class="quick-card" href="#tasksSection"><span class="quick-icon">✓</span><span><strong>مدیریت کارها</strong><small>برنامه امروزت</small></span></a>
+      <a class="quick-card" href="#notesSection"><span class="quick-icon">✎</span><span><strong>یادداشت تازه</strong><small>ایده‌ها و نکته‌ها</small></span></a>
+    </section>
+
+    <section class="card" id="financeSection">
+      <div class="section-head" style="margin:0 0 18px"><div><h2>◈ امور مالی</h2><p>ثبت و پیگیری دخل‌وخرج شخصی</p></div><span class="mini-label">FINANCE</span></div>
+      <div class="finance-layout">
+        <div class="form-panel">
+          <h3 class="panel-title">ثبت تراکنش جدید</h3>
+          <div class="form-grid">
+            <div><label class="field-label">نوع تراکنش</label><select id="transactionType"><option value="expense">هزینه</option><option value="income">درآمد</option></select></div>
+            <div><label class="field-label">مبلغ به تومان</label><input id="transactionAmount" type="text" inputmode="numeric" placeholder="مثلاً ۲۵۰۰۰۰"></div>
+            <div class="wide"><label class="field-label">عنوان</label><input id="transactionTitle" type="text" placeholder="مثلاً خرید روزانه"></div>
+            <div><label class="field-label">دسته‌بندی</label><select id="transactionCategory"></select></div>
+            <div><label class="field-label">حساب</label><select id="transactionAccount"><option value="نقدی">نقدی</option><option value="کارت بانکی">کارت بانکی</option><option value="پس‌انداز">پس‌انداز</option><option value="سایر">سایر</option></select></div>
+            <div class="wide"><label class="field-label">روش پرداخت</label><select id="transactionMethod"><option value="کارت">پرداخت با کارت</option><option value="نقدی">پرداخت نقدی</option><option value="انتقال بانکی">انتقال بانکی</option><option value="آنلاین">پرداخت آنلاین</option><option value="سایر">سایر</option></select></div>
+            <div class="wide"><label class="field-label">تاریخ و ساعت</label><input id="transactionDate" type="datetime-local"></div>
+            <div class="wide"><label class="field-label">توضیحات</label><textarea id="transactionDescription" placeholder="توضیحات بیشتر (اختیاری)"></textarea></div>
+          </div>
+          <div class="form-actions"><button id="saveTransactionButton" onclick="saveTransaction()">＋ ثبت تراکنش</button><button id="cancelEditButton" class="secondary" onclick="cancelEdit()" style="display:none">لغو ویرایش</button></div>
+        </div>
+        <div>
+          <h3 class="panel-title">سوابق تراکنش‌ها</h3>
+          <div class="list-tools"><input id="transactionSearch" type="search" placeholder="جست‌وجو..." oninput="renderTransactions()"><select id="transactionFilter" onchange="renderTransactions()"><option value="all">همه تراکنش‌ها</option><option value="expense">هزینه‌ها</option><option value="income">درآمدها</option></select></div>
+          <div id="transactionList"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <section class="card" id="tasksSection">
+        <div class="section-head" style="margin:0 0 15px"><div><h2>✓ کارهای من</h2><p>قدم‌های کوچک، پیشرفت واقعی</p></div><span class="mini-label">TASKS</span></div>
+        <input id="taskInput" placeholder="کار جدیدت رو بنویس...">
+        <button onclick="addTask()">＋ افزودن به فهرست</button>
+        <div id="taskList"></div>
+      </section>
+
+      <section class="card" id="notesSection">
+        <div class="section-head" style="margin:0 0 15px"><div><h2>▤ یادداشت‌ها</h2><p>ایده‌ها و چیزهایی که نباید فراموش شوند</p></div><span class="mini-label">NOTES</span></div>
+        <input id="noteTitle" placeholder="عنوان یادداشت">
+        <textarea id="noteText" placeholder="یادداشتت رو اینجا بنویس..."></textarea>
+        <button onclick="addNote()">＋ ذخیره یادداشت</button>
+        <div id="noteList"></div>
+      </section>
+    </div>
+
+    <footer>NOVA PERSONAL OS · POWERED BY PHOENIX 72</footer>
+  </main>
 </div>
 
-<div class="container">
-
-<header>
-  <div>
-    <div class="logo">✦ NOVA</div>
-    <div class="subtitle">دستیار هوشمند شخصی تو</div>
-  </div>
-  <div style="font-size:30px">🪐</div>
-</header>
-
-<section class="card">
-  <h2>👋 خوش اومدی!</h2>
-  <p id="date" class="subtitle"></p>
-  <p>امروز قراره چه کاری انجام بدیم؟</p>
-</section>
-
-<!-- مدیریت مالی -->
-
-<section class="card">
-  <h2>💰 مدیریت مالی</h2>
-
-  <div class="grid">
-    <div class="stat">
-      <small>مجموع درآمد</small>
-      <strong class="income" id="totalIncome">۰ تومان</strong>
-    </div>
-
-    <div class="stat">
-      <small>مجموع هزینه</small>
-      <strong class="expense" id="totalExpense">۰ تومان</strong>
-    </div>
-
-    <div class="stat">
-      <small>مانده حساب</small>
-      <strong class="balance" id="balance">۰ تومان</strong>
-    </div>
-
-    <div class="stat">
-      <small>هزینه امروز</small>
-      <strong id="todayExpense">۰ تومان</strong>
-    </div>
-  </div>
-
-  <div class="section-label">ثبت تراکنش جدید</div>
-
-  <select id="transactionType">
-    <option value="expense">هزینه</option>
-    <option value="income">درآمد</option>
-  </select>
-
-  <input
-    id="transactionAmount"
-    type="text"
-    inputmode="numeric"
-    placeholder="مبلغ به تومان"
-  >
-
-  <input
-    id="transactionTitle"
-    type="text"
-    placeholder="عنوان، مثلاً خرید بنزین"
-  >
-
-  <select id="transactionCategory"></select>
-
-  <select id="transactionAccount">
-    <option value="نقدی">نقدی</option>
-    <option value="کارت بانکی">کارت بانکی</option>
-    <option value="پس‌انداز">پس‌انداز</option>
-    <option value="سایر">سایر</option>
-  </select>
-
-  <select id="transactionMethod">
-    <option value="کارت">پرداخت با کارت</option>
-    <option value="نقدی">پرداخت نقدی</option>
-    <option value="انتقال بانکی">انتقال بانکی</option>
-    <option value="آنلاین">پرداخت آنلاین</option>
-    <option value="سایر">سایر</option>
-  </select>
-
-  <label class="section-label">تاریخ و ساعت</label>
-
-  <input
-    id="transactionDate"
-    type="datetime-local"
-  >
-
-  <textarea
-    id="transactionDescription"
-    placeholder="توضیحات بیشتر (اختیاری)"
-  ></textarea>
-
-  <button id="saveTransactionButton" onclick="saveTransaction()">
-    + ثبت تراکنش
-  </button>
-
-  <button
-    id="cancelEditButton"
-    class="secondary"
-    onclick="cancelEdit()"
-    style="display:none"
-  >
-    لغو ویرایش
-  </button>
-
-  <div class="section-label">جست‌وجو در تراکنش‌ها</div>
-
-  <input
-    id="transactionSearch"
-    type="search"
-    placeholder="جست‌وجوی عنوان یا دسته‌بندی..."
-    oninput="renderTransactions()"
-  >
-
-  <select id="transactionFilter" onchange="renderTransactions()">
-    <option value="all">همه تراکنش‌ها</option>
-    <option value="expense">فقط هزینه‌ها</option>
-    <option value="income">فقط درآمدها</option>
-  </select>
-
-  <div class="section-label">سوابق تراکنش‌ها</div>
-  <div id="transactionList"></div>
-
-</section>
-
-<!-- مدیریت کارها -->
-
-<section class="card">
-  <h2>📋 مدیریت کارها</h2>
-
-  <input
-    id="taskInput"
-    placeholder="کار جدیدت رو بنویس..."
-  >
-
-  <button onclick="addTask()">+ افزودن کار</button>
-
-  <div id="taskList"></div>
-</section>
-
-<!-- یادداشت ها -->
-
-<section class="card">
-  <h2>📝 یادداشت‌ها</h2>
-
-  <input
-    id="noteTitle"
-    placeholder="عنوان یادداشت"
-  >
-
-  <textarea
-    id="noteText"
-    placeholder="یادداشتت رو اینجا بنویس..."
-  ></textarea>
-
-  <button onclick="addNote()">+ ذخیره یادداشت</button>
-
-  <div id="noteList"></div>
-</section>
-
-<footer>
-  NOVA PERSONAL ASSISTANT · PHOENIX 72
-</footer>
-
-</div>
+<div class="nova-sync-bar"><span id="novaSyncStatus">در انتظار ورود امن</span><button type="button" onclick="novaSyncNow()">همگام‌سازی</button></div>
 
 <script>
 
@@ -1044,8 +817,6 @@ renderNotes();
 renderFinance();
 
 </script>
-
-
 <script>
 (() => {
   "use strict";
@@ -1276,6 +1047,5 @@ renderFinance();
   restoreSession();
 })();
 </script>
-
 </body>
 </html>
