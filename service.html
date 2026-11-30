@@ -6,7 +6,7 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 :root{--bg:#090f1c;--panel:#101a2b;--panel2:#142238;--line:#293b53;--text:#f3f6fb;--muted:#93a2b8;--cyan:#6ee7ef;--green:#69d9a5;--gold:#e6bd78;--red:#ff8294}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1a3150 0,transparent 38%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif}.wrap{max-width:1200px;margin:auto;padding:20px 16px 90px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.brand{font-weight:900;font-size:21px;letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:0}.top a{color:var(--cyan);font-size:12px;text-decoration:none}.hero,.card{background:linear-gradient(145deg,#142238,#101a2b);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:16px}.hero{background:linear-gradient(112deg,#142d40,#17243a 60%,#29253a)}h1{font-size:22px;margin:0 0 7px}.sub,.muted{color:var(--muted);font-size:11px;line-height:2}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.metric{background:#0d1726;border:1px solid var(--line);border-radius:15px;padding:14px}.metric b{display:block;font-size:20px;color:var(--cyan);margin-top:6px}.section{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 14px}.section h2{font-size:16px;margin:0}.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.field{min-width:0}.field.wide{grid-column:1/-1}label{display:block;color:#aabbd0;font-size:10px;margin:0 0 6px}input,select,textarea{width:100%;padding:11px 12px;background:#0b1524;color:var(--text);border:1px solid #2a3b53;border-radius:11px;font:inherit;font-size:12px;min-width:0}textarea{min-height:70px;resize:vertical}input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan)}button{border:0;border-radius:11px;padding:11px 16px;background:linear-gradient(110deg,#8ce8e7,#56b8c9);color:#09202b;font:inherit;font-size:12px;font-weight:800;cursor:pointer}button:disabled{opacity:.5}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}.check{display:flex;align-items:flex-start;gap:8px;margin-top:12px;color:#c5d3e3;font-size:11px;line-height:1.9}.check input{width:auto;margin-top:5px}.list{display:grid;gap:9px}.record,.stat{background:#0d1726;border:1px solid var(--line);border-radius:14px;padding:13px}.record strong{font-size:12px}.record p{margin:5px 0 0;color:var(--muted);font-size:10px;line-height:2}.stat{display:flex;justify-content:space-between;gap:10px;font-size:11px}.stat b{color:var(--cyan)}.empty{border:1px dashed #34465e;border-radius:13px;padding:18px;text-align:center;color:var(--muted);font-size:11px;line-height:2}.hint{background:#102b35;border:1px solid #28515b;color:#bce8e5;border-radius:12px;padding:12px;font-size:11px;line-height:2;margin:12px 0}.warning{background:#322b1c;border:1px solid #65512d;color:#f0d7a6;border-radius:12px;padding:12px;font-size:11px;line-height:2;margin:12px 0}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs a{padding:8px 12px;background:#1b2c42;border-radius:10px;color:#c5d3e3;text-decoration:none;font-size:11px}.login{max-width:390px;margin:12vh auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:25px}.login-meta{display:grid;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);line-height:2}.login-meta b{color:#dce8f4}.login h2{margin:0 0 8px;color:var(--cyan)}#app{display:none}.small{font-size:10px;color:var(--muted)}.tabs a.active{background:linear-gradient(110deg,#8ce8e7,#56b8c9);color:#09202b;font-weight:800}.market-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.market-block{background:#0d1726;border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0}.market-block .section{margin:0 0 10px}.market-block .section h2{font-size:13px}.market-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.market-intro .hint{flex:1;min-width:230px;margin:0}.footer{margin-top:22px;padding:20px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#101a2b,#0c1523)}.footer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:15px}.footer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.footer-item{background:#0b1524;border:1px solid var(--line);border-radius:13px;padding:13px}.footer-item b{display:block;font-size:12px;margin-bottom:5px;color:#dce8f4}.footer-item span{font-size:10px;line-height:2;color:var(--muted)}.version{display:inline-flex;align-items:center;border:1px solid #31515d;border-radius:20px;padding:4px 9px;color:var(--cyan);font-size:10px;white-space:nowrap}.footer-note{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:10px;line-height:2;color:var(--muted)}@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.wrap{padding:14px 11px 80px}.hero,.card{padding:15px}.formgrid{grid-template-columns:1fr}.field.wide{grid-column:auto}.top{align-items:flex-start}h1{font-size:19px}.market-grid,.footer-grid{grid-template-columns:1fr}.tabs{gap:5px}.tabs a{padding:7px 9px;font-size:10px}}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1a3150 0,transparent 38%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif}.wrap{max-width:1200px;margin:auto;padding:20px 16px 90px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.brand{font-weight:900;font-size:21px;letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:0}.top a{color:var(--cyan);font-size:12px;text-decoration:none}.hero,.card{background:linear-gradient(145deg,#142238,#101a2b);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:16px}.hero{background:linear-gradient(112deg,#142d40,#17243a 60%,#29253a)}h1{font-size:22px;margin:0 0 7px}.sub,.muted{color:var(--muted);font-size:11px;line-height:2}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.metric{background:#0d1726;border:1px solid var(--line);border-radius:15px;padding:14px}.metric b{display:block;font-size:20px;color:var(--cyan);margin-top:6px}.section{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 14px}.section h2{font-size:16px;margin:0}.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.field{min-width:0}.field.wide{grid-column:1/-1}label{display:block;color:#aabbd0;font-size:10px;margin:0 0 6px}input,select,textarea{width:100%;padding:11px 12px;background:#0b1524;color:var(--text);border:1px solid #2a3b53;border-radius:11px;font:inherit;font-size:12px;min-width:0}textarea{min-height:70px;resize:vertical}input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan)}button{border:0;border-radius:11px;padding:11px 16px;background:linear-gradient(110deg,#8ce8e7,#56b8c9);color:#09202b;font:inherit;font-size:12px;font-weight:800;cursor:pointer}button:disabled{opacity:.5}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}.check{display:flex;align-items:flex-start;gap:8px;margin-top:12px;color:#c5d3e3;font-size:11px;line-height:1.9}.check input{width:auto;margin-top:5px}.list{display:grid;gap:9px}.record,.stat{background:#0d1726;border:1px solid var(--line);border-radius:14px;padding:13px}.record strong{font-size:12px}.record p{margin:5px 0 0;color:var(--muted);font-size:10px;line-height:2}.stat{display:flex;justify-content:space-between;gap:10px;font-size:11px}.stat b{color:var(--cyan)}.empty{border:1px dashed #34465e;border-radius:13px;padding:18px;text-align:center;color:var(--muted);font-size:11px;line-height:2}.hint{background:#102b35;border:1px solid #28515b;color:#bce8e5;border-radius:12px;padding:12px;font-size:11px;line-height:2;margin:12px 0}.warning{background:#322b1c;border:1px solid #65512d;color:#f0d7a6;border-radius:12px;padding:12px;font-size:11px;line-height:2;margin:12px 0}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs a{padding:8px 12px;background:#1b2c42;border-radius:10px;color:#c5d3e3;text-decoration:none;font-size:11px}.login{max-width:390px;margin:12vh auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:25px}.login-meta{display:grid;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);line-height:2}.login-meta b{color:#dce8f4}.support-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.support-card{background:#0d1726;border:1px solid var(--line);border-radius:15px;padding:16px}.support-card h3{font-size:13px;margin:0 0 9px}.support-card p{font-size:11px;color:var(--muted);line-height:2;margin:5px 0}.phone-link{display:block;color:var(--cyan);font-size:14px;font-weight:800;text-decoration:none;direction:ltr;text-align:right;margin:9px 0}.footer-mini{margin:18px 0 0;text-align:center;color:var(--muted);font-size:10px;padding:10px;border-top:1px solid var(--line)}.location-note{font-size:10px;color:var(--muted);margin-top:5px}@media(max-width:480px){.support-grid{grid-template-columns:1fr}}.login h2{margin:0 0 8px;color:var(--cyan)}#app{display:none}.small{font-size:10px;color:var(--muted)}.tabs a.active{background:linear-gradient(110deg,#8ce8e7,#56b8c9);color:#09202b;font-weight:800}.market-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.market-block{background:#0d1726;border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0}.market-block .section{margin:0 0 10px}.market-block .section h2{font-size:13px}.market-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.market-intro .hint{flex:1;min-width:230px;margin:0}.footer{margin-top:22px;padding:20px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#101a2b,#0c1523)}.footer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:15px}.footer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.footer-item{background:#0b1524;border:1px solid var(--line);border-radius:13px;padding:13px}.footer-item b{display:block;font-size:12px;margin-bottom:5px;color:#dce8f4}.footer-item span{font-size:10px;line-height:2;color:var(--muted)}.version{display:inline-flex;align-items:center;border:1px solid #31515d;border-radius:20px;padding:4px 9px;color:var(--cyan);font-size:10px;white-space:nowrap}.footer-note{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:10px;line-height:2;color:var(--muted)}@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.wrap{padding:14px 11px 80px}.hero,.card{padding:15px}.formgrid{grid-template-columns:1fr}.field.wide{grid-column:auto}.top{align-items:flex-start}h1{font-size:19px}.market-grid,.footer-grid{grid-template-columns:1fr}.tabs{gap:5px}.tabs a{padding:7px 9px;font-size:10px}}
 </style>
 </head>
 <body>
@@ -14,10 +14,10 @@
  <div class="brand">NOVA <small>ARASH AI · PHOENIX 72</small><span class="version">نسخه آزمایشی 0.2.0</span></div><h2>ورود امن</h2>
  <p class="sub">با همان رمز داشبورد NOVA وارد شو.</p>
  <form id="loginForm"><input id="password" type="password" autocomplete="current-password" placeholder="رمز داشبورد" required><div class="actions"><button id="loginBtn">ورود</button></div><p id="loginError" class="small"></p></form>
- <div class="login-meta"><div class="small"><b>پشتیبانی کاربران</b><br>تماس، واتساپ و ایمیل پشتیبانی: به‌زودی اعلام می‌شود</div><div class="small"><b>توسعه و مالکیت محصول</b><br>تیم ARASH AI · محصول NOVA · Phoenix 72</div></div>
+ <div class="login-meta"><div class="small"><b>توسعه و مالکیت محصول</b><br>تیم ARASH AI · محصول NOVA · Phoenix 72</div></div>
 </div>
 <div id="app" class="wrap">
- <header class="top"><div class="brand">NOVA <small>WORKSHOP INTELLIGENCE · PHOENIX 72</small><span class="version">نسخه آزمایشی 0.2.0</span></div><nav class="tabs"><a data-view="service" href="service.html">ثبت سرویس</a><a data-view="history" href="service.html?view=history">سوابق</a><a data-view="stats" href="service.html?view=stats">آمار</a><a data-view="market" href="service.html?view=market">تحلیل بازار</a></nav></header>
+ <header class="top"><div class="brand">NOVA <small>WORKSHOP INTELLIGENCE · PHOENIX 72</small><span class="version">نسخه آزمایشی 0.2.1</span></div><nav class="tabs"><a data-view="service" href="service.html">ثبت سرویس</a><a data-view="history" href="service.html?view=history">سوابق</a><a data-view="stats" href="service.html?view=stats">آمار</a><a data-view="market" href="service.html?view=market">تحلیل بازار</a><a data-view="support" href="service.html?view=support">پشتیبانی</a></nav></header>
  <section class="hero"><h1 id="viewTitle">ثبت سریع سرویس</h1><p class="sub" id="viewDescription">اطلاعات خودرو و اقلام واقعاً مصرف‌شده را ثبت کن؛ تاریخ به‌صورت پیش‌فرض امروز است.</p><div class="small" id="syncStatus">در حال اتصال…</div></section>
  <section class="grid" id="stats">
   <div class="metric"><span class="small">سرویس‌های ثبت‌شده شما</span><b id="countRecords">۰</b></div>
@@ -30,8 +30,6 @@
   <div id="catalogHint" class="warning">کاتالوگ فنی هنوز خودروی تأییدشده ندارد. تا زمان اتصال منبع معتبر، مشخصات فنی را حدس نمی‌زنیم؛ اطلاعات خودرو را دستی ثبت کن.</div>
   <form id="recordForm">
    <div class="formgrid">
-    <div class="field"><label>شهر *</label><input id="city" value="شهرکرد" required></div>
-    <div class="field"><label>منطقه / محله</label><input id="district" placeholder="مثلاً مرکز شهر"></div>
     <div class="field"><label>نام اتوسرویس</label><input id="shopName" placeholder="نام مجموعه"></div>
     <div class="field"><label>نام مشتری</label><input id="customerName" placeholder="نام و نام خانوادگی"></div>
     <div class="field"><label>موبایل مشتری</label><input id="customerPhone" inputmode="tel" placeholder="اختیاری"></div>
@@ -77,19 +75,19 @@
    <div class="market-block"><div class="section"><h2>تقاضا به تفکیک منطقه</h2></div><div id="regionStats" class="list"></div></div>
   </div>
  </section>
+ <section class="card" id="support">
+  <div class="section"><div><h2>پشتیبانی و ارتباط با ما</h2><div class="sub">برای راهنمایی، گزارش خطا، پیشنهاد قابلیت یا همکاری با تیم NOVA</div></div></div>
+  <div class="support-grid">
+   <div class="support-card"><h3>تماس با پشتیبانی</h3><p>برای تماس مستقیم با تیم:</p><a class="phone-link" href="tel:+989139827543">۰۹۱۳۹۸۲۷۵۴۳</a><a class="phone-link" href="tel:+989399827543">۰۹۳۹۹۸۲۷۵۴۳</a><a class="phone-link" href="tel:+989109827543">۰۹۱۰۹۸۲۷۵۴۳</a></div>
+   <div class="support-card"><h3>واتساپ</h3><p>برای شروع گفتگو از یکی از شماره‌های پشتیبانی استفاده کن. در صورت فعال بودن واتساپ روی شماره، گفتگو باز می‌شود.</p><a class="phone-link" href="https://wa.me/989139827543" target="_blank" rel="noopener">واتساپ پشتیبانی ۱</a><a class="phone-link" href="https://wa.me/989399827543" target="_blank" rel="noopener">واتساپ پشتیبانی ۲</a><a class="phone-link" href="https://wa.me/989109827543" target="_blank" rel="noopener">واتساپ پشتیبانی ۳</a></div>
+   <div class="support-card"><h3>ارتباط و پیشنهادها</h3><p>پیشنهاد قابلیت، گزارش مشکل و درخواست همکاری را تلفنی یا در واتساپ مطرح کن.</p><p>ایمیل و کانال تیکتینگ رسمی در نسخه‌های بعدی اضافه می‌شود.</p></div>
+  </div>
+ </section>
  <section class="card" id="history">
   <div class="section"><div><h2 id="recordsHeading">سوابق سرویس‌ها</h2><div class="sub">اطلاعات مشتری فقط در حساب همین اتوسرویس قابل مشاهده است.</div></div><input id="recordSearch" style="max-width:230px;margin:0" placeholder="جست‌وجوی مشتری یا خودرو"></div>
   <div id="records" class="list"></div>
  </section>
- <footer class="footer">
-  <div class="footer-head"><div><div class="brand">NOVA <small>محصولی از ARASH AI · PHOENIX 72</small></div><p class="sub">ابزار هوشمند مدیریت سرویس و شناخت بهتر بازار اتوسرویس‌ها.</p></div><span class="version">نسخه آزمایشی 0.2.0</span></div>
-  <div class="footer-grid">
-   <div class="footer-item"><b>پشتیبانی کاربران</b><span>تماس تلفنی: به‌زودی اعلام می‌شود<br>واتساپ و پیام‌رسان: به‌زودی<br>ساعت پاسخ‌گویی: به‌زودی</span></div>
-   <div class="footer-item"><b>مشخصات سازنده</b><span>طراحی و توسعه: تیم ARASH AI<br>محصول: NOVA<br>زیرمجموعه اکوسیستم Phoenix 72</span></div>
-   <div class="footer-item"><b>ارتباط و پیشنهادها</b><span>گزارش خطا، پیشنهاد قابلیت و درخواست همکاری<br>ایمیل و راه ارتباطی رسمی: به‌زودی اضافه می‌شود</span></div>
-  </div>
-  <div class="footer-note">برای تکمیل راه‌های ارتباطی رسمی، شماره پشتیبانی، واتساپ، ایمیل و آدرس شبکه اجتماعی در تنظیمات محصول ثبت خواهند شد. لطفاً اطلاعات مشتریان را از مسیرهای غیررسمی ارسال نکنید.</div>
- </footer>
+ <footer class="footer-mini">طراحی و توسعه: ARASH AI · محصول NOVA · اکوسیستم Phoenix 72</footer>
 </div>
 <script>
 (function(){
@@ -97,17 +95,17 @@
  const API="https://arash-ai-os.arash-tavakoli-arta-ba3.workers.dev";
  const KEY="nova_dashboard_session";
  const requestedView=new URLSearchParams(location.search).get("view")||"service";
- const view=["service","history","stats","market"].includes(requestedView)?requestedView:"service";
+ const view=["service","history","stats","market","support"].includes(requestedView)?requestedView:"service";
  const showView=()=>{
-  const sections={service:document.getElementById("serviceForm"),history:document.getElementById("history"),stats:document.getElementById("stats"),market:document.getElementById("market")};
+  const sections={service:document.getElementById("serviceForm"),history:document.getElementById("history"),stats:document.getElementById("stats"),market:document.getElementById("market"),support:document.getElementById("support")};
   Object.entries(sections).forEach(([key,node])=>{if(!node)return;const visible=view===key;node.style.display=visible?(key==="stats"?"grid":"block"):"none"});
   document.querySelectorAll(".tabs a[data-view]").forEach(a=>a.classList.toggle("active",a.dataset.view===view));
-  const titles={service:["ثبت سریع سرویس","اطلاعات خودرو و اقلام واقعاً مصرف‌شده را ثبت کن؛ تاریخ به‌صورت پیش‌فرض امروز است."],history:["سوابق سرویس‌ها","جست‌وجو و مرور سوابق ثبت‌شده."],stats:["آمار عملکرد","نمای کلی از فعالیت اتوسرویس و داده‌های ثبت‌شده."],market:["تحلیل بازار و برندها","شناخت تقاضای واقعی برای برنامه‌ریزی فروش و تبلیغات."]};
+  const titles={service:["ثبت سریع سرویس","اطلاعات خودرو و اقلام واقعاً مصرف‌شده را ثبت کن؛ تاریخ به‌صورت پیش‌فرض امروز است."],history:["سوابق سرویس‌ها","جست‌وجو و مرور سوابق ثبت‌شده."],stats:["آمار عملکرد","نمای کلی از فعالیت اتوسرویس و داده‌های ثبت‌شده."],market:["تحلیل بازار و برندها","رتبه برندهای پرمصرف روغن و فیلتر برای برنامه‌ریزی فروش و تبلیغات."],support:["پشتیبانی","راه‌های تماس با تیم NOVA و ثبت پیشنهادها و مشکلات."]};
   $("viewTitle").textContent=(titles[view]||titles.service)[0];$("viewDescription").textContent=(titles[view]||titles.service)[1];
   if(view==="history")$("recordSearch").placeholder="جست‌وجوی مشتری یا خودرو";
  };
 
- let token=localStorage.getItem(KEY)||"", records=[], vehicles=[], analytics=null;
+ let token=localStorage.getItem(KEY)||"", records=[], vehicles=[], analytics=null, currentCity="نامشخص", currentDistrict="";
  const $=id=>document.getElementById(id);
  const val=id=>$(id).value.trim();
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -120,7 +118,18 @@
   let data={};try{data=await res.json()}catch{}
   if(!res.ok){const e=new Error(data.error||"خطای ارتباط با سرور");e.status=res.status;throw e}return data;
  }
- function showApp(){ $("login").style.display="none";$("app").style.display="block"; }
+ function showApp(){ $("login").style.display="none";$("app").style.display="block"; detectLocation(); }
+ async function detectLocation(){
+  if(!navigator.geolocation){$("syncStatus").textContent="موقعیت‌یابی در این مرورگر پشتیبانی نمی‌شود؛ شهر به‌صورت نامشخص ثبت می‌شود.";return;}
+  $("syncStatus").textContent="در انتظار اجازه موقعیت مکانی برای ثبت خودکار شهر و منطقه…";
+  navigator.geolocation.getCurrentPosition(async pos=>{
+   try{
+    const result=await api("/api/dashboard/location",{method:"POST",body:{latitude:pos.coords.latitude,longitude:pos.coords.longitude}});
+    currentCity=result.city||"نامشخص";currentDistrict=result.district||"";
+    $("syncStatus").textContent=currentCity!=="نامشخص"?"موقعیت ثبت سرویس به‌صورت خودکار شناسایی شد.":"شهر دقیق شناسایی نشد؛ سرویس بدون منطقه ثبت می‌شود.";
+   }catch(e){$("syncStatus").textContent="تشخیص شهر انجام نشد؛ سرویس بدون منطقه ثبت می‌شود.";}
+  },()=>{$("syncStatus").textContent="دسترسی موقعیت مکانی داده نشد؛ سرویس بدون منطقه ثبت می‌شود."},{enableHighAccuracy:false,timeout:12000,maximumAge:600000});
+ }
  function loginView(message){$("login").style.display="block";$("app").style.display="none";$("loginError").textContent=message||"";}
  async function login(password){
   const r=await api("/api/dashboard/login",{method:"POST",body:{password}});
@@ -153,7 +162,7 @@
  $("recordForm").addEventListener("submit",async e=>{
   e.preventDefault();$("saveBtn").disabled=true;$("saveBtn").textContent="در حال ثبت…";
   const body={
-   city:val("city"),district:val("district"),shop_name:val("shopName"),customer_name:val("customerName"),customer_phone:val("customerPhone"),
+   city:currentCity,district:currentDistrict,shop_name:val("shopName"),customer_name:val("customerName"),customer_phone:val("customerPhone"),
    vehicle_catalog_id:val("vehicleSelect"),vehicle_make:val("make"),vehicle_model:val("model"),vehicle_year:val("year")?Number(val("year")):null,
    vehicle_trim:val("trim"),engine_code:val("engine"),transmission:val("transmission"),odometer_km:val("odometer")?Number(val("odometer")):null,
    service_date:val("serviceDate"),engine_oil_brand:val("oilBrand"),engine_oil_product:val("oilProduct"),engine_oil_viscosity:val("oilViscosity"),engine_oil_spec:val("oilSpec"),engine_oil_liters:val("oilLiters"),
@@ -170,10 +179,10 @@
   node.innerHTML=items.map(x=>'<div class="stat"><span>'+esc(format(x))+'</span><b>'+fa(x.uses??x.services??0)+' مورد</b></div>').join("");
  }
  function renderAnalytics(){
-  const a=analytics||{};statList("oilStats",a.oils,x=>[x.city,x.district,x.brand,x.viscosity].filter(Boolean).join(" · "));
-  statList("oilFilterStats",a.oil_filters,x=>[x.city,x.district,x.brand].filter(Boolean).join(" · "));
-  statList("airFilterStats",a.air_filters,x=>[x.city,x.district,x.brand].filter(Boolean).join(" · "));
-  statList("cabinFilterStats",a.cabin_filters,x=>[x.city,x.district,x.brand].filter(Boolean).join(" · "));
+  const a=analytics||{};statList("oilStats",a.oils,x=>[x.brand,x.viscosity].filter(Boolean).join(" · "));
+  statList("oilFilterStats",a.oil_filters,x=>x.brand||"نامشخص");
+  statList("airFilterStats",a.air_filters,x=>x.brand||"نامشخص");
+  statList("cabinFilterStats",a.cabin_filters,x=>x.brand||"نامشخص");
   statList("vehicleStats",a.vehicles,x=>[x.city,x.district,x.make,x.model].filter(Boolean).join(" · "));
   statList("regionStats",a.regions,x=>[x.city,x.district].filter(Boolean).join(" · "));
  }
