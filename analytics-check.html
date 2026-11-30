@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOVA analytics check</title></head>
+<body>
+<p id="status">Checking analytics delivery…</p>
+<script>
+(async function () {
+  const out = document.getElementById("status");
+  try {
+    const response = await fetch("https://arash-ai-os.arash-tavakoli-arta-ba3.workers.dev/api/analytics", {
+      method: "POST",
+      mode: "cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        event: "nova_app_opened",
+        distinct_id: crypto.randomUUID(),
+        properties: { app_area: "service", page: "service.html" }
+      })
+    });
+    out.textContent = "Analytics delivery HTTP " + response.status;
+  } catch (error) {
+    out.textContent = "Analytics delivery failed: " + String(error);
+  }
+})();
+</script>
+</body>
+</html>
