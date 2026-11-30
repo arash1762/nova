@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090f1c">
+<title>NOVA | پنل تعمیرگاه</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:dark;--bg:#090f1c;--panel:#101a2b;--panel2:#142238;--line:#293b53;--text:#f3f6fb;--muted:#93a2b8;--cyan:#6ee7ef;--green:#69d9a5;--red:#ff8294}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1a3150 0,transparent 38%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif}.wrap{max-width:760px;margin:auto;padding:22px 15px 70px}.brand{font-weight:900;font-size:21px;letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:0}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px}.top a{color:var(--cyan);font-size:11px;text-decoration:none}.card{background:linear-gradient(145deg,#142238,#101a2b);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px}.hidden{display:none!important}h1{font-size:21px;margin:0 0 6px}h2{font-size:15px;margin:0 0 10px}.muted{color:var(--muted);font-size:11px;line-height:2}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{min-width:0}.field.full{grid-column:1/-1}label{display:block;font-size:10px;color:#aabbd0;margin:0 0 6px}input{width:100%;padding:12px;background:#0b1524;color:var(--text);border:1px solid var(--line);border-radius:11px;outline:none;font:inherit;font-size:13px}input:focus{border-color:var(--cyan)}button{border:0;border-radius:11px;padding:11px 16px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;background:linear-gradient(110deg,#8ce8e7,#56b8c9);color:#09202b}button:disabled{opacity:.55;cursor:wait}.secondary{background:#1b2c42;color:#dce8f4}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.error{color:var(--red);font-size:11px;min-height:20px;margin-top:8px}.success{color:var(--green);font-size:11px;min-height:20px;margin-top:8px}.pill{display:inline-block;background:#0d2b2c;color:var(--green);border:1px solid #28504a;padding:4px 9px;border-radius:99px;font-size:10px}.notice{padding:12px;border:1px solid #40516a;background:#0d1726;border-radius:13px;color:#c3d0df;font-size:11px;line-height:2;margin-top:14px}.meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.foot{text-align:center;color:var(--muted);font-size:10px;line-height:2;margin-top:25px}@media(max-width:520px){.grid{grid-template-columns:1fr}.wrap{padding-top:14px}.card{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">NOVA <small>WORKSHOP PORTAL · پنل اختصاصی تعمیرگاه</small></div><a href="service.html">بازگشت به صفحه سرویس ←</a></header>
+<section id="loginCard" class="card">
+<h1>ورود تعمیرگاه</h1><p class="muted">هر مجموعه حساب و اطلاعات مستقل خودش را دارد. حساب تعمیرگاه از ورود مدیر اصلی NOVA جداست.</p>
+<form id="loginForm">
+<div class="field"><label for="username">نام کاربری</label><input id="username" autocomplete="username" required maxlength="80" placeholder="نام کاربری تعمیرگاه"></div>
+<div class="field" style="margin-top:12px"><label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" required maxlength="200" placeholder="رمز اختصاصی تعمیرگاه"></div>
+<div class="actions"><button id="loginBtn" type="submit">ورود به پنل</button></div><div id="loginMessage" class="error" role="status"></div>
+</form>
+<div class="notice">ساخت حساب فقط از مرکز فرماندهی مدیرعامل انجام می‌شود. رمز مدیر اصلی با حساب تعمیرگاه مشترک نیست.</div>
+</section>
+<section id="profileCard" class="hidden">
+<div class="card">
+<div class="meta"><span class="pill">حساب تعمیرگاه فعال</span><span id="plan" class="muted"></span></div>
+<h1 id="welcome">تنظیمات مجموعه</h1><p class="muted">نام و مشخصات مجموعه را یک‌بار ذخیره کن تا در فرم‌های بعدی دوباره وارد نکنی.</p>
+<form id="profileForm">
+<div class="grid">
+<div class="field full"><label for="shopName">نام تعمیرگاه</label><input id="shopName" maxlength="120" required></div>
+<div class="field"><label for="city">شهر</label><input id="city" maxlength="100" required></div>
+<div class="field"><label for="phone">شماره تماس</label><input id="phone" maxlength="40" inputmode="tel"></div>
+<div class="field full"><label>نام کاربری</label><input id="accountUsername" disabled></div>
+</div>
+<div class="actions"><button id="saveBtn" type="submit">ذخیره تنظیمات</button><button id="logoutBtn" class="secondary" type="button">خروج از حساب</button></div>
+<div id="profileMessage" class="success" role="status"></div>
+</form>
+</div>
+<div class="card">
+<h2>مرحله بعدی NOVA</h2>
+<p class="muted">ثبت سرویس اختصاصی، پرونده مشتری، فاکتور، انبار و حساب دخل‌وخرج در حال اتصال به حساب مستقل هر تعمیرگاه است. تا پایان تست جداسازی اطلاعات، این بخش‌ها برای حساب‌های جدید فعال نشده‌اند.</p>
+<div class="notice">اطلاعات ثبت‌شده در این صفحه فقط به همین حساب تعمیرگاه متصل است. مدیر اصلی برای پشتیبانی، دسترسی جداگانه و ثبت‌شده خواهد داشت.</div>
+</div>
+</section>
+<div class="foot">ARASH AI · NOVA · PHOENIX 72<br>ساده برای تعمیرکار؛ هوشمند در پشت صحنه.</div>
+</div>
+<script>
+(function(){
+"use strict";
+const API="https://arash-ai-os.arash-tavakoli-arta-ba3.workers.dev";
+const KEY="nova_workshop_session";
+const $=id=>document.getElementById(id);
+let token=localStorage.getItem(KEY)||"";
+async function api(path,options){
+ const headers={"Content-Type":"application/json"};if(token)headers.Authorization="Bearer "+token;
+ const res=await fetch(API+path,{method:options?.method||"GET",headers,body:options?.body?JSON.stringify(options.body):undefined,cache:"no-store"});
+ let data={};try{data=await res.json()}catch{}
+ if(!res.ok){const e=new Error(data.error||"ارتباط با سرور برقرار نشد.");e.status=res.status;throw e}return data;
+}
+function showLogin(message){$("profileCard").classList.add("hidden");$("loginCard").classList.remove("hidden");$("loginMessage").textContent=message||""}
+function showProfile(w){$("loginCard").classList.add("hidden");$("profileCard").classList.remove("hidden");$("welcome").textContent="خوش آمدی، "+w.name;$("shopName").value=w.name||"";$("city").value=w.city||"";$("phone").value=w.phone||"";$("accountUsername").value=w.username||"";$("plan").textContent="طرح: "+(w.plan||"آزمایشی")}
+async function loadProfile(){const r=await api("/api/workshop/me");showProfile(r.workshop)}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginBtn").disabled=true;$("loginMessage").textContent="";try{const r=await api("/api/workshop/login",{method:"POST",body:{username:$("username").value.trim(),password:$("password").value}});token=r.token;localStorage.setItem(KEY,token);showProfile(r.workshop)}catch(err){$("loginMessage").textContent=err.message}finally{$("loginBtn").disabled=false}});
+$("profileForm").addEventListener("submit",async e=>{e.preventDefault();$("saveBtn").disabled=true;$("profileMessage").textContent="";try{const r=await api("/api/workshop/profile",{method:"POST",body:{name:$("shopName").value.trim(),city:$("city").value.trim(),phone:$("phone").value.trim()}});showProfile(r.workshop);$("profileMessage").textContent="تنظیمات تعمیرگاه ذخیره شد."}catch(err){$("profileMessage").textContent=err.message}finally{$("saveBtn").disabled=false}});
+$("logoutBtn").addEventListener("click",()=>{token="";localStorage.removeItem(KEY);showLogin("از حساب خارج شدی.")});
+if(token){loadProfile().catch(err=>{token="";localStorage.removeItem(KEY);showLogin(err.message)})}
+})();
+</script>
+</body>
+</html>
