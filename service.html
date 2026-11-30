@@ -16,9 +16,9 @@
  <form id="loginForm"><input id="password" type="password" autocomplete="current-password" placeholder="رمز داشبورد" required><div class="actions"><button id="loginBtn">ورود</button></div><p id="loginError" class="small"></p></form>
 </div>
 <div id="app" class="wrap">
- <header class="top"><div class="brand">NOVA <small>WORKSHOP INTELLIGENCE · PHOENIX 72</small></div><div class="tabs"><a href="./">داشبورد اصلی</a><a href="#market">تحلیل بازار</a></div></header>
- <section class="hero"><h1>مدیریت اتوسرویس و شناخت بازار</h1><p class="sub">هر سرویس را با خودروی دقیق، روغن و فیلتر واقعاً مصرف‌شده ثبت کن. گزارش‌ها از داده‌های ثبت‌شده و دارای اجازه استفاده ساخته می‌شوند.</p><div class="small" id="syncStatus">در حال اتصال…</div></section>
- <section class="grid">
+ <header class="top"><div class="brand">NOVA <small>WORKSHOP INTELLIGENCE · PHOENIX 72</small></div><nav class="tabs"><a href="service.html">ثبت سرویس</a><a href="service.html?view=history">سوابق</a><a href="service.html?view=stats">آمار</a></nav></header>
+ <section class="hero"><h1 id="viewTitle">ثبت سریع سرویس</h1><p class="sub" id="viewDescription">اطلاعات خودرو و اقلام واقعاً مصرف‌شده را ثبت کن؛ تاریخ به‌صورت پیش‌فرض امروز است.</p><div class="small" id="syncStatus">در حال اتصال…</div></section>
+ <section class="grid" id="stats">
   <div class="metric"><span class="small">سرویس‌های ثبت‌شده شما</span><b id="countRecords">۰</b></div>
   <div class="metric"><span class="small">خودروهای تأییدشده در کاتالوگ</span><b id="countVehicles">۰</b></div>
   <div class="metric"><span class="small">داده‌های مجاز تحلیل بازار</span><b id="countConsented">۰</b></div>
@@ -43,7 +43,7 @@
     <div class="field"><label>کد / نوع موتور</label><input id="engine" placeholder="کد موتور"></div>
     <div class="field"><label>نوع گیربکس</label><input id="transmission" placeholder="دستی، اتوماتیک…"></div>
     <div class="field"><label>کارکرد خودرو (کیلومتر)</label><input id="odometer" inputmode="numeric" placeholder="مثلاً ۱۲۵۰۰۰"></div>
-    <div class="field"><label>تاریخ سرویس</label><input id="serviceDate" type="date" required></div>
+    <div class="field"><label>تاریخ سرویس (پیش‌فرض امروز؛ قابل تغییر به روزهای قبل)</label><input id="serviceDate" type="date" required></div>
     <div class="field"><label>روغن موتور مصرف‌شده؛ برند</label><input id="oilBrand" placeholder="برند واقعی"></div>
     <div class="field"><label>مدل / نام محصول روغن</label><input id="oilProduct" placeholder="نام دقیق محصول"></div>
     <div class="field"><label>گرانروی روغن</label><input id="oilViscosity" placeholder="مثلاً 10W-40"></div>
@@ -60,8 +60,8 @@
     <div class="field"><label>روغن پیشنهادی NOVA؛ گرانروی</label><input id="recommendedViscosity" placeholder="پیشنهاد فنی تأییدشده"></div>
     <div class="field wide"><label>یادداشت سرویس</label><textarea id="notes" placeholder="موارد مهم، نشتی، وضعیت فیلتر و…"></textarea></div>
    </div>
-   <label class="check"><input id="analyticsConsent" type="checkbox"><span>اجازه می‌دهم اطلاعات غیرشخصی این سرویس، پس از تأیید صحت ثبت، به‌صورت تجمیعی و بدون نام یا شماره مشتری برای تحلیل آماری بازار استفاده شود.</span></label>
-   <label class="check"><input id="marketingConsent" type="checkbox"><span>به‌طور جداگانه اجازه می‌دهم نتایج تجمیعی و ناشناس برای تحلیل تجاری و طراحی کمپین‌های تبلیغاتی برندهای روغن و فیلتر استفاده شود؛ اطلاعات خام و مشخصات تماس مشتری در اختیار برندها قرار نمی‌گیرد.</span></label>
+   <label class="check"><input id="analyticsConsent" type="checkbox"><span>اجازه می‌دهم اطلاعات ناشناس این سرویس برای تحلیل بازار و برنامه‌ریزی تبلیغات استفاده شود.</span></label>
+   <p class="small">نام، شماره تماس و مشخصات شناسایی مشتری در اختیار برندها قرار نمی‌گیرد.</p>
    <div class="actions"><button id="saveBtn">ثبت سرویس</button><span class="small">نام و شماره مشتری در گزارش بازار نمایش داده نمی‌شود.</span></div>
   </form>
  </section>
@@ -75,8 +75,8 @@
   <div class="section"><h2>خودروهای پرتکرار</h2></div><div id="vehicleStats" class="list"></div>
   <div class="section"><h2>حجم داده به تفکیک منطقه</h2></div><div id="regionStats" class="list"></div>
  </section>
- <section class="card">
-  <div class="section"><div><h2>سوابق سرویس شما</h2><div class="sub">اطلاعات مشتری فقط در حساب همین اتوسرویس قابل مشاهده است.</div></div><input id="recordSearch" style="max-width:230px;margin:0" placeholder="جست‌وجوی مشتری یا خودرو"></div>
+ <section class="card" id="history">
+  <div class="section"><div><h2 id="recordsHeading">سوابق سرویس‌ها</h2><div class="sub">اطلاعات مشتری فقط در حساب همین اتوسرویس قابل مشاهده است.</div></div><input id="recordSearch" style="max-width:230px;margin:0" placeholder="جست‌وجوی مشتری یا خودرو"></div>
   <div id="records" class="list"></div>
  </section>
 </div>
@@ -85,12 +85,25 @@
  "use strict";
  const API="https://arash-ai-os.arash-tavakoli-arta-ba3.workers.dev";
  const KEY="nova_dashboard_session";
+ const view=new URLSearchParams(location.search).get("view")||"service";
+ const showView=()=>{
+  const sections={service:document.getElementById("serviceForm"),history:document.getElementById("history"),stats:document.getElementById("stats"),market:document.getElementById("market")};
+  Object.entries(sections).forEach(([key,node])=>{if(node)node.style.display=(view==="stats"?(key==="stats"||key==="market"):view==="history"?(key==="history":key==="service")?"block":"none")});
+  const review=view==="review";
+  if(review){sections.history.style.display="block";sections.service.style.display="none";sections.stats.style.display="none";sections.market.style.display="none";}
+  const titles={service:["ثبت سریع سرویس","اطلاعات خودرو و اقلام واقعاً مصرف‌شده را ثبت کن؛ تاریخ به‌صورت پیش‌فرض امروز است."],history:["سوابق سرویس‌ها","جست‌وجو و مرور سوابق ثبت‌شده."],stats:["آمار و تحلیل بازار","شاخص‌های عملکرد و الگوی مصرف روغن و فیلتر."],review:["بررسی داخلی داده‌ها","این بخش فقط برای مدیریت ARASH است."]};
+  $("viewTitle").textContent=(titles[view]||titles.service)[0];$("viewDescription").textContent=(titles[view]||titles.service)[1];
+  if(view==="history")$("recordSearch").placeholder="جست‌وجوی مشتری یا خودرو";
+  if(review){$("recordSearch").placeholder="جست‌وجوی رکورد برای بررسی";$("recordsHeading").textContent="صف بررسی داخلی";}
+ };
+
  let token=localStorage.getItem(KEY)||"", records=[], vehicles=[], analytics=null;
  const $=id=>document.getElementById(id);
  const val=id=>$(id).value.trim();
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const fa=n=>Number(n||0).toLocaleString("fa-IR");
- const today=new Date(); $("serviceDate").value=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");
+ const tehranToday=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tehran",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+ const today=tehranToday(); $("serviceDate").value=today; $("serviceDate").max=today;
  async function api(path,options){
   const headers={"Content-Type":"application/json"};if(token)headers.Authorization="Bearer "+token;
   const res=await fetch(API+path,{method:options?.method||"GET",headers,body:options?.body?JSON.stringify(options.body):undefined,cache:"no-store"});
@@ -119,6 +132,7 @@
   if(v.engine_oil_spec)$("oilSpec").value=v.engine_oil_spec;
   $("catalogHint").textContent="منبع: "+v.source_name+" · وضعیت: تأییدشده"+(v.engine_oil_capacity_l?" · ظرفیت روغن موتور: "+v.engine_oil_capacity_l+" لیتر":"")+(v.gearbox_oil_spec?" · مشخصات گیربکس: "+v.gearbox_oil_spec:"");
  });
+ showView();
  async function loadAll(){
   $("syncStatus").textContent="در حال دریافت اطلاعات…";
   const results=await Promise.all([api("/api/dashboard/service-data"),api("/api/dashboard/service-analytics")]);
@@ -135,9 +149,9 @@
    service_date:val("serviceDate"),engine_oil_brand:val("oilBrand"),engine_oil_product:val("oilProduct"),engine_oil_viscosity:val("oilViscosity"),engine_oil_spec:val("oilSpec"),engine_oil_liters:val("oilLiters"),
    oil_filter_brand:val("oilFilterBrand"),air_filter_brand:val("airFilterBrand"),cabin_filter_brand:val("cabinFilterBrand"),gearbox_oil_brand:val("gearBrand"),gearbox_oil_product:val("gearProduct"),
    gearbox_oil_viscosity:val("gearViscosity"),gearbox_oil_liters:val("gearLiters"),recommended_oil_brand:val("recommendedBrand"),recommended_oil_viscosity:val("recommendedViscosity"),
-   consent_analytics:$("analyticsConsent").checked,consent_marketing:$("marketingConsent").checked,notes:val("notes")
+   consent_analytics:$("analyticsConsent").checked,consent_marketing:$("analyticsConsent").checked,notes:val("notes")
   };
-  try{await api("/api/dashboard/service-records",{method:"POST",body});$("recordForm").reset();$("city").value=body.city;$("serviceDate").value=body.service_date;$("syncStatus").textContent="سرویس با موفقیت ثبت شد.";await loadAll()}
+  try{await api("/api/dashboard/service-records",{method:"POST",body});$("recordForm").reset();$("city").value=body.city;$("serviceDate").value=tehranToday();$("serviceDate").max=tehranToday();$("syncStatus").textContent="سرویس با موفقیت ثبت شد.";await loadAll()}
   catch(err){alert("ثبت سرویس انجام نشد: "+err.message)}
   finally{$("saveBtn").disabled=false;$("saveBtn").textContent="ثبت سرویس"}
  });
@@ -154,13 +168,16 @@
   statList("regionStats",a.regions,x=>[x.city,x.district].filter(Boolean).join(" · "));
  }
  function renderRecords(){
-  const q=val("recordSearch").toLowerCase();const list=records.filter(r=>[r.customer_name,r.customer_phone,r.vehicle_make,r.vehicle_model,r.engine_oil_brand,r.oil_filter_brand].join(" ").toLowerCase().includes(q));
+  const q=val("recordSearch").toLowerCase();
+  let list=records.filter(r=>[r.customer_name,r.customer_phone,r.vehicle_make,r.vehicle_model,r.engine_oil_brand,r.oil_filter_brand].join(" ").toLowerCase().includes(q));
+  if(view==="review") list=list.filter(r=>(r.analytics_status||"pending")==="pending");
+  $("recordsHeading").textContent=view==="review"?"بررسی داخلی داده‌ها":"سوابق سرویس‌ها";
   $("records").innerHTML=list.length?list.map(r=>{
    const status=r.analytics_status||"pending";
-   const label=status==="approved"?"تأیید شده":status==="rejected"?"رد شده":"در انتظار بررسی";
-   const controls=status==="pending"?'<div class="actions"><button type="button" data-review="approved" data-id="'+esc(r.id)+'">تأیید برای تحلیل بازار</button><button type="button" data-review="rejected" data-id="'+esc(r.id)+'">رد ثبت</button></div>':"";
-   return '<article class="record"><strong>'+esc([r.vehicle_make,r.vehicle_model,r.vehicle_year].filter(Boolean).join(" "))+' · '+esc(r.customer_name||"بدون نام")+'</strong><p>'+esc([r.city,r.district,r.service_date,r.odometer_km?fa(r.odometer_km)+" کیلومتر":""].filter(Boolean).join(" · "))+'</p><p>روغن مصرف‌شده: '+esc([r.engine_oil_brand,r.engine_oil_product,r.engine_oil_viscosity,r.engine_oil_liters? r.engine_oil_liters+" لیتر":""].filter(Boolean).join(" / ")||"ثبت نشده")+'</p><p>فیلتر روغن: '+esc(r.oil_filter_brand||"ثبت نشده")+' · فیلتر هوا: '+esc(r.air_filter_brand||"ثبت نشده")+' · فیلتر کابین: '+esc(r.cabin_filter_brand||"ثبت نشده")+'</p><p>وضعیت اعتبارسنجی: <b>'+label+'</b> · رضایت تحلیل: '+(r.consent_analytics?"بله":"خیر")+' · رضایت بازاریابی: '+(r.consent_marketing?"بله":"خیر")+'</p>'+controls+'</article>';
-  }).join(""):'<div class="empty">هنوز سرویسی ثبت نشده است.</div>';
+   const controls=view==="review"?'<div class="actions"><button type="button" data-review="approved" data-id="'+esc(r.id)+'">تأیید صحت</button><button type="button" data-review="rejected" data-id="'+esc(r.id)+'">رد داده</button></div>':"";
+   const statusLine=view==="review"?'<p>ثبت: '+esc(status==="pending"?"در انتظار بررسی":status)+'</p>':"";
+   return '<article class="record"><strong>'+esc([r.vehicle_make,r.vehicle_model,r.vehicle_year].filter(Boolean).join(" "))+' · '+esc(r.customer_name||"بدون نام")+'</strong><p>'+esc([r.city,r.district,r.service_date,r.odometer_km?fa(r.odometer_km)+" کیلومتر":""].filter(Boolean).join(" · "))+'</p><p>روغن مصرف‌شده: '+esc([r.engine_oil_brand,r.engine_oil_product,r.engine_oil_viscosity,r.engine_oil_liters?r.engine_oil_liters+" لیتر":""].filter(Boolean).join(" / ")||"ثبت نشده")+'</p><p>فیلتر روغن: '+esc(r.oil_filter_brand||"—")+' · فیلتر هوا: '+esc(r.air_filter_brand||"—")+' · فیلتر کابین: '+esc(r.cabin_filter_brand||"—")+'</p>'+statusLine+controls+'</article>';
+  }).join(""):'<div class="empty">'+(view==="review"?"موردی برای بررسی باقی نمانده است.":"هنوز سرویسی ثبت نشده است.")+'</div>';
  }
  $("records").addEventListener("click",async e=>{const b=e.target.closest("[data-review]");if(!b)return;b.disabled=true;try{await api("/api/dashboard/service-records/"+encodeURIComponent(b.dataset.id)+"/review",{method:"POST",body:{status:b.dataset.review}});await loadAll()}catch(err){alert("ثبت نتیجه بررسی انجام نشد: "+err.message);b.disabled=false}});
  $("recordSearch").addEventListener("input",renderRecords);
