@@ -156,10 +156,11 @@
  showView();
  async function loadAll(){
   $("syncStatus").textContent="در حال دریافت اطلاعات…";
-  const results=await Promise.all([api("/api/dashboard/service-data"),api("/api/dashboard/service-analytics")]);
-  vehicles=results[0].vehicles||[];records=results[0].records||[];analytics=results[1];
+  const results=await Promise.allSettled([api("/api/dashboard/service-data"),api("/api/dashboard/service-analytics")]);
+  if(results[0].status!=="fulfilled")throw new Error("دریافت سوابق و کاتالوگ ناموفق بود؛ دوباره تلاش کن.");
+  vehicles=results[0].value.vehicles||[];records=results[0].value.records||[];analytics=results[1].status==="fulfilled"?results[1].value:{};
   $("countRecords").textContent=fa(records.length);$("countConsented").textContent=fa(analytics.consented_service_count||0);
-  populateCatalog();renderRecords();renderAnalytics();$("syncStatus").textContent="اتصال ابری برقرار است · "+new Date().toLocaleTimeString("fa-IR");
+  populateCatalog();renderRecords();renderAnalytics();$("syncStatus").textContent=results[1].status==="fulfilled"?"اتصال ابری برقرار است · "+new Date().toLocaleTimeString("fa-IR"):"سوابق بارگذاری شد؛ آمار بازار موقتاً در دسترس نیست.";
  }
  $("recordForm").addEventListener("submit",async e=>{
   e.preventDefault();$("saveBtn").disabled=true;$("saveBtn").textContent="در حال ثبت…";
