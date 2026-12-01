@@ -237,3 +237,17 @@ BEGIN
     updated_at=CURRENT_TIMESTAMP
   WHERE id=NEW.item_id AND workshop_id=NEW.workshop_id;
 END;
+
+
+-- NOVA-owned audit trail for consent and market-data review decisions.
+CREATE TABLE IF NOT EXISTS nova_audit (
+  id TEXT PRIMARY KEY,
+  actor_id TEXT NOT NULL,
+  entity_type TEXT NOT NULL,
+  entity_id TEXT NOT NULL,
+  event_type TEXT NOT NULL,
+  details TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_nova_audit_entity
+  ON nova_audit(entity_type, entity_id, created_at DESC);
