@@ -166,7 +166,7 @@
 <script>
 (function(){
 "use strict";
-const API="https://arash-ai-os.arash-tavakoli-arta-ba3.workers.dev";
+const API="https://nova-platform-api.arash-tavakoli-arta-ba3.workers.dev";
 const KEY="nova_workshop_session";
 const $=id=>document.getElementById(id);
 let token=localStorage.getItem(KEY)||"";
@@ -208,7 +208,7 @@ if(token){loadProfile().catch(err=>{token="";localStorage.removeItem(KEY);showLo
 <!-- NOVA_POSTHOG_BRIDGE: privacy-first server-side analytics -->
 <script>
 (function () {
-  const endpoint = "https://arash-ai-os.arash-tavakoli-arta-ba3.workers.dev/api/analytics";
+  const endpoint = "https://nova-platform-api.arash-tavakoli-arta-ba3.workers.dev/api/analytics";
   const area = "workshop";
   const page = "workshop.html";
   let distinctId = "";
