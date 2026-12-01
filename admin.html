@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090f1c">
+<meta name="robots" content="noindex,nofollow">
+<title>NOVA | مدیریت تعمیرگاه‌ها</title>
+<style>
+:root{color-scheme:dark;--bg:#090f1c;--panel:#111d2e;--panel2:#17263a;--line:#2b3d55;--text:#eef4fb;--muted:#91a3ba;--cyan:#6ee7ef;--green:#75d8a9;--gold:#e6bd78;--red:#ff8294}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -15%,#1a3150 0,transparent 38%),var(--bg);color:var(--text);font-family:Tahoma,"Segoe UI",sans-serif;font-size:14px;line-height:1.8}.wrap{max-width:980px;margin:auto;padding:20px 14px 70px}.hidden{display:none!important}.card{background:linear-gradient(145deg,var(--panel),#0d1725);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}.brand{font-weight:900;font-size:22px;letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:0}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.btn{border:1px solid var(--line);border-radius:10px;padding:9px 13px;background:#1a3045;color:var(--text);font:inherit;font-size:11px;cursor:pointer}.btn.primary{background:linear-gradient(110deg,#8ce8e7,#56b8c9);color:#09202b;font-weight:900;border:0}.btn.danger{background:#3a2029;color:#ffc1c1}.btn:disabled{opacity:.5;cursor:wait}.hero{background:linear-gradient(110deg,#142d40,#17243a 60%,#29253a);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:18px}.hero h1{font-size:22px;margin:0 0 5px}.muted{color:var(--muted);font-size:11px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:grid;gap:5px;min-width:0}.field.full{grid-column:1/-1}.field label{font-size:10px;color:var(--muted)}input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#091522;color:var(--text);font:inherit;font-size:12px;min-width:0}.list{display:grid;gap:10px}.shop{padding:15px}.shophead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.shop h3{margin:0 0 3px;font-size:14px}.status{border-radius:30px;padding:3px 9px;font-size:9px;background:#17382f;color:#9be2ba}.status.off{background:#3b3020;color:#f0d091}.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;color:var(--muted);font-size:10px}.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.notice{padding:10px 12px;border:1px solid #625233;background:#29261d;color:#e8d39e;border-radius:12px;font-size:10px;margin-top:12px}.login{max-width:390px;margin:12vh auto;padding:24px}.login h1{font-size:20px}.empty{padding:20px;text-align:center;border:1px dashed #34465e;border-radius:14px;color:var(--muted);font-size:11px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#d9f4ed;color:#09251f;border-radius:12px;padding:10px 16px;z-index:10;font-size:12px;max-width:90vw}.detail{margin-top:12px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}.metric{background:#0b1524;border:1px solid var(--line);border-radius:12px;padding:10px}.metric b{display:block;font-size:18px;color:var(--cyan)}.metric span{font-size:9px;color:var(--muted)}@media(max-width:560px){.wrap{padding:13px 10px 55px}.formgrid,.controls{grid-template-columns:1fr}.field.full{grid-column:auto}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:16px}.hero h1{font-size:19px}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div id="login" class="login card">
+  <div class="brand">NOVA<small>مدیریت مجموعه‌ها و حساب تعمیرگاه‌ها</small></div>
+  <h1>ورود مدیر محصول</h1>
+  <p class="muted">همان نشست مدیریتی NOVA را استفاده می‌کند؛ در صورت ورود قبلی، رمز دوباره لازم نیست.</p>
+  <form id="loginForm">
+    <div class="field"><label for="password">رمز مدیریت NOVA</label><input id="password" type="password" autocomplete="current-password" required></div>
+    <div class="actions"><button id="loginBtn" class="btn primary" type="submit">ورود</button></div>
+    <p id="loginError" class="muted"></p>
+  </form>
+</div>
+<main id="app" class="wrap hidden">
+  <header class="top">
+    <div class="brand">NOVA<small>WORKSHOP ADMIN · 0.2.6</small></div>
+    <div class="actions"><button id="refreshBtn" class="btn">به‌روزرسانی</button><button id="logoutBtn" class="btn">خروج</button></div>
+  </header>
+  <section class="hero"><h1>مدیریت تعمیرگاه‌های همکار</h1><p class="muted">ساخت حساب، تنظیم طرح اشتراک، کنترل وضعیت و مشاهده اطلاعات پشتیبانی. این پنل مستقل از Phoenix است.</p></section>
+  <section class="card">
+    <h2 style="font-size:15px;margin:0 0 10px">ساخت حساب تعمیرگاه جدید</h2>
+    <form id="createForm" class="formgrid">
+      <div class="field"><label for="shopName">نام تعمیرگاه</label><input id="shopName" maxlength="120" required></div>
+      <div class="field"><label for="shopCity">شهر</label><input id="shopCity" maxlength="100" required></div>
+      <div class="field"><label for="shopPhone">شماره تماس</label><input id="shopPhone" maxlength="40"></div>
+      <div class="field"><label for="shopUsername">نام کاربری انگلیسی</label><input id="shopUsername" minlength="4" maxlength="40" pattern="[a-zA-Z0-9._-]{4,40}" autocomplete="off" required></div>
+      <div class="field"><label for="shopPassword">رمز اختصاصی (حداقل ۱۰ کاراکتر)</label><input id="shopPassword" type="password" minlength="10" maxlength="200" autocomplete="new-password" required></div>
+      <div class="field"><label for="shopPlan">طرح اولیه</label><select id="shopPlan"><option value="trial">آزمایشی</option><option value="free">رایگان</option><option value="basic">پایه</option><option value="pro">حرفه‌ای</option><option value="enterprise">سازمانی</option></select></div>
+      <div class="field"><label for="shopLimit">سقف ثبت سرویس</label><input id="shopLimit" type="number" min="1" max="1000000" value="500" required></div>
+      <div class="field full"><button id="createBtn" class="btn primary" type="submit">ساخت حساب</button><span id="createMessage" class="muted"></span></div>
+    </form>
+  </section>
+  <section>
+    <div class="top"><div><h2 style="font-size:16px;margin:0">فهرست تعمیرگاه‌ها</h2><p id="listMeta" class="muted">در حال دریافت اطلاعات…</p></div></div>
+    <div id="shopList" class="list"></div>
+  </section>
+  <section id="detail" class="card detail hidden"></section>
+  <div class="notice">حذف دائمی حساب از این نسخه فعال نیست تا سوابق مالی و سرویس‌ها ناخواسته از بین نروند. برای حذف/آرشیو، ابتدا سیاست نگهداری و انتقال داده‌ها تکمیل می‌شود.</div>
+</main>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+(()=>{"use strict";
+const API="https://nova-platform-api.arash-tavakoli-arta-ba3.workers.dev";
+const KEY="nova_dashboard_session";
+const $=id=>document.getElementById(id);
+let token=localStorage.getItem(KEY)||"",shops=[];
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(v){$("toast").textContent=v;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),2600)}
+function fa(v){return Number(v||0).toLocaleString("fa-IR")}
+function date(v){if(!v)return"—";const d=new Date(v.includes("Z")?v:v.replace(" ","T")+"Z");return Number.isNaN(d.getTime())?v:new Intl.DateTimeFormat("fa-IR",{dateStyle:"medium",timeStyle:"short"}).format(d)}
+async function api(path,method="GET",body){const headers={"Content-Type":"application/json"};if(token)headers.Authorization="Bearer "+token;const r=await fetch(API+path,{method,headers,body:body?JSON.stringify(body):undefined,cache:"no-store"});let data={};try{data=await r.json()}catch{}if(!r.ok){const e=new Error(data.error||"خطای ارتباط با سرور");e.status=r.status;throw e}return data}
+function showLogin(msg=""){$("app").classList.add("hidden");$("login").classList.remove("hidden");$("loginError").textContent=msg}
+function showApp(){$("login").classList.add("hidden");$("app").classList.remove("hidden")}
+async function login(password){const r=await api("/api/dashboard/login","POST",{password});token=r.token;localStorage.setItem(KEY,token);await load();showApp()}
+async function load(){const r=await api("/api/dashboard/workshops");shops=r.workshops||[];$("listMeta").textContent=fa(shops.length)+" تعمیرگاه ثبت‌شده";render()}
+function render(){$("shopList").innerHTML=shops.length?shops.map(w=>'<article class="card shop" data-id="'+esc(w.id)+'"><div class="shophead"><div><h3>'+esc(w.name)+'</h3><div class="muted">'+esc(w.city||"شهر نامشخص")+' · '+esc(w.username)+'</div></div><span class="status '+(w.status==="active"?"":"off")+'">'+(w.status==="active"?"فعال":"تعلیق‌شده")+'</span></div><div class="meta"><span>تلفن: '+esc(w.phone||"—")+'</span><span>آخرین ورود: '+esc(date(w.last_login_at))+'</span><span>سقف سرویس: '+fa(w.service_limit)+'</span></div><div class="controls"><div class="field"><label>طرح</label><select class="plan"><option value="trial" '+(w.plan==="trial"?"selected":"")+'>آزمایشی</option><option value="free" '+(w.plan==="free"?"selected":"")+'>رایگان</option><option value="basic" '+(w.plan==="basic"?"selected":"")+'>پایه</option><option value="pro" '+(w.plan==="pro"?"selected":"")+'>حرفه‌ای</option><option value="enterprise" '+(w.plan==="enterprise"?"selected":"")+'>سازمانی</option></select></div><div class="field"><label>سقف سرویس</label><input class="limit" type="number" min="1" max="1000000" value="'+esc(w.service_limit)+'"></div></div><div class="actions"><button class="btn primary" data-action="save">ذخیره تنظیمات</button><button class="btn" data-action="detail">جزئیات</button><button class="btn '+(w.status==="active"?"danger":"")+'" data-action="toggle">'+(w.status==="active"?"تعلیق":"فعال‌سازی")+'</button></div></article>').join(""):'<div class="empty">هنوز تعمیرگاهی ثبت نشده است.</div>'}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginBtn").disabled=true;try{await login($("password").value)}catch(err){showLogin(err.message)}finally{$("loginBtn").disabled=false}});
+$("createForm").addEventListener("submit",async e=>{e.preventDefault();$("createBtn").disabled=true;$("createMessage").textContent="";try{const r=await api("/api/dashboard/workshops","POST",{name:$("shopName").value.trim(),city:$("shopCity").value.trim(),phone:$("shopPhone").value.trim(),username:$("shopUsername").value.trim(),password:$("shopPassword").value,plan:$("shopPlan").value,service_limit:Number($("shopLimit").value)});$("shopPassword").value="";$("createMessage").textContent="حساب "+r.workshop.username+" ساخته شد.";e.target.reset();$("shopLimit").value="500";await load();toast("حساب تعمیرگاه ساخته شد.")}catch(err){$("createMessage").textContent=err.message}finally{$("createBtn").disabled=false}});
+$("shopList").addEventListener("click",async e=>{const b=e.target.closest("[data-action]");if(!b)return;const card=b.closest("[data-id]");const w=shops.find(x=>x.id===card.dataset.id);if(!w)return;b.disabled=true;try{if(b.dataset.action==="detail"){const r=await api("/api/dashboard/workshops/detail?id="+encodeURIComponent(w.id));const x=r.workshop;$("detail").classList.remove("hidden");$("detail").innerHTML='<div class="top"><div><h2 style="font-size:15px;margin:0">'+esc(x.name)+'</h2><p class="muted">'+esc(x.username)+' · '+esc(x.city)+'</p></div><button id="closeDetail" class="btn">بستن</button></div><div class="metrics"><div class="metric"><b>'+fa(r.summary.records)+'</b><span>سرویس</span></div><div class="metric"><b>'+fa(r.summary.customers)+'</b><span>مشتری</span></div><div class="metric"><b>'+fa(r.summary.inventory)+'</b><span>کالا</span></div><div class="metric"><b>'+fa(r.summary.invoices)+'</b><span>فاکتور</span></div></div><h3 style="font-size:12px">آخرین سرویس‌ها</h3>'+(r.records.length?r.records.slice(0,10).map(y=>'<p class="muted">'+esc(y.service_date)+' · '+esc(y.customer_name)+' · '+esc(y.vehicle_make)+' '+esc(y.vehicle_model)+'</p>').join(""):'<p class="muted">سرویسی ثبت نشده است.</p>');$("closeDetail").addEventListener("click",()=>$("detail").classList.add("hidden"));$("detail").scrollIntoView({behavior:"smooth",block:"start"})}else{const status=b.dataset.action==="toggle"?(w.status==="active"?"suspended":"active"):w.status;await api("/api/dashboard/workshops/manage","POST",{id:w.id,status,plan:card.querySelector(".plan").value,service_limit:Number(card.querySelector(".limit").value),user_limit:Number(w.user_limit||1)});await load();toast("تنظیمات ذخیره شد.")}}catch(err){if(err.status===401){token="";localStorage.removeItem(KEY);showLogin("نشست منقضی شده؛ دوباره وارد شو.")}else toast(err.message)}finally{b.disabled=false}});
+$("refreshBtn").addEventListener("click",()=>load().then(()=>toast("به‌روزرسانی شد.")).catch(e=>toast(e.message)));
+$("logoutBtn").addEventListener("click",()=>{token="";localStorage.removeItem(KEY);showLogin("از حساب خارج شدی.")});
+if(token){load().then(showApp).catch(e=>{token="";localStorage.removeItem(KEY);showLogin(e.message)})}else showLogin();
+})();
+</script>
+</body>
+</html>
