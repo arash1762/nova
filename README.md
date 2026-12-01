@@ -7,6 +7,7 @@
 
 - [پنل ثبت سرویس و تحلیل بازار](https://arash1762.github.io/nova/service.html?v=0.2.6)
 - [پنل اختصاصی تعمیرگاه](https://arash1762.github.io/nova/workshop.html?v=0.2.6)
+- [مدیریت حساب تعمیرگاه‌ها](https://arash1762.github.io/nova/admin.html)
 - مسیر اصلی پروژه به پنل ثبت سرویس هدایت می‌شود.
 
 ## قابلیت‌ها
