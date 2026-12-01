@@ -93,7 +93,7 @@
 <script>
 (function(){
  "use strict";
- const API="https://arash-ai-os.arash-tavakoli-arta-ba3.workers.dev";
+ const API="https://nova-platform-api.arash-tavakoli-arta-ba3.workers.dev";
  const KEY="nova_dashboard_session";
  const requestedView=new URLSearchParams(location.search).get("view")||"service";
  const view=["service","history","stats","support"].includes(requestedView)?requestedView:"service";
@@ -220,7 +220,7 @@
 <!-- NOVA_POSTHOG_BRIDGE: privacy-first server-side analytics -->
 <script>
 (function () {
-  const endpoint = "https://arash-ai-os.arash-tavakoli-arta-ba3.workers.dev/api/analytics";
+  const endpoint = "https://nova-platform-api.arash-tavakoli-arta-ba3.workers.dev/api/analytics";
   const area = "service";
   const page = "service.html";
   let distinctId = "";
