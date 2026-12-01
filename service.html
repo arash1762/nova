@@ -194,11 +194,23 @@
   let list=records.filter(r=>[r.customer_name,r.customer_phone,r.vehicle_make,r.vehicle_model,r.engine_oil_brand,r.oil_filter_brand].join(" ").toLowerCase().includes(q));
   $("recordsHeading").textContent="سوابق سرویس‌ها";
   $("records").innerHTML=list.length?list.map(r=>{
-   const controls="";
-   const statusLine="";
+   const consented=Number(r.consent_analytics)===1&&Number(r.consent_marketing)===1;
+   const status=String(r.analytics_status||"pending");
+   const statusText=!consented?"رضایت تحلیل بازار ثبت نشده":status==="approved"?"تأییدشده برای تحلیل تجمیعی":status==="rejected"?"ردشده از تحلیل بازار":"در انتظار بررسی";
+   const statusLine='<p>وضعیت تحلیل بازار: '+esc(statusText)+'</p>';
+   const controls=consented&&status==="pending"?'<div class="actions"><button type="button" data-review-id="'+esc(r.id)+'" data-review-status="approved">تأیید برای تحلیل بازار</button><button type="button" data-review-id="'+esc(r.id)+'" data-review-status="rejected" style="background:#3a2530;color:#ffe1e5">رد از تحلیل</button></div>':"";
    return '<article class="record"><strong>'+esc([r.vehicle_make,r.vehicle_model,r.vehicle_year].filter(Boolean).join(" "))+' · '+esc(r.customer_name||"بدون نام")+'</strong><p>'+esc([r.city,r.district,r.service_date,r.odometer_km?fa(r.odometer_km)+" کیلومتر":""].filter(Boolean).join(" · "))+'</p><p>روغن مصرف‌شده: '+esc([r.engine_oil_brand,r.engine_oil_product,r.engine_oil_viscosity,r.engine_oil_liters?r.engine_oil_liters+" لیتر":""].filter(Boolean).join(" / ")||"ثبت نشده")+'</p><p>فیلتر روغن: '+esc(r.oil_filter_brand||"—")+' · فیلتر هوا: '+esc(r.air_filter_brand||"—")+' · فیلتر کابین: '+esc(r.cabin_filter_brand||"—")+'</p>'+statusLine+controls+'</article>';
   }).join(""):'<div class="empty">'+"هنوز سرویسی ثبت نشده است."+'</div>';
  }
+ $("records").addEventListener("click",async e=>{
+  const button=e.target.closest("[data-review-id]");
+  if(!button)return;
+  const id=button.dataset.reviewId,status=button.dataset.reviewStatus;
+  if(!id||!["approved","rejected"].includes(status))return;
+  button.disabled=true;
+  try{await api("/api/dashboard/service-records/review",{method:"POST",body:{id,status}});await loadAll()}
+  catch(err){alert("ثبت تصمیم بررسی انجام نشد: "+err.message);button.disabled=false}
+ });
  $("recordSearch").addEventListener("input",renderRecords);
  $("refreshBtn").addEventListener("click",()=>loadAll().catch(e=>alert(e.message)));
  if(token){loadAll().then(showApp).catch(e=>{if(e.status===401){token="";localStorage.removeItem(KEY)}loginView("نشست معتبر نیست یا ارتباط برقرار نشد. "+e.message)})}else loginView();
