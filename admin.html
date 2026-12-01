@@ -59,7 +59,7 @@ function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 function toast(v){$("toast").textContent=v;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),2600)}
 function fa(v){return Number(v||0).toLocaleString("fa-IR")}
 function date(v){if(!v)return"—";const d=new Date(v.includes("Z")?v:v.replace(" ","T")+"Z");return Number.isNaN(d.getTime())?v:new Intl.DateTimeFormat("fa-IR",{dateStyle:"medium",timeStyle:"short"}).format(d)}
-async function api(path,method="GET",body){const headers={"Content-Type":"application/json"};if(token)headers.Authorization="Bearer "+token;const r=await fetch(API+path,{method,headers,body:body?JSON.stringify(body):undefined,cache:"no-store"});let data={};try{data=await r.json()}catch{}if(!r.ok){const e=new Error(data.error||"خطای ارتباط با سرور");e.status=r.status;throw e}return data}
+async function api(path,method="GET",body){const headers={"Content-Type":"application/json"};if(token)headers.Authorization="Bearer "+token;const r=await fetch(API+path,{method,headers,body:body?JSON.stringify(body):undefined,cache:"no-store"});let data={};try{data=await r.json()}catch{}if(!r.ok){const message=[data.error,data.detail].filter(Boolean).join(" — ")||"خطای ارتباط با سرور";const e=new Error(message);e.status=r.status;throw e}return data}
 function showLogin(msg=""){$("app").classList.add("hidden");$("login").classList.remove("hidden");$("loginError").textContent=msg}
 function showApp(){$("login").classList.add("hidden");$("app").classList.remove("hidden")}
 async function login(password){const r=await api("/api/dashboard/login","POST",{password});token=r.token;localStorage.setItem(KEY,token);await load();showApp()}
