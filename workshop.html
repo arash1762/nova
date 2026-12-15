@@ -188,7 +188,7 @@ let vehicleSearchTimer=null,vehicleCatalogCache=[];
    const data=await response.json();
    if(!response.ok)throw new Error(data.error||"جستجوی کاتالوگ ناموفق بود.");
    vehicleCatalogCache=data.items||[];
-   $("vehicleSearchResults").innerHTML=vehicleCatalogCache.length?vehicleCatalogCache.map((v,i)=>'<button type="button" class="secondary" data-vehicle-index="'+i+'" style="text-align:right;width:100%;margin-bottom:5px">'+esc(v.make)+' '+esc(v.model)+' · '+esc(v.kind)+(v.year_start?' · '+esc(v.year_start)+(v.year_end?' تا '+esc(v.year_end):''):'')+(v.spec_id?' · مشخصات فنی تأییدشده':'')+'</button>').join(""):'<div class="muted">مدلی پیدا نشد؛ می‌توانی نام خودرو را دستی وارد کنی.</div>';
+   $("vehicleSearchResults").innerHTML=vehicleCatalogCache.length?vehicleCatalogCache.map((v,i)=>'<button type="button" class="secondary" data-vehicle-index="'+i+'" style="text-align:right;width:100%;margin-bottom:5px">'+esc(v.make)+' '+esc(v.model)+' · '+esc(v.kind)+(v.year_start?' · '+esc(v.year_start)+(v.year_end?' تا '+esc(v.year_end):''):'')+(v.spec_id?' · مشخصات تأییدشده '+(v.spec_year_from||"؟")+" تا "+(v.spec_year_to||"؟"):'')+'</button>').join(""):'<div class="muted">مدلی پیدا نشد؛ می‌توانی نام خودرو را دستی وارد کنی.</div>';
   }catch(error){$("vehicleSearchResults").innerHTML='<div class="error">'+esc(error.message)+'</div>'}
  }
  $("vehicleSearch").addEventListener("input",()=>{clearTimeout(vehicleSearchTimer);vehicleSearchTimer=setTimeout(searchVehicleCatalog,300)});
@@ -206,7 +206,7 @@ let vehicleSearchTimer=null,vehicleCatalogCache=[];
    if(v.engine_oil_viscosity)$("oilViscosity").value=v.engine_oil_viscosity;
    if(v.gearbox_oil_capacity_l!==null&&v.gearbox_oil_capacity_l!==undefined)$("gearLiters").value=v.gearbox_oil_capacity_l;
    if(v.gearbox_oil_type||v.gearbox_oil_spec)$("gearProduct").value=[v.gearbox_oil_type,v.gearbox_oil_spec].filter(Boolean).join(" · ");
-   $("vehicleSearchResults").innerHTML='<div class="success">مدل و مشخصات فنی تأییدشده انتخاب شد. منبع: <a style="color:var(--cyan)" href="'+esc(v.spec_source_url||"https://vehiclesdb.com")+'" target="_blank" rel="noopener">مشاهده منبع</a></div>';
+   $("vehicleSearchResults").innerHTML='<div class="success">مدل و مشخصات فنی تأییدشده برای بازه '+esc(v.spec_year_from||"نامشخص")+' تا '+esc(v.spec_year_to||"نامشخص")+' انتخاب شد. منبع: <a style="color:var(--cyan)" href="'+esc(v.spec_source_url||"https://vehiclesdb.com")+'" target="_blank" rel="noopener">مشاهده منبع</a></div>';
   }else{
    const modelSource=v.source_name==="VehiclesDB (CC-BY-4.0)"?"https://vehiclesdb.com":v.model_source_url;$("vehicleSearchResults").innerHTML='<div class="muted">مدل انتخاب شد؛ مشخصات فنی این نسخه هنوز تأیید نشده و ظرفیت روغن حدس زده نمی‌شود. منبع شناسایی: <a style="color:var(--cyan)" href="'+esc(modelSource||"https://vehiclesdb.com")+'" target="_blank" rel="noopener">'+esc(v.source_name||"مشاهده منبع")+"</a></div>";
   }
