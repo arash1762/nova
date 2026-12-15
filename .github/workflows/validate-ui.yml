@@ -20,7 +20,9 @@ jobs:
           import re
           for name in ("workshop.html", "inventory.html", "admin.html", "guide.html"):
               html = Path(name).read_text(encoding="utf-8")
-              scripts = re.findall(r"<script(?:\\s[^>]*)?>(.*?)</script>", html, flags=re.I | re.S)
+              scripts = re.findall(r"<script(?:\s[^>]*)?>(.*?)</script\s*>", html, flags=re.I | re.S)
+              if not scripts:
+                  raise SystemExit(f"No inline scripts found in {name}; refusing a false-green validation.")
               for index, script in enumerate(scripts):
                   Path(f"/tmp/{name}.{index}.js").write_text(script, encoding="utf-8")
           PY
