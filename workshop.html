@@ -208,7 +208,7 @@ let vehicleSearchTimer=null,vehicleCatalogCache=[];
    if(v.gearbox_oil_type||v.gearbox_oil_spec)$("gearProduct").value=[v.gearbox_oil_type,v.gearbox_oil_spec].filter(Boolean).join(" · ");
    $("vehicleSearchResults").innerHTML='<div class="success">مدل و مشخصات فنی تأییدشده انتخاب شد. منبع: <a style="color:var(--cyan)" href="'+esc(v.spec_source_url||"https://vehiclesdb.com")+'" target="_blank" rel="noopener">مشاهده منبع</a></div>';
   }else{
-   $("vehicleSearchResults").innerHTML='<div class="muted">مدل انتخاب شد؛ مشخصات فنی این نسخه هنوز در کاتالوگ تأیید نشده. ظرفیت روغن را حدس نمی‌زنیم.</div>';
+   const modelSource=v.source_name==="VehiclesDB (CC-BY-4.0)"?"https://vehiclesdb.com":v.model_source_url;$("vehicleSearchResults").innerHTML='<div class="muted">مدل انتخاب شد؛ مشخصات فنی این نسخه هنوز تأیید نشده و ظرفیت روغن حدس زده نمی‌شود. منبع شناسایی: <a style="color:var(--cyan)" href="'+esc(modelSource||"https://vehiclesdb.com")+'" target="_blank" rel="noopener">'+esc(v.source_name||"مشاهده منبع")+"</a></div>";
   }
  });
 function tehranToday(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tehran",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}
