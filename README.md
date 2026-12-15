@@ -7,7 +7,7 @@
 - [ورود و پنل تعمیرگاه](https://arash1762.github.io/nova/workshop.html?v=0.3.0)
 - [انبار مستقل و ثبت خرید](https://arash1762.github.io/nova/inventory.html?v=0.3.0)
 - [مدیریت حساب تعمیرگاه‌ها](https://arash1762.github.io/nova/admin.html)
-- [راهنمای پایلوت فارسی](./PILOT-GUIDE-FA.md)
+- [راهنمای سریع و جمع‌وجور](https://arash1762.github.io/nova/guide.html) · [نسخه متنی](./PILOT-GUIDE-FA.md)
 
 ## قابلیت‌ها
 - دفتر مشتریان، سوابق سرویس و فاکتور متصل به مشتری
