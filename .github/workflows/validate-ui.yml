@@ -1,0 +1,31 @@
+name: Validate NOVA UI scripts
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "*.html"
+      - ".github/workflows/validate-ui.yml"
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Extract inline scripts
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          for name in ("workshop.html", "inventory.html", "admin.html", "guide.html"):
+              html = Path(name).read_text(encoding="utf-8")
+              scripts = re.findall(r"<script(?:\\s[^>]*)?>(.*?)</script>", html, flags=re.I | re.S)
+              for index, script in enumerate(scripts):
+                  Path(f"/tmp/{name}.{index}.js").write_text(script, encoding="utf-8")
+          PY
+      - name: Check inline JavaScript syntax
+        run: |
+          find /tmp -maxdepth 1 -name '*.html.*.js' -print0 | while IFS= read -r -d '' file; do
+            node --check "$file"
+          done
