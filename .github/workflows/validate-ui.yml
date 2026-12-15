@@ -18,9 +18,13 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           import re
-          for name in ("workshop.html", "inventory.html", "admin.html", "guide.html"):
+          # These application pages must contain executable inline JavaScript.
+          # guide.html is intentionally static documentation and has no script.
+          for name in ("workshop.html", "inventory.html", "admin.html"):
               html = Path(name).read_text(encoding="utf-8")
-              scripts = re.findall(r"<script(?:\\s[^>]*)?>(.*?)</script>", html, flags=re.I | re.S)
+              scripts = re.findall(r"<script(?:\s[^>]*)?>(.*?)</script\s*>", html, flags=re.I | re.S)
+              if not scripts:
+                  raise SystemExit(f"No inline scripts found in {name}; refusing a false-green validation.")
               for index, script in enumerate(scripts):
                   Path(f"/tmp/{name}.{index}.js").write_text(script, encoding="utf-8")
           PY
