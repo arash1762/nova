@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "*.html"
+      - "jalali.js"
+      - "tests/**"
       - ".github/workflows/validate-ui.yml"
 jobs:
   syntax:
@@ -32,3 +34,5 @@ jobs:
           find /tmp -maxdepth 1 -name '*.html.*.js' -print0 | while IFS= read -r -d '' file; do
             node --check "$file"
           done
+      - name: Jalali date module tests
+        run: node --test tests/*.test.mjs
