@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>کارت سرویس دیجیتال | NOVA</title>
+<style>
+:root{color-scheme:dark;font-family:Tahoma,Arial,sans-serif;background:#07111f;color:#eaf1fb}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 85% 0%,#17334c 0,transparent 35%),linear-gradient(145deg,#07111f,#0b1728 65%,#111d2b);padding:24px 14px}
+main{width:min(760px,100%);margin:0 auto}.glass{background:rgba(17,31,49,.78);border:1px solid rgba(164,190,220,.18);box-shadow:0 20px 70px rgba(0,0,0,.28);backdrop-filter:blur(18px);border-radius:22px;padding:22px;margin:14px 0}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{font-size:22px;font-weight:800;letter-spacing:1px;color:#f5c842}.pill{font-size:12px;color:#b8c8d9;border:1px solid #30445a;padding:7px 10px;border-radius:999px}
+h1{font-size:24px;margin:20px 0 8px}h2{font-size:16px;margin:0 0 14px;color:#f4c94a}.muted{color:#9eafc2;font-size:13px;line-height:1.9}.vehicle{font-size:20px;font-weight:700;margin:8px 0 12px}.meta{display:flex;gap:8px;flex-wrap:wrap}.meta span{background:#0b1c2d;border:1px solid #263d55;border-radius:12px;padding:8px 10px;font-size:13px}
+.record{border:1px solid #253b52;border-radius:15px;padding:14px;margin:10px 0;background:rgba(7,17,31,.65)}.record-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.date{color:#f3ca50;font-weight:700}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.item{background:#102238;border-radius:10px;padding:9px;font-size:13px;line-height:1.7}.item b{display:block;color:#9eb4c9;font-size:11px;font-weight:400}.empty,.error{padding:18px;border:1px dashed #344b62;border-radius:14px;text-align:center;color:#aabbd0}.error{color:#ffb5a8;border-color:#80504b}
+footer{text-align:center;color:#758ba2;font-size:11px;padding:12px}
+@media(max-width:480px){body{padding:12px 9px}.glass{padding:16px;border-radius:17px}.grid{grid-template-columns:1fr}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<main>
+<section class="glass">
+<div class="brand"><div class="logo">NOVA</div><span class="pill">کارت سرویس دیجیتال</span></div>
+<h1>سوابق سرویس خودرو</h1>
+<p class="muted">این کارت با QR اختصاصی اتوسرویس صادر شده است. اطلاعات شخصی مشتری و جزئیات مالی در این صفحه نمایش داده نمی‌شود.</p>
+<div id="content" class="muted">در حال دریافت اطلاعات کارت…</div>
+</section>
+<footer>Powered by NOVA · اطلاعات این کارت فقط با QR معتبر و فعال قابل مشاهده است.</footer>
+</main>
+<script>
+(()=>{
+const API="https://nova-platform-api.arash-tavakoli-arta-ba3.workers.dev";
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const fmt=value=>value===null||value===undefined||value===""?"—":Number(value).toLocaleString("fa-IR");
+const date=value=>{const s=String(value||"").slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return esc(s||"—");return new Intl.DateTimeFormat("fa-IR-u-ca-persian",{dateStyle:"medium",timeZone:"Asia/Tehran"}).format(new Date(s+"T12:00:00+03:30"))};
+async function load(){
+ const token=new URLSearchParams(location.search).get("token");
+ if(!token){$("content").innerHTML='<div class="error">لینک کارت معتبر نیست.</div>';return}
+ try{
+  const response=await fetch(API+"/api/public/service-card?token="+encodeURIComponent(token),{method:"GET",cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});
+  const data=await response.json();
+  if(!response.ok||!data.ok||!data.card)throw new Error(data.error||"کارت سرویس در دسترس نیست.");
+  try{history.replaceState(null,"",location.pathname)}catch{}
+  const c=data.card,v=c.vehicle||{};
+  $("content").innerHTML='<div class="meta"><span>'+esc(c.workshop_name)+'</span><span>'+esc(c.workshop_city||"")+'</span></div><div class="vehicle">'+esc(v.make)+' '+esc(v.model)+'</div><div class="meta">'+(v.year?'<span>سال ساخت: '+esc(v.year)+'</span>':"")+(v.plate_masked?'<span>پلاک: '+esc(v.plate_masked)+'</span>':"")+'</div><h2 style="margin-top:24px">سوابق ثبت‌شده</h2>'+(c.records||[]).length?(c.records||[]).map(r=>'<article class="record"><div class="record-head"><span class="date">'+date(r.service_date)+'</span><span class="muted">کارکرد: '+fmt(r.odometer_km)+' کیلومتر</span></div><div class="grid">'+(r.engine_oil_brand||r.engine_oil_product||r.engine_oil_viscosity?'<div class="item"><b>روغن موتور</b>'+esc([r.engine_oil_brand,r.engine_oil_product,r.engine_oil_viscosity].filter(Boolean).join(" · ")||"—")+(r.engine_oil_liters?" · "+esc(r.engine_oil_liters)+" لیتر":"")+'</div>':"")+(r.oil_filter_brand?'<div class="item"><b>فیلتر روغن</b>'+esc(r.oil_filter_brand)+'</div>':"")+(r.air_filter_brand?'<div class="item"><b>فیلتر هوا</b>'+esc(r.air_filter_brand)+'</div>':"")+(r.cabin_filter_brand?'<div class="item"><b>فیلتر کابین</b>'+esc(r.cabin_filter_brand)+'</div>':"")+(r.gearbox_oil_brand||r.gearbox_oil_product||r.gearbox_oil_viscosity?'<div class="item"><b>روغن گیربکس</b>'+esc([r.gearbox_oil_brand,r.gearbox_oil_product,r.gearbox_oil_viscosity].filter(Boolean).join(" · ")||"—")+(r.gearbox_oil_liters?" · "+esc(r.gearbox_oil_liters)+" لیتر":"")+'</div>':"")+(r.next_service_km?'<div class="item"><b>سرویس بعدی</b>'+fmt(r.next_service_km)+' کیلومتر</div>':"")+'</div></article>').join(""):'<div class="empty">هنوز سابقه سرویس دیگری برای این خودرو ثبت نشده است.</div>';
+ }catch(error){$("content").innerHTML='<div class="error">'+esc(error.message||"خطا در دریافت کارت سرویس.")+'</div>'}
+}
+load();
+})();
+</script>
+</body>
+</html>
