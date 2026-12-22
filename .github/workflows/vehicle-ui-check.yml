@@ -1,0 +1,22 @@
+name: Validate vehicle registration UI
+on:
+  push:
+    branches: [feature/vehicle-registration-intelligence]
+  pull_request:
+    branches: [main]
+    paths:
+      - "workshop.html"
+      - "scripts/check-workshop-form.mjs"
+      - ".github/workflows/vehicle-ui-check.yml"
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate vehicle form fields and inline JavaScript
+        run: node scripts/check-workshop-form.mjs
