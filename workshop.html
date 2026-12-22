@@ -225,8 +225,13 @@ async function loadVehicleModels(){
   $("vehicleSpecStatus").textContent=vehicleCatalogCache.length?"مدل متناسب با سازنده انتخاب‌شده را مشخص کن.":"برای این سازنده مدلی در کاتالوگ پیدا نشد؛ سازنده را بررسی کن.";
  }catch(error){$("vehicleModel").innerHTML='<option value="">خطا در دریافت مدل‌ها</option>';$("vehicleSpecStatus").textContent=error.message}
 }
+function clearVehicleRecommendations(){
+ ["oilLiters","oilSpec","oilViscosity","gearLiters","gearProduct","gearViscosity"].forEach(id=>$(id).value="");
+ $("vehicleCatalogId").value="";$("vehicleTrim").value="";$("vehicleEngineCode").value="";
+}
 async function loadVehicleSpecs(){
  const make=$("vehicleMake").value.trim(),model=$("vehicleModel").value,year=plain($("vehicleYear").value);
+ clearVehicleRecommendations();
  $("vehicleSpecVariant").disabled=true;$("vehicleSpecVariant").innerHTML='<option value="">در حال بررسی نسخه‌های فنی…</option>';$("vehicleCatalogId").value="";
  if(!make||!model)return;
  try{
@@ -280,11 +285,15 @@ $("vehicleTransmission").addEventListener("change",()=>{
   if(v.gearbox_oil_type||v.gearbox_oil_spec)$("gearProduct").value=[v.gearbox_oil_type,v.gearbox_oil_spec].filter(Boolean).join(" · ");
   if(v.gearbox_oil_spec)$("gearViscosity").value=v.gearbox_oil_spec;
   $("vehicleSpecStatus").textContent="مشخصات گیربکس بر اساس نسخه‌های تأییدشده اعمال شد؛ برای مشخصات موتور، تیپ دقیق را هم انتخاب کن.";
+ }else if(!matches.length){
+  $("gearLiters").value="";$("gearProduct").value="";$("gearViscosity").value="";
+  $("vehicleCatalogId").value="";
+  $("vehicleSpecStatus").textContent="برای این نوع گیربکس هنوز مشخصات روغن تأییدشده در بانک NOVA وجود ندارد؛ مقدار حدسی نمایش داده نمی‌شود.";
  }else{
   $("vehicleSpecStatus").textContent="برای این نوع گیربکس چند نسخه فنی وجود دارد؛ تیپ / موتور دقیق خودرو را انتخاب کن تا اطلاعات اشتباه اعمال نشود.";
  }
 });
-["vehicleTransmission","oilLiters","oilSpec","oilViscosity","gearLiters","gearProduct","gearViscosity"].forEach(id=>$(id).addEventListener("input",()=>{$("vehicleCatalogId").value=""}));
+["oilLiters","oilSpec","oilViscosity","gearLiters","gearProduct","gearViscosity"].forEach(id=>$(id).addEventListener("input",()=>{$("vehicleCatalogId").value=""}));
 function tehranToday(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tehran",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}
 const jalaliParts=new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn",{timeZone:"UTC",year:"numeric",month:"2-digit",day:"2-digit"});
 function isoToJalali(value){if(!/^\d{4}-\d{2}-\d{2}$/.test(String(value||"")))return "";const [y,m,d]=value.split("-").map(Number);const p=Object.fromEntries(jalaliParts.formatToParts(new Date(Date.UTC(y,m-1,d))).filter(x=>x.type!=="literal").map(x=>[x.type,x.value]));return p.year+"/"+p.month+"/"+p.day}
