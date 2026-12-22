@@ -277,7 +277,12 @@ $("vehicleYear").addEventListener("change",()=>{if($("vehicleModel").value)loadV
 $("vehicleSpecVariant").addEventListener("change",()=>{if($("vehicleSpecVariant").value!=="")applyVehicleSpec($("vehicleSpecVariant").value)});
 $("vehicleTransmission").addEventListener("change",()=>{
  const selected=$("vehicleTransmission").value;if(!selected)return;
- const matches=vehicleSpecCache.filter(v=>String(v.transmission||"").trim()===selected);
+ const matches=vehicleSpecCache.filter(v=>{
+  const type=String(v.transmission||"").trim().toLowerCase();
+  if(selected==="Manual")return type.includes("manual")||type.includes("دستی");
+  if(selected==="Automatic")return type.includes("automatic")||type.includes("auto")||type.includes("al4")||type.includes("اتوماتیک");
+  return type===selected.toLowerCase();
+ });
  if(matches.length===1){const index=vehicleSpecCache.indexOf(matches[0]);$("vehicleSpecVariant").value=String(index);applyVehicleSpec(index);return;}
  const gearboxKeys=new Set(matches.map(v=>[v.gearbox_oil_type||"",v.gearbox_oil_spec||"",v.gearbox_oil_capacity_l??""].join("|")));
  if(matches.length&&gearboxKeys.size===1){
