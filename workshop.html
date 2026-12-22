@@ -87,7 +87,7 @@
 <input id="vehicleEngineCode" type="hidden">
 <div class="field"><label for="vehiclePlate">شماره پلاک</label><input id="vehiclePlate" maxlength="32" autocomplete="off" placeholder="مثلاً ۱۲ ب ۳۴۵ ایران ۶۷"></div>
 <div class="field"><label for="vehicleYear">سال ساخت</label><input id="vehicleYear" inputmode="numeric" data-numeric="integer" placeholder="مثلاً ۱۳۹۸"></div>
-<div class="field"><label for="vehicleTransmission">نوع گیربکس</label><input id="vehicleTransmission" maxlength="60" placeholder="با انتخاب نسخه فنی پیشنهاد می‌شود"></div>
+<div class="field"><label for="vehicleTransmission">نوع گیربکس</label><select id="vehicleTransmission" disabled><option value="">پس از انتخاب نسخه فنی پیشنهاد می‌شود</option></select></div>
 <p class="muted field full">کاتالوگ پایه از VehiclesDB دریافت می‌شود. نوع روغن، گرانروی و حجم فقط در صورت وجود مشخصات فنی تأییدشده پیشنهاد می‌شوند. <a href="https://vehiclesdb.com" target="_blank" rel="noopener" style="color:var(--cyan)">Vehicle data by VehiclesDB</a> · CC-BY 4.0 · <a href="VEHICLE-DATA-NOTICES.md" style="color:var(--cyan)">جزئیات منابع</a></p>
 <div class="field"><label for="odometer">کارکرد (کیلومتر)</label><input id="odometer" inputmode="numeric" data-numeric="integer"></div>
 <div class="field"><label for="serviceDate">تاریخ سرویس (شمسی) *</label><input id="serviceDate" type="text" inputmode="numeric" autocomplete="off" placeholder="۱۴۰۵/۰۹/۲۴" maxlength="10" pattern="[0-9۰-۹٠-٩]{4}[/-][0-9۰-۹٠-٩]{1,2}[/-][0-9۰-۹٠-٩]{1,2}" required><small class="muted">نمونه: ۱۴۰۵/۰۹/۲۴</small></div>
@@ -234,6 +234,9 @@ async function loadVehicleSpecs(){
   const response=await fetch(API+"/api/public/vehicle-catalog?"+params.toString(),{cache:"no-store"});
   const data=await response.json();if(!response.ok)throw new Error(data.error||"مشخصات فنی بارگذاری نشد.");
   vehicleSpecCache=data.items||[];
+  const transmissions=[...new Set(vehicleSpecCache.map(v=>String(v.transmission||"").trim()).filter(Boolean))];
+  $("vehicleTransmission").innerHTML='<option value="">نوع گیربکس را انتخاب کن</option>'+transmissions.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join("");
+  $("vehicleTransmission").disabled=!transmissions.length;
   if(!vehicleSpecCache.length){
    $("vehicleSpecVariant").innerHTML='<option value="">نسخه فنی تأییدشده‌ای موجود نیست</option>';
    $("vehicleSpecStatus").textContent="مدل شناسایی شد؛ برای این نسخه هنوز مشخصات فنی تأییدشده نداریم. مقادیر روغن حدس زده نمی‌شوند.";
@@ -266,6 +269,21 @@ $("vehicleKind").addEventListener("change",()=>{ $("vehicleMakeOptions").innerHT
 $("vehicleModel").addEventListener("change",loadVehicleSpecs);
 $("vehicleYear").addEventListener("change",()=>{if($("vehicleModel").value)loadVehicleSpecs()});
 $("vehicleSpecVariant").addEventListener("change",()=>{if($("vehicleSpecVariant").value!=="")applyVehicleSpec($("vehicleSpecVariant").value)});
+$("vehicleTransmission").addEventListener("change",()=>{
+ const selected=$("vehicleTransmission").value;if(!selected)return;
+ const matches=vehicleSpecCache.filter(v=>String(v.transmission||"").trim()===selected);
+ if(matches.length===1){const index=vehicleSpecCache.indexOf(matches[0]);$("vehicleSpecVariant").value=String(index);applyVehicleSpec(index);return;}
+ const gearboxKeys=new Set(matches.map(v=>[v.gearbox_oil_type||"",v.gearbox_oil_spec||"",v.gearbox_oil_capacity_l??""].join("|")));
+ if(matches.length&&gearboxKeys.size===1){
+  const v=matches[0];
+  if(v.gearbox_oil_capacity_l!==null&&v.gearbox_oil_capacity_l!==undefined)$("gearLiters").value=v.gearbox_oil_capacity_l;
+  if(v.gearbox_oil_type||v.gearbox_oil_spec)$("gearProduct").value=[v.gearbox_oil_type,v.gearbox_oil_spec].filter(Boolean).join(" · ");
+  if(v.gearbox_oil_spec)$("gearViscosity").value=v.gearbox_oil_spec;
+  $("vehicleSpecStatus").textContent="مشخصات گیربکس بر اساس نسخه‌های تأییدشده اعمال شد؛ برای مشخصات موتور، تیپ دقیق را هم انتخاب کن.";
+ }else{
+  $("vehicleSpecStatus").textContent="برای این نوع گیربکس چند نسخه فنی وجود دارد؛ تیپ / موتور دقیق خودرو را انتخاب کن تا اطلاعات اشتباه اعمال نشود.";
+ }
+});
 ["vehicleTransmission","oilLiters","oilSpec","oilViscosity","gearLiters","gearProduct","gearViscosity"].forEach(id=>$(id).addEventListener("input",()=>{$("vehicleCatalogId").value=""}));
 function tehranToday(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tehran",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}
 const jalaliParts=new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn",{timeZone:"UTC",year:"numeric",month:"2-digit",day:"2-digit"});
