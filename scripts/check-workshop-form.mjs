@@ -11,6 +11,7 @@ for(const token of [
   'mode=makes',
   'mode=models',
   'mode:"specs"',
+  'params.set("year",year)',
   'پلاک: ',
   'vehicleSpecCache=[]',
   '$("vehicleTransmission").value=""',
