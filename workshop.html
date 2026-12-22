@@ -230,7 +230,7 @@ async function loadVehicleSpecs(){
  $("vehicleSpecVariant").disabled=true;$("vehicleSpecVariant").innerHTML='<option value="">در حال بررسی نسخه‌های فنی…</option>';$("vehicleCatalogId").value="";
  if(!make||!model)return;
  try{
-  const params=new URLSearchParams({mode:"specs",make,model,limit:"50"});if(year)params.set("year",year);
+  const params=new URLSearchParams({mode:"specs",make,model,limit:"50"});if(year){const numericYear=Number(year);params.set("year",String(numericYear>=1300&&numericYear<=1499?numericYear+621:numericYear));}
   const response=await fetch(API+"/api/public/vehicle-catalog?"+params.toString(),{cache:"no-store"});
   const data=await response.json();if(!response.ok)throw new Error(data.error||"مشخصات فنی بارگذاری نشد.");
   vehicleSpecCache=data.items||[];
