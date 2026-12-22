@@ -226,8 +226,10 @@ async function loadVehicleModels(){
  }catch(error){$("vehicleModel").innerHTML='<option value="">خطا در دریافت مدل‌ها</option>';$("vehicleSpecStatus").textContent=error.message}
 }
 function clearVehicleRecommendations(){
+ vehicleSpecCache=[];
  ["oilLiters","oilSpec","oilViscosity","gearLiters","gearProduct","gearViscosity"].forEach(id=>$(id).value="");
  $("vehicleCatalogId").value="";$("vehicleTrim").value="";$("vehicleEngineCode").value="";
+ $("vehicleTransmission").value="";
 }
 async function loadVehicleSpecs(){
  const make=$("vehicleMake").value.trim(),model=$("vehicleModel").value,year=plain($("vehicleYear").value);
