@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "*.html"
+      - "scripts/**"
       - ".github/workflows/validate-ui.yml"
 jobs:
   syntax:
@@ -32,3 +33,5 @@ jobs:
           find /tmp -maxdepth 1 -name '*.html.*.js' -print0 | while IFS= read -r -d '' file; do
             node --check "$file"
           done
+      - name: Check Jalali service date conversion
+        run: node scripts/check-jalali-date.mjs
