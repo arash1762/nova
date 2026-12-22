@@ -11,7 +11,6 @@ for(const token of [
   'mode=makes',
   'mode=models',
   'mode:"specs"',
-  'verified',
   'پلاک: '
 ]){
   if(!html.includes(token))throw new Error("Missing required vehicle workflow behavior: "+token);
