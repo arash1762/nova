@@ -269,9 +269,9 @@ function applyVehicleSpec(index){
  if(v.gearbox_oil_spec)$("gearViscosity").value=v.gearbox_oil_spec;
  $("vehicleSpecStatus").innerHTML='مشخصات نسخه فنی تأییدشده اعمال شد. منبع: <a style="color:var(--cyan)" href="'+esc(v.source_url||"https://vehiclesdb.com")+'" target="_blank" rel="noopener">مشاهده مرجع</a>';
 }
-$("vehicleMake").addEventListener("input",()=>{clearTimeout(vehicleMakeTimer);$("vehicleCatalogId").value="";$("vehicleModel").disabled=true;vehicleMakeTimer=setTimeout(loadVehicleMakes,250)});
+$("vehicleMake").addEventListener("input",()=>{clearTimeout(vehicleMakeTimer);clearVehicleRecommendations();$("vehicleModel").innerHTML='<option value="">ابتدا سازنده را انتخاب کن</option>';$("vehicleModel").value="";$("vehicleModel").disabled=true;$("vehicleSpecVariant").innerHTML='<option value="">ابتدا مدل را انتخاب کن</option>';$("vehicleSpecVariant").disabled=true;vehicleMakeTimer=setTimeout(loadVehicleMakes,250)});
 $("vehicleMake").addEventListener("change",loadVehicleModels);
-$("vehicleKind").addEventListener("change",()=>{ $("vehicleMakeOptions").innerHTML="";$("vehicleMake").value="";$("vehicleModel").innerHTML='<option value="">ابتدا سازنده را انتخاب کن</option>';$("vehicleModel").disabled=true;$("vehicleSpecVariant").disabled=true;$("vehicleCatalogId").value="";});
+$("vehicleKind").addEventListener("change",()=>{ $("vehicleMakeOptions").innerHTML="";$("vehicleMake").value="";$("vehicleModel").innerHTML='<option value="">ابتدا سازنده را انتخاب کن</option>';$("vehicleModel").disabled=true;$("vehicleSpecVariant").innerHTML='<option value="">ابتدا مدل را انتخاب کن</option>';$("vehicleSpecVariant").disabled=true;clearVehicleRecommendations();$("vehicleTransmission").value="";});
 $("vehicleModel").addEventListener("change",loadVehicleSpecs);
 $("vehicleYear").addEventListener("change",()=>{if($("vehicleModel").value)loadVehicleSpecs()});
 $("vehicleSpecVariant").addEventListener("change",()=>{if($("vehicleSpecVariant").value!=="")applyVehicleSpec($("vehicleSpecVariant").value)});
