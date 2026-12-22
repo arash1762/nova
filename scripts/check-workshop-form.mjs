@@ -11,7 +11,9 @@ for(const token of [
   'mode=makes',
   'mode=models',
   'mode:"specs"',
-  'پلاک: '
+  'پلاک: ',
+  'vehicleSpecCache=[]',
+  '$("vehicleTransmission").value=""'
 ]){
   if(!html.includes(token))throw new Error("Missing required vehicle workflow behavior: "+token);
 }
