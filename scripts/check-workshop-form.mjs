@@ -16,7 +16,7 @@ for(const token of [
 ]){
   if(!html.includes(token))throw new Error("Missing required vehicle workflow behavior: "+token);
 }
-const match=html.match(/<script>([\\s\\S]*?)<\\/script>/);
+const match=html.match(/<script>([\s\S]*?)<\/script>/);
 if(!match)throw new Error("Inline workshop script was not found.");
 const path="/tmp/nova-workshop-inline.js";
 writeFileSync(path,match[1]);
