@@ -220,6 +220,7 @@ async function loadVehicleModels(){
   const response=await fetch(API+"/api/public/vehicle-catalog?mode=models&kind="+encodeURIComponent(kind)+"&make="+encodeURIComponent(make)+"&limit=50",{cache:"no-store"});
   const data=await response.json();if(!response.ok)throw new Error(data.error||"فهرست مدل‌ها بارگذاری نشد.");
   vehicleCatalogCache=data.items||[];
+  if(vehicleCatalogCache.length&&vehicleCatalogCache[0].make)$("vehicleMake").value=vehicleCatalogCache[0].make;
   $("vehicleModel").innerHTML='<option value="">مدل را انتخاب کن</option>'+vehicleCatalogCache.map(x=>'<option value="'+esc(x.model)+'">'+esc(x.model)+(x.year_start?' · '+esc(x.year_start)+(x.year_end?' تا '+esc(x.year_end):''):'')+'</option>').join("");
   $("vehicleModel").disabled=false;
   $("vehicleSpecStatus").textContent=vehicleCatalogCache.length?"مدل متناسب با سازنده انتخاب‌شده را مشخص کن.":"برای این سازنده مدلی در کاتالوگ پیدا نشد؛ سازنده را بررسی کن.";
