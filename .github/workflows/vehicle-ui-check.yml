@@ -1,7 +1,7 @@
 name: Validate vehicle registration UI
 on:
   push:
-    branches: [feature/vehicle-registration-intelligence]
+    branches: [feature/vehicle-registration-intelligence, feature/vehicle-plate-ui]
   pull_request:
     branches: [main]
     paths:
