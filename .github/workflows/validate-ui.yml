@@ -1,6 +1,8 @@
 name: Validate NOVA UI scripts
 # Keep the PR check scoped to changes targeting the production source branch.
 on:
+  push:
+    branches: [feature/vehicle-plate-ui]
   pull_request:
     branches: [main, integration/pilot-candidate]
     paths:
