@@ -3,7 +3,7 @@ on:
   push:
     branches: [feature/vehicle-registration-intelligence, feature/vehicle-plate-ui]
   pull_request:
-    branches: [main]
+    branches: [main, integration/pilot-candidate]
     paths:
       - "workshop.html"
       - "scripts/check-workshop-form.mjs"
