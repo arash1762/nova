@@ -2,7 +2,7 @@ name: Validate NOVA UI scripts
 # Keep the PR check scoped to changes targeting the production source branch.
 on:
   pull_request:
-    branches: [main]
+    branches: [main, integration/pilot-candidate]
     paths:
       - "*.html"
       - "jalali.js"
