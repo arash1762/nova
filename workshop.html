@@ -26,6 +26,41 @@
 .card h2:before{content:"";width:3px;height:15px;border-radius:3px;background:var(--cyan);display:inline-block}
 #serviceHistory .card{border-color:#263b52}
 @media(max-width:520px){.top{margin-bottom:12px}.top .brand{font-size:20px}.card{padding:13px;border-radius:14px}#serviceForm .grid{gap:8px}#serviceForm .actions{bottom:6px}#serviceForm .actions button{flex:1}}
+#deskNav{display:none}
+/* Desktop app shell (>=1024px). Below that the stacked mobile layout is unchanged. */
+@media(min-width:1024px){
+html,body{height:100%}body{overflow:hidden}
+.wrap{max-width:none;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:12px 16px;gap:12px}
+.top{margin:0;flex:none}.foot{display:none}
+#loginCard:not(.hidden){flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;margin:0;padding:24px}
+#loginCard>*{width:100%;max-width:520px}#loginCard>:first-child{margin-top:auto}#loginCard>:last-child{margin-bottom:auto}
+#profileCard:not(.hidden){flex:1;min-height:0;display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:12px}
+#deskNav{display:flex;flex-direction:column;gap:6px;padding:12px;overflow:auto;border:1px solid #263b52;border-radius:15px;background:rgba(13,23,38,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#deskNav button,#deskNav a{display:block;text-align:right;text-decoration:none;font-size:13px;font-weight:700;padding:11px 12px;border-radius:11px;border:1px solid transparent;background:transparent;color:#c3d0df}
+#deskNav button:hover,#deskNav a:hover{background:#142238}
+#deskNav button[aria-current]{background:#163047;border-color:#31607a;color:var(--cyan)}
+#deskNav a{color:var(--muted)}#deskNav a:first-of-type{margin-top:auto}
+#deskMain{min-width:0;overflow:auto;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin}
+#deskMain>.card{flex:none;margin:0;padding:18px}
+body[data-view="overview"] #deskMain>[data-view]:not([data-view~="overview"]),
+body[data-view="service"] #deskMain>[data-view]:not([data-view~="service"]),
+body[data-view="customers"] #deskMain>[data-view]:not([data-view~="customers"]),
+body[data-view="history"] #deskMain>[data-view]:not([data-view~="history"]),
+body[data-view="invoice"] #deskMain>[data-view]:not([data-view~="invoice"]),
+body[data-view="finance"] #deskMain>[data-view]:not([data-view~="finance"]){display:none}
+#deskMain .grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+#deskMain .profile-edit .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#serviceHistory,#customerList,#invoiceList,#expenseList{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));align-items:start}
+#serviceHistory>.muted,#customerList>.muted,#invoiceList>.muted,#expenseList>.muted{grid-column:1/-1}
+#deskMain .muted{font-size:12px}#deskMain label{font-size:11px}
+.compact-metrics{margin-top:0!important}.compact-metrics>h2{font-size:15px}
+#deskMain select,#deskMain textarea{width:100%;min-height:43px;padding:9px 12px;background:#0b1524;color:var(--text);border:1px solid var(--line);border-radius:10px;font:inherit;font-size:13px}
+#deskMain select:disabled{opacity:.55}
+#serviceForm .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#serviceForm .field.full:has(#serviceCustomerSelect),#serviceForm .field.full:has(#vehicleKind),#serviceForm .field.full:has(#vehicleSpecVariant){grid-column:span 2}
+#serviceHistory{margin-top:12px}
+}
+@media(min-width:1600px){#serviceForm .grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -41,6 +76,8 @@
 <div class="notice">برای دریافت حساب اختصاصی تعمیرگاه با پشتیبانی NOVA تماس بگیرید.</div>
 </section>
 <section id="profileCard" class="hidden">
+<nav id="deskNav" aria-label="منوی پنل"><button type="button" data-nav="overview" aria-current="page">داشبورد</button><button type="button" data-nav="service">ثبت سرویس</button><button type="button" data-nav="customers">مشتریان</button><button type="button" data-nav="history">سوابق سرویس</button><button type="button" data-nav="invoice">فاکتور و دریافت</button><button type="button" data-nav="finance">مالی و هزینه‌ها</button><a href="inventory.html">انبار</a><a href="guide.html">راهنما</a></nav>
+<div id="deskMain">
 <div class="card compact-top">
 <div class="profile-head">
 <div><div class="meta"><span class="pill">حساب تعمیرگاه فعال</span><span id="plan" class="muted"></span></div><h1 id="welcome">تنظیمات مجموعه</h1></div>
@@ -59,7 +96,7 @@
 </form>
 </details>
 </div>
-<div class="card" id="customerOffice">
+<div class="card" id="customerOffice" data-view="customers">
 <h2>دفتر مشتریان</h2><p class="muted">مشتری را یک‌بار ثبت کن؛ در مراجعات بعدی از همین دفتر انتخابش کن.</p>
 <div class="field"><label for="customerSearch">جستجوی مشتری</label><input id="customerSearch" placeholder="نام یا شماره موبایل…"></div>
 <div id="customerList" class="list" style="margin-top:12px"></div>
@@ -70,7 +107,7 @@
 <div class="field"><label for="newCustomerPhone">شماره تماس</label><input id="newCustomerPhone" maxlength="40" inputmode="tel"></div>
 <div class="field full"><label for="newCustomerVehicle">خودرو / توضیح</label><input id="newCustomerVehicle" maxlength="160"></div>
 </div><div class="actions"><button id="customerSaveBtn" type="submit">ذخیره در دفتر مشتریان</button><span id="customerMessage" class="success"></span></div></form></details>
-</div><div class="card">
+</div><div class="card" data-view="service">
 <h2>مشخصات مشتری، خودرو و سرویس</h2>
 <p class="muted">اطلاعات هر سرویس به همین تعمیرگاه متصل می‌شود و در سوابق اختصاصی خودتان می‌ماند.</p>
 <form id="serviceForm">
@@ -108,7 +145,7 @@
 <div class="actions"><button id="serviceSaveBtn" type="submit">ثبت سرویس</button><span id="serviceMessage" class="success"></span></div>
 </form>
 </div>
-<div class="card" id="invoiceCard">
+<div class="card" id="invoiceCard" data-view="invoice">
 <h2>فاکتور همین مشتری</h2>
 <form id="invoiceForm">
 <div class="grid">
@@ -135,10 +172,10 @@
 <div class="field"><label for="paymentMethod">روش دریافت</label><select id="paymentMethod"><option value="cash">نقدی</option><option value="card">کارت</option><option value="transfer">انتقال</option><option value="other">سایر</option></select></div>
 </div><div class="actions"><button id="paymentSaveBtn" type="submit">ثبت دریافت وجه</button><span id="paymentMessage" class="success"></span></div></form>
 </div>
-<div class="card"><h2>سوابق سرویس‌های این تعمیرگاه</h2><div class="field"><label for="historySearch">جستجو با پلاک یا نام مشتری</label><input id="historySearch" maxlength="80" autocomplete="off" placeholder="مثلاً ۱۲ ب ۳۴۵ یا نام مشتری"></div><div id="historyMessage" class="muted" role="status"></div><div id="serviceHistory" class="list"><div class="muted">در حال بارگذاری…</div></div></div>
+<div class="card" data-view="history"><h2>سوابق سرویس‌های این تعمیرگاه</h2><div class="field"><label for="historySearch">جستجو با پلاک یا نام مشتری</label><input id="historySearch" maxlength="80" autocomplete="off" placeholder="مثلاً ۱۲ ب ۳۴۵ یا نام مشتری"></div><div id="historyMessage" class="muted" role="status"></div><div id="serviceHistory" class="list"><div class="muted">در حال بارگذاری…</div></div></div>
 
-<div class="card"><h2>مدیریت انبار و خرید</h2><p class="muted">تعریف کالا، ثبت خرید از تأمین‌کننده، بهای خرید، موجودی و اصلاح شمارش در بخش مستقل انجام می‌شود.</p><div class="actions"><a class="link-button" href="inventory.html">ورود به انبار مستقل ←</a></div></div>
-<div class="card">
+<div class="card" data-view="overview"><h2>مدیریت انبار و خرید</h2><p class="muted">تعریف کالا، ثبت خرید از تأمین‌کننده، بهای خرید، موجودی و اصلاح شمارش در بخش مستقل انجام می‌شود.</p><div class="actions"><a class="link-button" href="inventory.html">ورود به انبار مستقل ←</a></div></div>
+<div class="card" data-view="overview finance">
 <h2>فاکتور و سود تعمیرگاه</h2>
 <div class="grid">
 <div><span class="muted">فروش ثبت‌شده</span><h2 id="financeSales">۰</h2></div>
@@ -151,7 +188,7 @@
 </div>
 <p class="muted">همه ارقام به تومان هستند. سود خالص بر اساس فاکتورهای صادرشده، بهای کالاهای متصل به انبار و هزینه‌های ثبت‌شده محاسبه می‌شود؛ خرید انبار جداگانه برای کنترل خروج وجه نمایش داده می‌شود.</p>
 </div>
-<div class="card"><h2>هزینه‌های تعمیرگاه</h2>
+<div class="card" data-view="finance"><h2>هزینه‌های تعمیرگاه</h2>
 <form id="expenseForm"><div class="grid">
 <div class="field"><label for="expenseTitle">عنوان هزینه *</label><input id="expenseTitle" maxlength="140" required></div>
 <div class="field"><label for="expenseCategory">دسته</label><input id="expenseCategory" maxlength="40" value="other"></div>
@@ -161,7 +198,7 @@
 <div class="field full"><label for="expenseNote">یادداشت</label><input id="expenseNote" maxlength="800"></div>
 </div><div class="actions"><button id="expenseSaveBtn" type="submit">ثبت هزینه</button><span id="expenseMessage" class="success"></span></div></form>
 <div id="expenseList" class="list" style="margin-top:12px"></div></div>
-<div class="card compact-metrics" aria-label="خلاصه آمار تعمیرگاه">
+<div class="card compact-metrics" data-view="overview" aria-label="خلاصه آمار تعمیرگاه">
 <h2>خلاصه تعمیرگاه</h2>
 <div class="metrics-grid">
 <div class="metric-item"><span class="muted">سوابق سرویس</span><strong id="metricRecords">۰</strong></div>
@@ -169,10 +206,11 @@
 <div class="metric-item"><span class="muted">کالاهای انبار</span><strong id="metricInventory">۰</strong></div>
 <div class="metric-item"><span class="muted">نیازمند سفارش</span><strong id="metricLowStock">۰</strong></div>
 </div></div>
-<div class="card">
+<div class="card" data-view="overview">
 <h2>مرحله بعدی NOVA</h2>
 <p class="muted">ثبت سرویس، دفتر مشتریان، انبار، هزینه‌ها، فاکتور، دریافت وجه و محاسبه سود و زیان به حساب مستقل تعمیرگاه متصل شده‌اند. اقلامی که در فاکتور به کالاهای انبار وصل شوند، به‌صورت خودکار از موجودی کم می‌شوند. تست نهایی با دو حساب تعمیرگاه هنوز باقی است.</p>
 <div class="notice">اطلاعات ثبت‌شده در این صفحه فقط به همین حساب تعمیرگاه متصل است. مدیر اصلی برای پشتیبانی، دسترسی جداگانه و ثبت‌شده خواهد داشت.</div>
+</div>
 </div>
 </section>
 <div class="foot">NOVA · سامانه مدیریت تعمیرگاه<br>ساده برای تعمیرکار؛ هوشمند در پشت صحنه.</div>
@@ -194,7 +232,10 @@ async function api(path,options){
  if(res.status===401&&token&&path!=="/api/workshop/login"){token="";localStorage.removeItem(KEY);showLogin("نشست منقضی شده؛ دوباره وارد شو.")}
  if(!res.ok){const e=new Error(data.error||"ارتباط با سرور برقرار نشد.");e.status=res.status;throw e}return data;
 }
-function showLogin(message){$("profileCard").classList.add("hidden");$("loginCard").classList.remove("hidden");$("loginMessage").textContent=message||""}
+function showView(name){document.body.dataset.view=name;document.querySelectorAll("#deskNav [data-nav]").forEach(b=>b.dataset.nav===name?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));$("deskMain").scrollTop=0}
+$("deskNav").addEventListener("click",e=>{const b=e.target.closest("[data-nav]");if(b)showView(b.dataset.nav)});
+showView("overview");
+function showLogin(message){showView("overview");$("profileCard").classList.add("hidden");$("loginCard").classList.remove("hidden");$("loginMessage").textContent=message||""}
 function showProfile(w){currentWorkshop=w||{};$("loginCard").classList.add("hidden");$("profileCard").classList.remove("hidden");$("welcome").textContent="خوش آمدی، "+(w.name||"همراه NOVA");$("city").value=w.city||"";$("phone").value=w.phone||"";$("accountUsername").value=w.username||"";$("plan").textContent="طرح: "+(w.plan||"آزمایشی")+(w.trial_expires_at?" · پایان دوره: "+new Intl.DateTimeFormat("fa-IR",{dateStyle:"medium"}).format(new Date(w.trial_expires_at)):"")}
 function digits(v){return String(v??"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))}
 function money(v){return Number(digits(v).replace(/[^0-9]/g,"")||0)}
@@ -342,7 +383,7 @@ $("serviceForm").addEventListener("submit",async e=>{e.preventDefault();$("histo
 $("serviceCustomerSelect").addEventListener("change",()=>{const c=customerCache.find(x=>x.id===$("serviceCustomerSelect").value);$("customerName").value=c?.name||"";$("customerPhone").value=c?.phone||"";});
 $("customerSearch").addEventListener("input",()=>{const q=$("customerSearch").value.trim().toLowerCase();$("customerList").querySelectorAll("[data-customer-id]").forEach(card=>{card.hidden=!card.textContent.toLowerCase().includes(q)});});
 $("customerForm").addEventListener("submit",async e=>{e.preventDefault();$("customerSaveBtn").disabled=true;$("customerMessage").textContent="";try{await api("/api/workshop/customers",{method:"POST",body:{name:$("newCustomerName").value.trim(),phone:digits($("newCustomerPhone").value.trim()),vehicle_note:$("newCustomerVehicle").value.trim()}});$("customerForm").reset();$("customerMessage").textContent="مشتری ثبت شد.";await loadOperations()}catch(err){$("customerMessage").textContent=err.message}finally{$("customerSaveBtn").disabled=false}});
-$("customerList").addEventListener("click",async e=>{const card=e.target.closest("[data-customer-id]");if(!card)return;const selectBtn=e.target.closest("[data-customer-select]");if(selectBtn){$("serviceCustomerSelect").value=card.getAttribute("data-customer-id");$("serviceCustomerSelect").dispatchEvent(new Event("change"));$("serviceForm").scrollIntoView({behavior:"smooth",block:"start"});return;}const btn=e.target.closest("[data-customer-ledger]");if(!btn)return;btn.disabled=true;try{const r=await api("/api/workshop/customers/ledger?id="+encodeURIComponent(card.getAttribute("data-customer-id")));const customer=r.customer;$("customerLedger").classList.remove("hidden");$("customerLedger").innerHTML='<div class="section"><h2>حساب مشتری: '+esc(customer.name)+'</h2><button class="secondary" id="closeCustomerLedger">بستن</button></div><p class="muted">مانده حساب: <b>'+Number(r.balance_toman).toLocaleString("fa-IR")+' تومان</b> · '+esc(customer.phone||"بدون شماره")+'</p>'+(r.invoices.length?r.invoices.map(inv=>'<article class="card" style="padding:10px;margin:8px 0;background:#0b1524"><b>'+esc(inv.invoice_no)+' · '+esc(jalaliDate(inv.invoice_date))+'</b><div class="muted">جمع: '+Number(inv.total_toman).toLocaleString("fa-IR")+' · پرداخت: '+Number(inv.paid_toman).toLocaleString("fa-IR")+' · مانده: '+(Number(inv.total_toman)-Number(inv.paid_toman)).toLocaleString("fa-IR")+' تومان</div>'+r.lines.filter(line=>line.invoice_id===inv.id).map(line=>'<div class="muted">• '+esc(line.title)+' × '+esc(line.quantity)+' · '+Number(line.line_total_toman).toLocaleString("fa-IR")+' تومان</div>').join("")+'</article>').join(""):'<div class="empty">برای این مشتری هنوز فاکتوری ثبت نشده است.</div>');$("closeCustomerLedger").addEventListener("click",()=>$("customerLedger").classList.add("hidden"));$("customerLedger").scrollIntoView({behavior:"smooth",block:"start"})}catch(err){$("customerMessage").textContent=err.message}finally{btn.disabled=false}});
+$("customerList").addEventListener("click",async e=>{const card=e.target.closest("[data-customer-id]");if(!card)return;const selectBtn=e.target.closest("[data-customer-select]");if(selectBtn){$("serviceCustomerSelect").value=card.getAttribute("data-customer-id");$("serviceCustomerSelect").dispatchEvent(new Event("change"));showView("service");$("serviceForm").scrollIntoView({behavior:"smooth",block:"start"});return;}const btn=e.target.closest("[data-customer-ledger]");if(!btn)return;btn.disabled=true;try{const r=await api("/api/workshop/customers/ledger?id="+encodeURIComponent(card.getAttribute("data-customer-id")));const customer=r.customer;$("customerLedger").classList.remove("hidden");$("customerLedger").innerHTML='<div class="section"><h2>حساب مشتری: '+esc(customer.name)+'</h2><button class="secondary" id="closeCustomerLedger">بستن</button></div><p class="muted">مانده حساب: <b>'+Number(r.balance_toman).toLocaleString("fa-IR")+' تومان</b> · '+esc(customer.phone||"بدون شماره")+'</p>'+(r.invoices.length?r.invoices.map(inv=>'<article class="card" style="padding:10px;margin:8px 0;background:#0b1524"><b>'+esc(inv.invoice_no)+' · '+esc(jalaliDate(inv.invoice_date))+'</b><div class="muted">جمع: '+Number(inv.total_toman).toLocaleString("fa-IR")+' · پرداخت: '+Number(inv.paid_toman).toLocaleString("fa-IR")+' · مانده: '+(Number(inv.total_toman)-Number(inv.paid_toman)).toLocaleString("fa-IR")+' تومان</div>'+r.lines.filter(line=>line.invoice_id===inv.id).map(line=>'<div class="muted">• '+esc(line.title)+' × '+esc(line.quantity)+' · '+Number(line.line_total_toman).toLocaleString("fa-IR")+' تومان</div>').join("")+'</article>').join(""):'<div class="empty">برای این مشتری هنوز فاکتوری ثبت نشده است.</div>');$("closeCustomerLedger").addEventListener("click",()=>$("customerLedger").classList.add("hidden"));$("customerLedger").scrollIntoView({behavior:"smooth",block:"start"})}catch(err){$("customerMessage").textContent=err.message}finally{btn.disabled=false}});
 $("expenseForm").addEventListener("submit",async e=>{e.preventDefault();$("expenseSaveBtn").disabled=true;$("expenseMessage").textContent="";try{await api("/api/workshop/expenses",{method:"POST",body:{title:$("expenseTitle").value.trim(),category:$("expenseCategory").value.trim(),amount_toman:money($("expenseAmount").value),expense_date:jalaliToISO($("expenseDate").value),method:$("expenseMethod").value,note:$("expenseNote").value.trim()}});$("expenseForm").reset();$("expenseDate").value=NovaDate.todayJalali();$("expenseCategory").value="other";$("expenseMessage").textContent="هزینه ثبت شد.";await loadOperations()}catch(err){$("expenseMessage").textContent=err.message}finally{$("expenseSaveBtn").disabled=false}});
 $("addInvoiceLine").addEventListener("click",addInvoiceLine);
 $("invoiceList").addEventListener("click",async e=>{const b=e.target.closest("[data-void]");if(!b||!confirm("این فاکتور باطل شود؟ کالاها به انبار برمی‌گردند و وجه دریافتی به‌عنوان برگشتی ثبت می‌شود. این کار قابل بازگشت نیست."))return;b.disabled=true;$("invoiceMessage").textContent="";try{await api("/api/workshop/invoices/void",{method:"POST",body:{invoice_id:b.dataset.void}});await loadOperations();$("invoiceMessage").textContent="فاکتور باطل شد."}catch(err){$("invoiceMessage").textContent=err.message;b.disabled=false}});

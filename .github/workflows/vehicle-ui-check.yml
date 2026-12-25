@@ -1,9 +1,9 @@
 name: Validate vehicle registration UI
 on:
   push:
-    branches: [feature/vehicle-registration-intelligence, feature/vehicle-plate-ui, fix/vehicle-models-stale-response]
+    branches: [feature/vehicle-registration-intelligence, feature/vehicle-plate-ui, fix/vehicle-models-stale-response, ui/desktop-fullscreen]
   pull_request:
-    branches: [main, integration/pilot-candidate, feature/vehicle-plate-ui]
+    branches: [main, integration/pilot-candidate, feature/vehicle-plate-ui, fix/vehicle-models-stale-response]
     paths:
       - "workshop.html"
       - "scripts/check-workshop-form.mjs"
