@@ -1,8 +1,10 @@
 name: Validate NOVA UI scripts
 # Keep the PR check scoped to changes targeting the production source branch.
 on:
+  push:
+    branches: [feature/vehicle-plate-ui, fix/vehicle-models-stale-response]
   pull_request:
-    branches: [main, integration/pilot-candidate]
+    branches: [main, integration/pilot-candidate, feature/vehicle-plate-ui, fix/vehicle-models-stale-response]
     paths:
       - "*.html"
       - "jalali.js"
@@ -13,6 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Record the commit under test
+        run: git rev-parse HEAD | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
