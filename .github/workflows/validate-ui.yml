@@ -4,7 +4,7 @@ on:
   push:
     branches: [feature/vehicle-plate-ui, fix/vehicle-models-stale-response]
   pull_request:
-    branches: [main, integration/pilot-candidate, feature/vehicle-plate-ui]
+    branches: [main, integration/pilot-candidate, feature/vehicle-plate-ui, fix/vehicle-models-stale-response]
     paths:
       - "*.html"
       - "jalali.js"
