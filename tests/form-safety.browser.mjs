@@ -91,6 +91,14 @@ await check("a late catalog answer keeps what the technician typed", async ({ pa
   assert.equal(await page.inputValue("#vehicleTransmission"), "CVT");
 });
 
+await check("choosing the transmission keeps hand-typed gearbox values", async ({ page }) => {
+  await page.fill("#gearViscosity", "75W-90");
+  await page.fill("#gearProduct", "ATF");
+  await page.selectOption("#vehicleTransmission", "CVT");
+  assert.equal(await page.inputValue("#gearViscosity"), "75W-90");
+  assert.equal(await page.inputValue("#gearProduct"), "ATF");
+});
+
 await check("an untouched form still receives the verified spec", async ({ page }) => {
   await pickModel(page);
   await page.selectOption("#vehicleModel", "M1");

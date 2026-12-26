@@ -284,7 +284,7 @@ async function loadVehicleModels(){
 }
 function clearVehicleRecommendations(){
  vehicleSpecCache=[];
- ["oilLiters","oilSpec","oilViscosity","gearLiters","gearProduct","gearViscosity"].forEach(id=>$(id).value="");
+ ["oilLiters","oilSpec","oilViscosity","gearLiters","gearProduct","gearViscosity"].forEach(id=>{$(id).value="";$(id).dataset.typed=""});
  $("vehicleCatalogId").value="";$("vehicleTrim").value="";$("vehicleEngineCode").value="";
  $("vehicleTransmission").value="";
 }
@@ -360,14 +360,14 @@ $("vehicleTransmission").addEventListener("change",()=>{
   if(v.gearbox_oil_spec)$("gearViscosity").value=v.gearbox_oil_spec;
   $("vehicleSpecStatus").textContent="مشخصات گیربکس بر اساس نسخه‌های تأییدشده اعمال شد؛ برای مشخصات موتور، تیپ دقیق را هم انتخاب کن.";
  }else if(!matches.length){
-  $("gearLiters").value="";$("gearProduct").value="";$("gearViscosity").value="";
+  ["gearLiters","gearProduct","gearViscosity"].forEach(id=>{if(!$(id).dataset.typed)$(id).value=""});
   $("vehicleCatalogId").value="";
   $("vehicleSpecStatus").textContent="برای این نوع گیربکس هنوز مشخصات روغن تأییدشده در بانک NOVA وجود ندارد؛ مقدار حدسی نمایش داده نمی‌شود.";
  }else{
   $("vehicleSpecStatus").textContent="برای این نوع گیربکس چند نسخه فنی وجود دارد؛ تیپ / موتور دقیق خودرو را انتخاب کن تا اطلاعات اشتباه اعمال نشود.";
  }
 });
-["oilLiters","oilSpec","oilViscosity","gearLiters","gearProduct","gearViscosity"].forEach(id=>$(id).addEventListener("input",()=>{specEdits++;$("vehicleCatalogId").value=""}));
+["oilLiters","oilSpec","oilViscosity","gearLiters","gearProduct","gearViscosity"].forEach(id=>$(id).addEventListener("input",()=>{$(id).dataset.typed=$(id).value?"1":"";specEdits++;$("vehicleCatalogId").value=""}));
 function tehranToday(){return NovaDate.todayISO()}
 const isoToJalali=NovaDate.isoToJalali,jalaliToISO=NovaDate.jalaliToISO;
 function jalaliDate(value){const iso=String(value||"").slice(0,10);return /^\d{4}-\d{2}-\d{2}$/.test(iso)?isoToJalali(iso):String(value||"—")}
