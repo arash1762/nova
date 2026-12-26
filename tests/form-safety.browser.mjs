@@ -13,7 +13,8 @@ const browser = await chromium.launch();
 const failures = [];
 
 async function open({ file = "workshop.html" } = {}) {
-  const context = await browser.newContext();
+  // narrow viewport: every section is on one page, with or without the desktop menu
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
   const state = { customers: [{ id: "c1", name: "Old Shop Customer", phone: "" }], posts: [], gates: {}, expired: false, errors: [] };
   page.on("pageerror", (e) => state.errors.push(e.message));
