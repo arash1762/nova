@@ -63,7 +63,7 @@
 <script src="jalali.js?v=0.3.1"></script>
 <script>
 (()=>{"use strict";
-const API="https://nova-platform-api.arash-tavakoli-arta-ba3.workers.dev",KEY="nova_workshop_session";
+const API="https://nova-platform-api.arash-tavakoli-arta-ba3.workers.dev",KEY="nova_workshop_session",NOTICE="nova_workshop_notice";
 const $=id=>document.getElementById(id);
 let token=localStorage.getItem(KEY)||"",items=[],suppliers=[],purchaseRows=[];
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -74,7 +74,8 @@ function fa(v){return Number(v||0).toLocaleString("fa-IR")}
 function today(){return NovaDate.todayJalali()}
 function jdate(v){return NovaDate.isoToJalali(v)||String(v||"—")}
 document.addEventListener("input",e=>{if(e.target.matches("[data-numeric]")){const p=e.target.selectionStart,v=digits(e.target.value);if(v!==e.target.value){e.target.value=v;try{e.target.setSelectionRange(p,p)}catch{}}}});
-async function api(path,options){const headers={"Content-Type":"application/json"};if(token)headers.Authorization="Bearer "+token;const res=await fetch(API+path,{method:options?.method||"GET",headers,body:options?.body?JSON.stringify(options.body):undefined,cache:"no-store"});let data={};try{data=await res.json()}catch{}if(res.status===401&&path!=="/api/workshop/login"){token="";localStorage.removeItem(KEY);showLogin("نشست منقضی شده؛ دوباره وارد شو.")}if(!res.ok)throw new Error(data.error||"ارتباط با سرور برقرار نشد.");return data}
+async function api(path,options){const headers={"Content-Type":"application/json"};if(token)headers.Authorization="Bearer "+token;const res=await fetch(API+path,{method:options?.method||"GET",headers,body:options?.body?JSON.stringify(options.body):undefined,cache:"no-store"});let data={};try{data=await res.json()}catch{}if(res.status===401&&path!=="/api/workshop/login"){endSession("نشست منقضی شده؛ دوباره وارد شو.")}if(!res.ok)throw new Error(data.error||"ارتباط با سرور برقرار نشد.");return data}
+function endSession(message){token="";localStorage.removeItem(KEY);try{sessionStorage.setItem(NOTICE,message)}catch{}location.reload()}
 function showLogin(message){$("app").classList.add("hidden");$("loginCard").classList.remove("hidden");$("loginMessage").textContent=message||""}
 function showApp(workshop){$("loginCard").classList.add("hidden");$("app").classList.remove("hidden");$("welcome").textContent="انبار "+(workshop?.name||"تعمیرگاه")}
 function options(list,placeholder){return '<option value="">'+placeholder+'</option>'+list.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("")}
@@ -90,7 +91,9 @@ $("supplierForm").addEventListener("submit",async e=>{e.preventDefault();$("supp
 $("addPurchaseLine").addEventListener("click",addPurchaseLine);
 $("purchaseForm").addEventListener("submit",async e=>{e.preventDefault();$("purchaseSaveBtn").disabled=true;$("purchaseMessage").textContent="";try{const lines=[...document.querySelectorAll(".purchase-row")].map(row=>({item_id:row.querySelector(".purchase-item").value,quantity:digits(row.querySelector(".purchase-qty").value),unit_cost_toman:money(row.querySelector(".purchase-cost").value)}));const r=await api("/api/workshop/inventory/purchases",{method:"POST",body:{supplier_id:$("purchaseSupplier").value||null,document_no:$("purchaseDocument").value.trim(),purchase_date:NovaDate.jalaliToISO($("purchaseDate").value),payment_method:$("purchaseMethod").value,paid_toman:money($("purchasePaid").value),note:$("purchaseNote").value.trim(),items:lines}});$("purchaseMessage").textContent="خرید ثبت شد؛ جمع "+fa(r.purchase.total_toman)+" تومان و مانده "+fa(r.purchase.remaining_toman)+" تومان."; $("purchaseForm").reset();$("purchaseDate").value=today();$("purchasePaid").value="0";$("purchaseLines").innerHTML="";addPurchaseLine();await load()}catch(err){$("purchaseMessage").textContent=err.message}finally{$("purchaseSaveBtn").disabled=false}});
 $("adjustForm").addEventListener("submit",async e=>{e.preventDefault();$("adjustSaveBtn").disabled=true;try{await api("/api/workshop/inventory/movement",{method:"POST",body:{item_id:$("adjustItem").value,movement_type:$("adjustType").value,quantity:digits($("adjustQty").value),note:$("adjustNote").value.trim()}});$("adjustForm").reset();$("adjustMessage").textContent="اصلاح موجودی ثبت شد.";await load()}catch(err){$("adjustMessage").textContent=err.message}finally{$("adjustSaveBtn").disabled=false}});
-$("logoutBtn").addEventListener("click",async()=>{try{await api("/api/workshop/logout",{method:"POST"})}catch{}token="";localStorage.removeItem(KEY);showLogin("از حساب خارج شدی.")});
+$("logoutBtn").addEventListener("click",async()=>{try{await api("/api/workshop/logout",{method:"POST"})}catch{}endSession("از حساب خارج شدی.")});
+let notice="";try{notice=sessionStorage.getItem(NOTICE)||"";sessionStorage.removeItem(NOTICE)}catch{}
+if(notice)showLogin(notice);
 $("purchaseDate").value=today();addPurchaseLine();
 if(token){api("/api/workshop/me").then(r=>{showApp(r.workshop);return load()}).catch(err=>showLogin(err.message))}
 })();
