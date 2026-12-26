@@ -141,6 +141,51 @@ await check("changing the maker in manual mode drops the old model list", async 
   assert.equal(await page.locator('#vehicleModel option[value="M1"]').count(), 0);
 });
 
+await check("choosing a model keeps values typed before it", async ({ page }) => {
+  await page.fill("#oilViscosity", "20W-50");
+  await pickModel(page);
+  await page.selectOption("#vehicleModel", "M1");
+  await settle(page);
+  assert.equal(await page.inputValue("#oilViscosity"), "20W-50");
+  assert.equal(await page.inputValue("#vehicleTransmission"), "Manual");
+  assert.equal(await page.inputValue("#vehicleCatalogId"), "");
+});
+
+await check("a variant picked by hand replaces typed values", async ({ page }) => {
+  await page.fill("#oilViscosity", "20W-50");
+  await pickModel(page);
+  await page.selectOption("#vehicleModel", "M1");
+  await settle(page);
+  await page.selectOption("#vehicleSpecVariant", "0");
+  assert.equal(await page.inputValue("#oilViscosity"), "5W-30");
+  assert.equal(await page.inputValue("#vehicleCatalogId"), "s1");
+});
+
+await check("typed values do not carry over to the next car", async ({ page }) => {
+  await page.fill("#vehicleMake", "First");
+  await page.check("#vehicleModelIsManual");
+  await page.fill("#vehicleModelManual", "Model");
+  await page.fill("#oilViscosity", "20W-50");
+  await page.click("#serviceSaveBtn");
+  await settle(page);
+  assert.equal(await page.inputValue("#oilViscosity"), "");
+  await pickModel(page);
+  await page.selectOption("#vehicleModel", "M1");
+  await settle(page);
+  assert.equal(await page.inputValue("#oilViscosity"), "5W-30");
+});
+
+await check("an inventory form is locked while its save is in flight", async ({ page, hold, state }) => {
+  await page.fill('#supplierForm input[required]', "First Supplier");
+  const release = hold("suppliers:POST");
+  await page.click("#supplierSaveBtn");
+  assert.equal(await page.$eval("#supplierForm", (f) => f.inert), true);
+  release();
+  await settle(page);
+  assert.equal(await page.$eval("#supplierForm", (f) => f.inert), false);
+  assert.ok(state.posts.some((p) => p.path.endsWith("/suppliers")));
+}, { file: "inventory.html" });
+
 for (const file of ["workshop.html", "inventory.html"]) {
   await check(`logout leaves nothing of the old account on ${file}`, async ({ page }) => {
     await page.$$eval("input[type=text], input:not([type])", (els) => { for (const el of els) el.value = "old-account-text"; });
