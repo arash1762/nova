@@ -2,9 +2,9 @@ name: Validate NOVA UI scripts
 # Keep the PR check scoped to changes targeting the production source branch.
 on:
   push:
-    branches: [feature/vehicle-plate-ui, fix/vehicle-models-stale-response]
+    branches: [feature/vehicle-plate-ui, fix/vehicle-models-stale-response, fix/workshop-form-data-loss]
   pull_request:
-    branches: [main, integration/pilot-candidate, feature/vehicle-plate-ui, fix/vehicle-models-stale-response]
+    branches: [main, integration/pilot-candidate, feature/vehicle-plate-ui, fix/vehicle-models-stale-response, release/workshop-pilot-ui]
     paths:
       - "*.html"
       - "jalali.js"
@@ -42,3 +42,18 @@ jobs:
           done
       - name: Jalali date module tests
         run: node --test tests/*.test.mjs
+  form-safety:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Playwright with Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Workshop form data-loss checks (mocked API)
+        run: node tests/form-safety.browser.mjs
