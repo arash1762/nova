@@ -2,9 +2,9 @@ name: Validate NOVA UI scripts
 # Keep the PR check scoped to changes targeting the production source branch.
 on:
   push:
-    branches: [feature/vehicle-plate-ui, fix/vehicle-models-stale-response, ui/desktop-fullscreen, fix/workshop-form-data-loss]
+    branches: [feature/vehicle-plate-ui, fix/vehicle-models-stale-response, ui/desktop-fullscreen, fix/workshop-form-data-loss, fix/gearbox-typed-values]
   pull_request:
-    branches: [main, integration/pilot-candidate, feature/vehicle-plate-ui, fix/vehicle-models-stale-response, release/workshop-pilot-ui]
+    branches: [main, integration/pilot-candidate, feature/vehicle-plate-ui, fix/vehicle-models-stale-response, release/workshop-pilot-ui, ui/desktop-fullscreen]
     paths:
       - "*.html"
       - "jalali.js"
