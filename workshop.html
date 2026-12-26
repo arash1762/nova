@@ -282,7 +282,7 @@ $("serviceHistory").addEventListener("click",async e=>{
     if(!record)throw new Error("سابقه سرویس پیدا نشد؛ فهرست را تازه‌سازی کن.");
     const fullName=String(record.customer_name||"").trim().replace(/[_-]+/g," ");
     if(!String(record.vehicle_plate||"").trim())throw new Error("برای صدور QR ابتدا پلاک خودرو را در سابقه سرویس ثبت کن.");
-    if(fullName.split(/\\s+/).filter(Boolean).length<2)throw new Error("برای صدور QR نام و نام خانوادگی کامل مشتری لازم است.");
+    if(fullName.replace(/\s+/g," ").split(" ").filter(Boolean).length<2)throw new Error("برای صدور QR نام و نام خانوادگی کامل مشتری لازم است.");
     const result=await api("/api/workshop/service-cards",{method:"POST",body:{record_id:recordId}});
     activeServiceQrCardId=result.card_id;
     const link=new URL("service-card.html",location.href);
