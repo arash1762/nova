@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://nova-platform-api.arash-tavakoli-arta-ba3.workers.dev; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://nova-platform-api-staging.arash-tavakoli-arta-ba3.workers.dev; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090f1c">
 <title>NOVA | پنل تعمیرگاه</title>
@@ -227,7 +227,7 @@ body[data-view="finance"] #deskMain>[data-view]:not([data-view~="finance"]){disp
 <script>
 (function(){
 "use strict";
-const API="https://nova-platform-api.arash-tavakoli-arta-ba3.workers.dev";
+const API="https://nova-platform-api-staging.arash-tavakoli-arta-ba3.workers.dev";
 const KEY="nova_workshop_session",NOTICE="nova_workshop_notice";
 const $=id=>document.getElementById(id);
 let token=localStorage.getItem(KEY)||"";
@@ -422,7 +422,7 @@ if(token){loadProfile().catch(err=>{if(err.status===403){token="";localStorage.r
 <!-- NOVA_POSTHOG_BRIDGE: privacy-first server-side analytics -->
 <script>
 (function () {
-  const endpoint = "https://nova-platform-api.arash-tavakoli-arta-ba3.workers.dev/api/analytics";
+  const endpoint = "https://nova-platform-api-staging.arash-tavakoli-arta-ba3.workers.dev/api/analytics";
   const area = "workshop";
   const page = "workshop.html";
   let distinctId = "";
