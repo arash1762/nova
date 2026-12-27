@@ -2,7 +2,7 @@ import {readFileSync, writeFileSync} from "node:fs";
 import {spawnSync} from "node:child_process";
 
 const html=readFileSync(new URL("../workshop.html",import.meta.url),"utf8");
-const required=["vehiclePlate","vehicleMake","vehicleModel","vehicleSpecVariant","vehicleTransmission","vehicleCatalogId"];
+const required=["vehiclePlate","vehicleMake","vehicleModel","vehicleSpecVariant","vehicleTransmission","vehicleCatalogId","vehicleModelManual","vehicleModelIsManual"];
 for(const id of required){
   if(!html.includes('id="'+id+'"'))throw new Error("Missing required vehicle form field: "+id);
 }
