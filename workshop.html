@@ -25,6 +25,11 @@
 .card h2{display:flex;align-items:center;gap:8px}
 .card h2:before{content:"";width:3px;height:15px;border-radius:3px;background:var(--cyan);display:inline-block}
 #serviceHistory .card{border-color:#263b52}
+.catalog-suggestions{display:grid;gap:6px;margin-top:8px;max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:6px;background:rgba(7,17,31,.96)}
+.catalog-suggestion{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:right;padding:10px 12px;border:1px solid transparent;border-radius:9px;background:rgba(255,255,255,.045);color:var(--text);font:inherit;cursor:pointer}
+.catalog-suggestion:hover,.catalog-suggestion:focus-visible{border-color:var(--cyan);background:rgba(90,190,220,.12);outline:none}
+.catalog-suggestion small{color:var(--muted);font-size:11px}
+.catalog-empty{padding:10px;color:var(--muted);font-size:12px}
 @media(max-width:520px){.top{margin-bottom:12px}.top .brand{font-size:20px}.card{padding:13px;border-radius:14px}#serviceForm .grid{gap:8px}#serviceForm .actions{bottom:6px}#serviceForm .actions button{flex:1}}
 #deskNav{display:none}
 /* Desktop app shell (>=1024px). Below that the stacked mobile layout is unchanged. */
@@ -126,7 +131,7 @@ body[data-view="finance"] #deskMain>[data-view]:not([data-view~="finance"]){disp
 <div class="field"><label for="customerName">نام مشتری</label><input id="customerName" maxlength="120" placeholder="نام مشتری"></div>
 <div class="field"><label for="customerPhone">موبایل مشتری</label><input id="customerPhone" maxlength="40" inputmode="tel" placeholder="اختیاری"></div>
 <div class="field full"><label for="vehicleKind">نوع وسیله</label><select id="vehicleKind"><option value="car">خودرو</option><option value="motorcycle">موتورسیکلت</option><option value="moped">موتور سبک</option><option value="van">ون</option><option value="truck">کامیون</option><option value="bus">اتوبوس</option></select></div>
-<div class="field"><label for="vehicleMake">سازنده *</label><input id="vehicleMake" list="vehicleMakeOptions" required maxlength="100" autocomplete="off" placeholder="نام سازنده را جستجو کن…"><datalist id="vehicleMakeOptions"></datalist></div>
+<div class="field"><label for="vehicleMake">سازنده *</label><input id="vehicleMake" required maxlength="100" autocomplete="off" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="vehicleMakeSuggestions" aria-expanded="false" placeholder="نام سازنده را جستجو کن…"><div id="vehicleMakeSuggestions" class="catalog-suggestions hidden" role="listbox" aria-label="پیشنهاد سازنده‌ها"></div></div>
 <div class="field"><label for="vehicleModel">مدل *</label><select id="vehicleModel" required disabled><option value="">ابتدا سازنده را انتخاب کن</option></select><input id="vehicleModelManual" maxlength="100" autocomplete="off" placeholder="نام مدل خودرو را بنویس" aria-label="مدل خودرو (ورود دستی)" hidden><label><input type="checkbox" id="vehicleModelIsManual" style="width:auto"> مدل در فهرست نیست؛ دستی وارد می‌کنم</label></div>
 <div class="field full"><label for="vehicleSpecVariant">تیپ / موتور / نسخه فنی</label><select id="vehicleSpecVariant" disabled><option value="">ابتدا مدل را انتخاب کن</option></select><small class="muted" id="vehicleSpecStatus">مشخصات فنی فقط از داده‌های تأییدشده پیشنهاد می‌شوند.</small></div>
 <input id="vehicleCatalogId" type="hidden">
@@ -262,15 +267,21 @@ function switchModelMode(){
  $("vehicleModelManual").value="";$("vehicleSpecStatus").textContent="مشخصات فنی فقط از داده‌های تأییدشده پیشنهاد می‌شوند.";
  if($("vehicleModel").value)loadVehicleSpecs();else if($("vehicleMake").value.trim())loadVehicleModels();
 }
+function hideMakeSuggestions(){$("vehicleMakeSuggestions").classList.add("hidden");$("vehicleMake").setAttribute("aria-expanded","false")}
+const inMakeField=node=>!!node&&$("vehicleMake").parentElement.contains(node);
 async function loadVehicleMakes(){
  const request=++vehicleMakesRequest;
- const q=$("vehicleMake").value.trim(),kind=$("vehicleKind").value;
- if(q.length<1){$("vehicleMakeOptions").innerHTML="";return}
+ const q=$("vehicleMake").value.trim(),kind=$("vehicleKind").value,list=$("vehicleMakeSuggestions");
+ if(q.length<1){list.innerHTML="";hideMakeSuggestions();return}
  try{
   const response=await fetch(API+"/api/public/vehicle-catalog?mode=makes&kind="+encodeURIComponent(kind)+"&q="+encodeURIComponent(q)+"&limit=30",{cache:"no-store"});
   const data=await response.json();if(request!==vehicleMakesRequest)return;if(!response.ok)throw new Error(data.error||"فهرست سازندگان بارگذاری نشد.");
-  $("vehicleMakeOptions").innerHTML=(data.items||[]).map(x=>'<option value="'+esc(x.make)+'"></option>').join("");
- }catch(error){if(request===vehicleMakesRequest)$("vehicleSpecStatus").textContent=error.message}
+  const items=data.items||[];
+  list.innerHTML=items.length?items.map(x=>'<button type="button" class="catalog-suggestion" role="option" data-make="'+esc(x.make)+'"><strong>'+esc(x.make)+'</strong><small>'+Number(x.model_count||0).toLocaleString("fa-IR")+' مدل</small></button>').join(""):'<div class="catalog-empty">موردی پیدا نشد؛ می‌توانی نام سازنده را دستی وارد کنی.</div>';
+  // a late answer must not reopen the list after the technician has moved on
+  if(!inMakeField(document.activeElement))return;
+  list.classList.remove("hidden");$("vehicleMake").setAttribute("aria-expanded","true");
+ }catch(error){if(request===vehicleMakesRequest){hideMakeSuggestions();$("vehicleSpecStatus").textContent=error.message}}
 }
 async function loadVehicleModels(){
  if(manualModel())return;
@@ -284,6 +295,7 @@ async function loadVehicleModels(){
   const response=await fetch(API+"/api/public/vehicle-catalog?mode=models&kind="+encodeURIComponent(kind)+"&make="+encodeURIComponent(make)+"&limit=50",{cache:"no-store"});
   const data=await response.json();if(request!==vehicleModelsRequest)return;if(!response.ok)throw new Error(data.error||"فهرست مدل‌ها بارگذاری نشد.");
   vehicleCatalogCache=data.items||[];
+  if(new Set(vehicleCatalogCache.map(x=>String(x.make).toLowerCase())).size>1){vehicleCatalogCache=[];$("vehicleModel").innerHTML='<option value="">ابتدا سازنده را انتخاب کن</option>';$("vehicleSpecStatus").textContent="چند سازنده با این نام پیدا شد؛ یکی را از پیشنهادها انتخاب کن.";return}
   if(vehicleCatalogCache.length&&vehicleCatalogCache[0].make)$("vehicleMake").value=vehicleCatalogCache[0].make;
   $("vehicleModel").innerHTML='<option value="">مدل را انتخاب کن</option>'+vehicleCatalogCache.map(x=>'<option value="'+esc(x.model)+'">'+esc(x.model)+(x.year_start?' · '+esc(x.year_start)+(x.year_end?' تا '+esc(x.year_end):''):'')+'</option>').join("");
   $("vehicleModel").disabled=false;
@@ -351,9 +363,23 @@ function applyVehicleSpec(index,chosen=false){
  $("vehicleSpecStatus").innerHTML='مشخصات نسخه فنی تأییدشده اعمال شد. منبع: <a style="color:var(--cyan)" href="'+esc(v.source_url||"https://vehiclesdb.com")+'" target="_blank" rel="noopener">مشاهده مرجع</a>';
 }
 $("vehicleModelIsManual").addEventListener("change",switchModelMode);
+$("vehicleMakeSuggestions").addEventListener("click",e=>{const option=e.target.closest("[data-make]");if(!option)return;clearTimeout(vehicleMakeTimer);vehicleMakesRequest++;$("vehicleMake").value=option.getAttribute("data-make")||"";hideMakeSuggestions();$("vehicleModelIsManual").checked?$("vehicleModelManual").focus():$("vehicleMake").focus();loadVehicleModels()});
+$("vehicleMake").parentElement.addEventListener("keydown",e=>{
+ const list=$("vehicleMakeSuggestions");
+ if(list.classList.contains("hidden"))return;
+ if(e.key==="Escape"){e.preventDefault();hideMakeSuggestions();$("vehicleMake").focus();return}
+ if(e.key!=="ArrowDown"&&e.key!=="ArrowUp")return;
+ const options=[...list.querySelectorAll("[data-make]")];if(!options.length)return;
+ e.preventDefault();
+ const at=options.indexOf(document.activeElement),next=e.key==="ArrowDown"?at+1:at-1;
+ (next<0?$("vehicleMake"):options[Math.min(next,options.length-1)]).focus();
+});
+// close on a completed click or a keyboard exit, after the target of the tap is already decided
+document.addEventListener("click",e=>{if(!inMakeField(e.target))hideMakeSuggestions()});
+document.addEventListener("keyup",e=>{if(e.key==="Tab"&&!inMakeField(document.activeElement))hideMakeSuggestions()});
 $("vehicleMake").addEventListener("input",()=>{clearTimeout(vehicleMakeTimer);vehicleSpecRequest++;vehicleModelsRequest++;vehicleMakesRequest++;if(manualModel()){vehicleMakeTimer=setTimeout(loadVehicleMakes,250);$("vehicleModel").innerHTML='<option value="">ابتدا سازنده را انتخاب کن</option>';$("vehicleModel").disabled=true;return}clearVehicleRecommendations();$("vehicleModel").innerHTML='<option value="">ابتدا سازنده را انتخاب کن</option>';$("vehicleModel").value="";$("vehicleModel").disabled=true;$("vehicleSpecVariant").innerHTML='<option value="">ابتدا مدل را انتخاب کن</option>';$("vehicleSpecVariant").disabled=true;vehicleMakeTimer=setTimeout(loadVehicleMakes,250)});
 $("vehicleMake").addEventListener("change",loadVehicleModels);
-$("vehicleKind").addEventListener("change",()=>{ $("vehicleMakeOptions").innerHTML="";$("vehicleMake").value="";$("vehicleModelManual").value="";vehicleSpecRequest++;vehicleModelsRequest++;vehicleMakesRequest++;$("vehicleModel").innerHTML='<option value="">ابتدا سازنده را انتخاب کن</option>';$("vehicleModel").disabled=true;$("vehicleSpecVariant").innerHTML='<option value="">ابتدا مدل را انتخاب کن</option>';$("vehicleSpecVariant").disabled=true;forgetTyped();clearVehicleRecommendations();});
+$("vehicleKind").addEventListener("change",()=>{ $("vehicleMakeSuggestions").innerHTML="";hideMakeSuggestions();$("vehicleMake").value="";$("vehicleModelManual").value="";vehicleSpecRequest++;vehicleModelsRequest++;vehicleMakesRequest++;$("vehicleModel").innerHTML='<option value="">ابتدا سازنده را انتخاب کن</option>';$("vehicleModel").disabled=true;$("vehicleSpecVariant").innerHTML='<option value="">ابتدا مدل را انتخاب کن</option>';$("vehicleSpecVariant").disabled=true;forgetTyped();clearVehicleRecommendations();});
 $("vehicleModel").addEventListener("change",loadVehicleSpecs);
 $("vehicleYear").addEventListener("change",()=>{if($("vehicleModel").value)loadVehicleSpecs()});
 $("vehicleSpecVariant").addEventListener("change",()=>{if($("vehicleSpecVariant").value!=="")applyVehicleSpec($("vehicleSpecVariant").value,true)});
@@ -386,7 +412,7 @@ $("vehicleTransmission").addEventListener("change",()=>{
 function tehranToday(){return NovaDate.todayISO()}
 const isoToJalali=NovaDate.isoToJalali,jalaliToISO=NovaDate.jalaliToISO;
 function jalaliDate(value){const iso=String(value||"").slice(0,10);return /^\d{4}-\d{2}-\d{2}$/.test(iso)?isoToJalali(iso):String(value||"—")}
-function clearServiceForm(){$("serviceForm").reset();forgetTyped();showModelInput();vehicleSpecRequest++;vehicleModelsRequest++;vehicleMakesRequest++;$("serviceDate").value=isoToJalali(tehranToday());$("vehicleModel").innerHTML='<option value="">ابتدا سازنده را انتخاب کن</option>';$("vehicleModel").disabled=true;$("vehicleSpecVariant").innerHTML='<option value="">ابتدا مدل را انتخاب کن</option>';$("vehicleSpecVariant").disabled=true;$("vehicleTransmission").innerHTML='<option value="">نوع گیربکس را انتخاب کن</option><option value="Manual">دستی</option><option value="Automatic">اتوماتیک</option><option value="CVT">CVT</option><option value="AMT">AMT</option><option value="DCT">DCT</option>';$("vehicleTransmission").disabled=false;$("vehicleCatalogId").value="";$("vehicleTrim").value="";$("vehicleEngineCode").value="";$("vehicleMakeOptions").innerHTML="";vehicleSpecCache=[];$("vehicleSpecStatus").textContent="مشخصات فنی فقط از داده‌های تأییدشده پیشنهاد می‌شوند.";}
+function clearServiceForm(){$("serviceForm").reset();forgetTyped();showModelInput();vehicleSpecRequest++;vehicleModelsRequest++;vehicleMakesRequest++;$("serviceDate").value=isoToJalali(tehranToday());$("vehicleModel").innerHTML='<option value="">ابتدا سازنده را انتخاب کن</option>';$("vehicleModel").disabled=true;$("vehicleSpecVariant").innerHTML='<option value="">ابتدا مدل را انتخاب کن</option>';$("vehicleSpecVariant").disabled=true;$("vehicleTransmission").innerHTML='<option value="">نوع گیربکس را انتخاب کن</option><option value="Manual">دستی</option><option value="Automatic">اتوماتیک</option><option value="CVT">CVT</option><option value="AMT">AMT</option><option value="DCT">DCT</option>';$("vehicleTransmission").disabled=false;$("vehicleCatalogId").value="";$("vehicleTrim").value="";$("vehicleEngineCode").value="";$("vehicleMakeSuggestions").innerHTML="";hideMakeSuggestions();vehicleSpecCache=[];$("vehicleSpecStatus").textContent="مشخصات فنی فقط از داده‌های تأییدشده پیشنهاد می‌شوند.";}
 function renderServiceHistory(records){$("serviceHistory").innerHTML=(records||[]).length?records.map(r=>'<article class="card" style="padding:12px;margin:0;background:#0b1524"><b>'+esc(r.vehicle_make)+' '+esc(r.vehicle_model)+'</b><div class="muted">پلاک: '+esc(r.vehicle_plate||"ثبت نشده")+' · '+esc(jalaliDate(r.service_date))+' · '+esc(r.customer_name||"مشتری ثبت‌نشده")+' · '+esc(r.engine_oil_brand||"بدون ثبت روغن")+' '+esc(r.engine_oil_viscosity)+'</div><div class="muted">کیلومتر: '+esc(r.odometer_km??"—")+' · شماره: '+esc(r.customer_phone||"—")+'</div><button type="button" class="secondary" data-plate-edit="'+esc(r.id)+'" data-plate="'+esc(r.vehicle_plate||"")+'">ویرایش پلاک</button></article>').join(''):'<div class="empty">'+($("historySearch").value.trim()?"سرویسی با این مشخصات پیدا نشد.":"هنوز سرویسی برای این تعمیرگاه ثبت نشده است.")+'</div>'}
 let historyRequest=0;
 async function loadServiceHistory(){const q=$("historySearch").value.trim(),current=++historyRequest;const r=await api("/api/workshop/service-records"+(q?"?q="+encodeURIComponent(q):""));if(current===historyRequest)renderServiceHistory(r.records)}
