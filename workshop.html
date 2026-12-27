@@ -308,7 +308,7 @@ function clearVehicleRecommendations(){
 const SPEC_FIELDS=["oilLiters","oilSpec","oilViscosity","gearLiters","gearProduct","gearViscosity"];
 function forgetTyped(){[...SPEC_FIELDS,"vehicleTransmission"].forEach(id=>$(id).dataset.typed="")}
 // a verified value fills a field unless the technician typed there; picking a variant by hand replaces everything
-function suggest(id,value,chosen){const el=$(id);if(el.dataset.typed&&!chosen)return false;el.value=value;el.dataset.typed="";return true}
+function suggest(id,value,chosen){const el=$(id);if(el.dataset.typed&&el.value.trim()&&!chosen)return false;el.value=value;el.dataset.typed="";return true}
 function loadVehicleSpecs(){vehicleSpecPending=fetchVehicleSpecs();return vehicleSpecPending}
 async function fetchVehicleSpecs(){
  const make=$("vehicleMake").value.trim(),model=$("vehicleModel").value,year=plain($("vehicleYear").value);
@@ -341,7 +341,8 @@ async function fetchVehicleSpecs(){
   $("vehicleSpecVariant").disabled=false;
   $("vehicleSpecStatus").textContent=vehicleSpecCache.length+" نسخه فنی تأییدشده پیدا شد؛ نسخه دقیق خودرو را انتخاب کن.";
   const chosen=vehicleSpecCache.findIndex(v=>v.id===chosenSpec),pick=chosen>=0?chosen:vehicleSpecCache.length===1?0:-1;
-  if(pick>=0&&edits===specEdits){$("vehicleSpecVariant").value=String(pick);applyVehicleSpec(pick)}
+  // Apply verified values field-by-field; preserve only fields the technician actually filled.
+   if(pick>=0){$("vehicleSpecVariant").value=String(pick);applyVehicleSpec(pick)}
  }catch(error){if(request!==vehicleSpecRequest)return;$("vehicleSpecVariant").innerHTML='<option value="">خطا در دریافت مشخصات</option>';$("vehicleSpecStatus").textContent=error.message}
 }
 function applyVehicleSpec(index,chosen=false){
