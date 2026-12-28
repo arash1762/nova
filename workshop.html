@@ -133,14 +133,14 @@ body[data-view="finance"] #deskMain>[data-view]:not([data-view~="finance"]){disp
 <div class="field full"><label for="vehicleKind">نوع وسیله</label><select id="vehicleKind"><option value="car">خودرو</option><option value="motorcycle">موتورسیکلت</option><option value="moped">موتور سبک</option><option value="van">ون</option><option value="truck">کامیون</option><option value="bus">اتوبوس</option></select></div>
 <div class="field"><label for="vehicleMake">سازنده *</label><input id="vehicleMake" required maxlength="100" autocomplete="off" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="vehicleMakeSuggestions" aria-expanded="false" placeholder="نام سازنده را جستجو کن…"><div id="vehicleMakeSuggestions" class="catalog-suggestions hidden" role="listbox" aria-label="پیشنهاد سازنده‌ها"></div></div>
 <div class="field"><label for="vehicleModel">مدل *</label><select id="vehicleModel" required disabled><option value="">ابتدا سازنده را انتخاب کن</option></select><input id="vehicleModelManual" maxlength="100" autocomplete="off" placeholder="نام مدل خودرو را بنویس" aria-label="مدل خودرو (ورود دستی)" hidden><label><input type="checkbox" id="vehicleModelIsManual" style="width:auto"> مدل در فهرست نیست؛ دستی وارد می‌کنم</label></div>
-<div class="field full"><label for="vehicleSpecVariant">تیپ / موتور / نسخه فنی</label><select id="vehicleSpecVariant" disabled><option value="">ابتدا مدل را انتخاب کن</option></select><small class="muted" id="vehicleSpecStatus">مشخصات فنی فقط از داده‌های تأییدشده پیشنهاد می‌شوند.</small></div>
+<div class="field full"><label for="vehicleSpecVariant">تیپ / موتور / نسخه فنی</label><select id="vehicleSpecVariant" disabled><option value="">ابتدا مدل را انتخاب کن</option></select><small class="muted" id="vehicleSpecStatus">مشخصات فنی فقط از داده‌های ثبت‌شده پیشنهاد می‌شوند.</small></div>
 <input id="vehicleCatalogId" type="hidden">
 <input id="vehicleTrim" type="hidden">
 <input id="vehicleEngineCode" type="hidden">
 <div class="field"><label for="vehiclePlate">شماره پلاک</label><input id="vehiclePlate" maxlength="32" autocomplete="off" placeholder="مثلاً ۱۲ ب ۳۴۵ ایران ۶۷"></div>
 <div class="field"><label for="vehicleYear">سال ساخت</label><input id="vehicleYear" inputmode="numeric" data-numeric="integer" placeholder="مثلاً ۱۳۹۸"></div>
 <div class="field"><label for="vehicleTransmission">نوع گیربکس</label><select id="vehicleTransmission"><option value="">نوع گیربکس را انتخاب کن</option><option value="Manual">دستی</option><option value="Automatic">اتوماتیک</option><option value="CVT">CVT</option><option value="AMT">AMT</option><option value="DCT">DCT</option></select></div>
-<p class="muted field full">کاتالوگ پایه از VehiclesDB دریافت می‌شود. نوع روغن، گرانروی و حجم فقط در صورت وجود مشخصات فنی تأییدشده پیشنهاد می‌شوند. <a href="https://vehiclesdb.com" target="_blank" rel="noopener" style="color:var(--cyan)">Vehicle data by VehiclesDB</a> · CC-BY 4.0 · <a href="VEHICLE-DATA-NOTICES.md" style="color:var(--cyan)">جزئیات منابع</a></p>
+<p class="muted field full">کاتالوگ پایه از VehiclesDB دریافت می‌شود. نوع روغن، گرانروی و حجم فقط در صورت وجود مشخصات فنی ثبت‌شده پیشنهاد می‌شوند. <a href="https://vehiclesdb.com" target="_blank" rel="noopener" style="color:var(--cyan)">Vehicle data by VehiclesDB</a> · CC-BY 4.0 · <a href="VEHICLE-DATA-NOTICES.md" style="color:var(--cyan)">جزئیات منابع</a></p>
 <div class="field"><label for="odometer">کارکرد (کیلومتر)</label><input id="odometer" inputmode="numeric" data-numeric="integer"></div>
 <div class="field"><label for="serviceDate">تاریخ سرویس (شمسی) *</label><input id="serviceDate" type="text" inputmode="numeric" autocomplete="off" placeholder="۱۴۰۵/۰۹/۲۴" maxlength="10" pattern="[0-9۰-۹٠-٩]{4}[/-][0-9۰-۹٠-٩]{1,2}[/-][0-9۰-۹٠-٩]{1,2}" required><small class="muted">نمونه: ۱۴۰۵/۰۹/۲۴</small></div>
 <div class="field"><label for="oilBrand">برند روغن موتور</label><input id="oilBrand" maxlength="100"></div>
@@ -191,7 +191,7 @@ body[data-view="finance"] #deskMain>[data-view]:not([data-view~="finance"]){disp
 <div class="field"><label for="paymentMethod">روش دریافت</label><select id="paymentMethod"><option value="cash">نقدی</option><option value="card">کارت</option><option value="transfer">انتقال</option><option value="other">سایر</option></select></div>
 </div><div class="actions"><button id="paymentSaveBtn" type="submit">ثبت دریافت وجه</button><span id="paymentMessage" class="success"></span></div></form>
 </div>
-<div class="card" data-view="overview"><h2>یادآوری سرویس بعدی</h2><p class="muted">سررسیدهای ۱۴ روز آینده و عقب‌افتاده. پیامک از گوشی خودتان و با تأیید شما ارسال می‌شود.</p><div id="reminderList" class="list"></div></div>
+<div class="card" data-view="overview"><h2>یادآوری سرویس بعدی</h2><p class="muted">سررسیدهای تاریخی (۱۴ روز آینده و عقب‌افتاده) و کیلومتری. کارکرد فعلی از مراجعه‌های قبلی برآورد می‌شود. پیامک از گوشی خودتان و با تأیید شما ارسال می‌شود.</p><div id="reminderList" class="list"></div></div>
 <div class="card" data-view="history"><h2>سوابق سرویس‌های این تعمیرگاه</h2><div class="field"><label for="historySearch">جستجو با پلاک یا نام مشتری</label><input id="historySearch" maxlength="80" autocomplete="off" placeholder="مثلاً ۱۲ ب ۳۴۵ یا نام مشتری"></div><div id="historyMessage" class="muted" role="status"></div><div id="serviceHistory" class="list"><div class="muted">در حال بارگذاری…</div></div></div>
 
 <div class="card" data-view="overview"><h2>مدیریت انبار و خرید</h2><p class="muted">تعریف کالا، ثبت خرید از تأمین‌کننده، بهای خرید، موجودی و اصلاح شمارش در بخش مستقل انجام می‌شود.</p><div class="actions"><a class="link-button" href="inventory.html">ورود به انبار مستقل ←</a></div></div>
@@ -269,7 +269,7 @@ function switchModelMode(){
  if($("vehicleCatalogId").value)clearVehicleRecommendations();
  $("vehicleSpecVariant").disabled=true;$("vehicleSpecVariant").innerHTML='<option value="">ابتدا مدل را انتخاب کن</option>';
  if(manualModel()){$("vehicleSpecStatus").textContent="در ورود دستی، مشخصات فنی پیشنهاد نمی‌شود؛ سرویس بدون آن ثبت می‌شود.";return}
- $("vehicleModelManual").value="";$("vehicleSpecStatus").textContent="مشخصات فنی فقط از داده‌های تأییدشده پیشنهاد می‌شوند.";
+ $("vehicleModelManual").value="";$("vehicleSpecStatus").textContent="مشخصات فنی فقط از داده‌های ثبت‌شده پیشنهاد می‌شوند.";
  if($("vehicleModel").value)loadVehicleSpecs();else if($("vehicleMake").value.trim())loadVehicleModels();
 }
 function hideMakeSuggestions(){$("vehicleMakeSuggestions").classList.add("hidden");$("vehicleMake").setAttribute("aria-expanded","false")}
@@ -338,8 +338,8 @@ async function fetchVehicleSpecs(){
   $("vehicleTransmission").value=typedTransmission;
   $("vehicleTransmission").disabled=false;
   if(!vehicleSpecCache.length){
-   $("vehicleSpecVariant").innerHTML='<option value="">نسخه فنی تأییدشده‌ای موجود نیست</option>';
-   $("vehicleSpecStatus").textContent="مدل شناسایی شد؛ برای این نسخه هنوز مشخصات فنی تأییدشده نداریم. مقادیر روغن حدس زده نمی‌شوند.";
+   $("vehicleSpecVariant").innerHTML='<option value="">نسخه فنی ثبت‌شده‌ای موجود نیست</option>';
+   $("vehicleSpecStatus").textContent="مدل شناسایی شد؛ برای این نسخه هنوز مشخصات فنی ثبت‌شده نداریم. مقادیر روغن حدس زده نمی‌شوند.";
    return;
   }
   $("vehicleSpecVariant").innerHTML='<option value="">نسخه موتور / گیربکس را انتخاب کن</option>'+vehicleSpecCache.map((v,i)=>{
@@ -347,7 +347,7 @@ async function fetchVehicleSpecs(){
    return '<option value="'+i+'">'+esc(label)+'</option>';
   }).join("");
   $("vehicleSpecVariant").disabled=false;
-  $("vehicleSpecStatus").textContent=vehicleSpecCache.length+" نسخه فنی تأییدشده پیدا شد؛ نسخه دقیق خودرو را انتخاب کن.";
+  $("vehicleSpecStatus").textContent=vehicleSpecCache.length+" نسخه فنی ثبت‌شده پیدا شد؛ نسخه دقیق خودرو را انتخاب کن.";
   const chosen=vehicleSpecCache.findIndex(v=>v.id===chosenSpec),pick=chosen>=0?chosen:vehicleSpecCache.length===1?0:-1;
   if(pick>=0&&edits===specEdits){$("vehicleSpecVariant").value=String(pick);applyVehicleSpec(pick)}
  }catch(error){if(request!==vehicleSpecRequest)return;$("vehicleSpecVariant").innerHTML='<option value="">خطا در دریافت مشخصات</option>';$("vehicleSpecStatus").textContent=error.message}
@@ -366,7 +366,7 @@ function applyVehicleSpec(index,chosen=false){
  if(v.gearbox_oil_spec)fill("gearViscosity",v.gearbox_oil_spec);
  // as with typing after the fact, a record that differs from the catalog is not linked to it
  if(kept)$("vehicleCatalogId").value="";
- $("vehicleSpecStatus").innerHTML='مشخصات اعمال شد ('+trustLabel(v)+'). منبع: <a style="color:var(--cyan)" href="'+esc(v.source_url||"https://vehiclesdb.com")+'" target="_blank" rel="noopener">مشاهده مرجع</a>';
+ $("vehicleSpecStatus").innerHTML='مشخصات اعمال شد ('+trustLabel(v)+')'+capacityText(v)+'. منبع: <a style="color:var(--cyan)" href="'+esc(v.source_url||"https://vehiclesdb.com")+'" target="_blank" rel="noopener">مشاهده مرجع</a>';
 }
 $("vehicleModelIsManual").addEventListener("change",switchModelMode);
 $("vehicleMakeSuggestions").addEventListener("click",e=>{const option=e.target.closest("[data-make]");if(!option)return;clearTimeout(vehicleMakeTimer);vehicleMakesRequest++;$("vehicleMake").value=option.getAttribute("data-make")||"";hideMakeSuggestions();$("vehicleModelIsManual").checked?$("vehicleModelManual").focus():$("vehicleMake").focus();loadVehicleModels()});
@@ -405,11 +405,11 @@ $("vehicleTransmission").addEventListener("change",()=>{
   if(v.gearbox_oil_capacity_l!==null&&v.gearbox_oil_capacity_l!==undefined)suggest("gearLiters",v.gearbox_oil_capacity_l);
   if(v.gearbox_oil_type||v.gearbox_oil_spec)suggest("gearProduct",[v.gearbox_oil_type,v.gearbox_oil_spec].filter(Boolean).join(" · "));
   if(v.gearbox_oil_spec)suggest("gearViscosity",v.gearbox_oil_spec);
-  $("vehicleSpecStatus").textContent="مشخصات گیربکس بر اساس نسخه‌های تأییدشده اعمال شد؛ برای مشخصات موتور، تیپ دقیق را هم انتخاب کن.";
+  $("vehicleSpecStatus").textContent="مشخصات گیربکس بر اساس نسخه‌های ثبت‌شده اعمال شد؛ برای مشخصات موتور، تیپ دقیق را هم انتخاب کن.";
  }else if(!matches.length){
   ["gearLiters","gearProduct","gearViscosity"].forEach(id=>{if(!$(id).dataset.typed)$(id).value=""});
   $("vehicleCatalogId").value="";
-  $("vehicleSpecStatus").textContent="برای این نوع گیربکس هنوز مشخصات روغن تأییدشده در بانک NOVA وجود ندارد؛ مقدار حدسی نمایش داده نمی‌شود.";
+  $("vehicleSpecStatus").textContent="برای این نوع گیربکس هنوز مشخصات روغن ثبت‌شده در بانک NOVA وجود ندارد؛ مقدار حدسی نمایش داده نمی‌شود.";
  }else{
   $("vehicleSpecStatus").textContent="برای این نوع گیربکس چند نسخه فنی وجود دارد؛ تیپ / موتور دقیق خودرو را انتخاب کن تا اطلاعات اشتباه اعمال نشود.";
  }
@@ -417,20 +417,22 @@ $("vehicleTransmission").addEventListener("change",()=>{
 let lastSpec=null,shopHintRequest=0;
 const TRUST={factory:"رقم کارخانه",workshop:"تأیید تعمیرگاه",estimate:"برآورد؛ کنترل شود"};
 function trustLabel(v){return TRUST[v?.trust_level]||TRUST.estimate}
+function capacityText(v){const f=v.engine_oil_capacity_l,w=v.engine_oil_capacity_without_filter_l;return f==null?"":" · روغن با فیلتر "+esc(f)+(w!=null?"، بدون فیلتر "+esc(w):"")+" لیتر"}
 function specLiters(v){const without=v.engine_oil_capacity_without_filter_l;return $("filterKept").checked&&without!=null?without:v.engine_oil_capacity_l}
 $("filterKept").addEventListener("change",()=>{if(lastSpec&&$("vehicleCatalogId").value===lastSpec.id&&lastSpec.engine_oil_capacity_l!=null)suggest("oilLiters",specLiters(lastSpec),false)});
-async function loadShopHint(){const request=++shopHintRequest,make=$("vehicleMake").value.trim(),model=$(manualModel()?"vehicleModelManual":"vehicleModel").value.trim();$("shopHint").textContent="";if(!make||!model)return;try{const r=await api("/api/workshop/vehicle-history?make="+encodeURIComponent(make)+"&model="+encodeURIComponent(model));if(request!==shopHintRequest||!r.services)return;$("shopHint").textContent="سابقهٔ همین خودرو در تعمیرگاه شما ("+r.services+" سرویس): "+[r.median_liters!=null?"میانهٔ روغن "+r.median_liters+" لیتر":"",r.last_viscosity?"آخرین گرانروی "+r.last_viscosity:"",r.last_oil_filter?"آخرین فیلتر "+r.last_oil_filter:""].filter(Boolean).join(" · ")}catch{}}
-["vehicleModel","vehicleModelManual"].forEach(id=>$(id).addEventListener("change",loadShopHint));
+async function loadShopHint(){const request=++shopHintRequest,make=$("vehicleMake").value.trim(),model=$(manualModel()?"vehicleModelManual":"vehicleModel").value.trim();$("shopHint").textContent="";if(!make||!model)return;const params=new URLSearchParams({make,model});for(const [key,value] of [["plate",$("vehiclePlate").value.trim()],["trim",$("vehicleTrim").value],["engine_code",$("vehicleEngineCode").value],["year",plain($("vehicleYear").value)]])if(value)params.set(key,value);try{const r=await api("/api/workshop/vehicle-history?"+params);if(request!==shopHintRequest||!r.services)return;$("shopHint").textContent=(r.match==="same_car"?"سابقهٔ همین خودرو (همین پلاک)":"سوابق خودروهای مشابه")+" در تعمیرگاه شما ("+r.services+" سرویس): "+[r.median_liters!=null?"میانهٔ روغن "+r.median_liters+" لیتر":"",r.last_viscosity?"آخرین گرانروی "+r.last_viscosity:"",r.last_oil_filter?"آخرین فیلتر "+r.last_oil_filter:""].filter(Boolean).join(" · ")}catch{}}
+["vehicleModel","vehicleModelManual","vehiclePlate","vehicleYear","vehicleSpecVariant"].forEach(id=>$(id).addEventListener("change",()=>setTimeout(loadShopHint)));
 $("serviceForm").addEventListener("reset",()=>{lastSpec=null;shopHintRequest++;$("shopHint").textContent=""});
 ["oilLiters","oilSpec","oilViscosity","gearLiters","gearProduct","gearViscosity"].forEach(id=>$(id).addEventListener("input",()=>{$(id).dataset.typed=$(id).value?"1":"";specEdits++;$("vehicleCatalogId").value=""}));
 function tehranToday(){return NovaDate.todayISO()}
 const isoToJalali=NovaDate.isoToJalali,jalaliToISO=NovaDate.jalaliToISO;
 function jalaliDate(value){const iso=String(value||"").slice(0,10);return /^\d{4}-\d{2}-\d{2}$/.test(iso)?isoToJalali(iso):String(value||"—")}
-function clearServiceForm(){$("serviceForm").reset();forgetTyped();showModelInput();vehicleSpecRequest++;vehicleModelsRequest++;vehicleMakesRequest++;$("serviceDate").value=isoToJalali(tehranToday());$("vehicleModel").innerHTML='<option value="">ابتدا سازنده را انتخاب کن</option>';$("vehicleModel").disabled=true;$("vehicleSpecVariant").innerHTML='<option value="">ابتدا مدل را انتخاب کن</option>';$("vehicleSpecVariant").disabled=true;$("vehicleTransmission").innerHTML='<option value="">نوع گیربکس را انتخاب کن</option><option value="Manual">دستی</option><option value="Automatic">اتوماتیک</option><option value="CVT">CVT</option><option value="AMT">AMT</option><option value="DCT">DCT</option>';$("vehicleTransmission").disabled=false;$("vehicleCatalogId").value="";$("vehicleTrim").value="";$("vehicleEngineCode").value="";$("vehicleMakeSuggestions").innerHTML="";hideMakeSuggestions();vehicleSpecCache=[];$("vehicleSpecStatus").textContent="مشخصات فنی فقط از داده‌های تأییدشده پیشنهاد می‌شوند.";}
+function clearServiceForm(){$("serviceForm").reset();forgetTyped();showModelInput();vehicleSpecRequest++;vehicleModelsRequest++;vehicleMakesRequest++;$("serviceDate").value=isoToJalali(tehranToday());$("vehicleModel").innerHTML='<option value="">ابتدا سازنده را انتخاب کن</option>';$("vehicleModel").disabled=true;$("vehicleSpecVariant").innerHTML='<option value="">ابتدا مدل را انتخاب کن</option>';$("vehicleSpecVariant").disabled=true;$("vehicleTransmission").innerHTML='<option value="">نوع گیربکس را انتخاب کن</option><option value="Manual">دستی</option><option value="Automatic">اتوماتیک</option><option value="CVT">CVT</option><option value="AMT">AMT</option><option value="DCT">DCT</option>';$("vehicleTransmission").disabled=false;$("vehicleCatalogId").value="";$("vehicleTrim").value="";$("vehicleEngineCode").value="";$("vehicleMakeSuggestions").innerHTML="";hideMakeSuggestions();vehicleSpecCache=[];$("vehicleSpecStatus").textContent="مشخصات فنی فقط از داده‌های ثبت‌شده پیشنهاد می‌شوند.";}
 function renderServiceHistory(records){$("serviceHistory").innerHTML=(records||[]).length?records.map(r=>'<article class="card" style="padding:12px;margin:0;background:#0b1524"><b>'+esc(r.vehicle_make)+' '+esc(r.vehicle_model)+'</b><div class="muted">پلاک: '+esc(r.vehicle_plate||"ثبت نشده")+' · '+esc(jalaliDate(r.service_date))+' · '+esc(r.customer_name||"مشتری ثبت‌نشده")+'</div><div class="muted">روغن موتور: '+esc([r.engine_oil_brand,r.engine_oil_product,r.engine_oil_viscosity,r.engine_oil_liters?String(r.engine_oil_liters)+" لیتر":""].filter(Boolean).join(" · ")||"ثبت نشده")+'</div><details style="margin:8px 0"><summary style="cursor:pointer;color:var(--cyan);font-size:11px">مشاهده جزئیات کامل سرویس</summary><div class="muted" style="padding:8px 0">مشتری: '+esc(r.customer_name||"—")+' · تماس: '+esc(r.customer_phone||"—")+'<br>سال: '+esc(r.vehicle_year??"—")+' · تیپ: '+esc(r.vehicle_trim||"—")+' · موتور: '+esc(r.engine_code||"—")+' · گیربکس: '+esc(r.transmission||"—")+'<br>کیلومتر: '+esc(r.odometer_km??"—")+'<br>روغن موتور: '+esc([r.engine_oil_brand,r.engine_oil_product,r.engine_oil_viscosity,r.engine_oil_spec,r.engine_oil_liters?String(r.engine_oil_liters)+" لیتر":""].filter(Boolean).join(" · ")||"—")+'<br>فیلتر روغن: '+esc(r.oil_filter_brand||"—")+' · فیلتر هوا: '+esc(r.air_filter_brand||"—")+' · فیلتر کابین: '+esc(r.cabin_filter_brand||"—")+'<br>روغن گیربکس: '+esc([r.gearbox_oil_brand,r.gearbox_oil_product,r.gearbox_oil_viscosity,r.gearbox_oil_liters?String(r.gearbox_oil_liters)+" لیتر":""].filter(Boolean).join(" · ")||"—")+'<br>توضیحات: '+esc(r.notes||"—")+'</div></details><div class="actions"><button type="button" class="secondary" data-plate-edit="'+esc(r.id)+'" data-plate="'+esc(r.vehicle_plate||"")+'">ویرایش پلاک</button><button type="button" data-invoice-for="'+esc(r.id)+'">فاکتور این سرویس</button></div></article>').join(''):'<div class="empty">'+($("historySearch").value.trim()?"سرویسی با این مشخصات پیدا نشد.":"هنوز سرویسی برای این تعمیرگاه ثبت نشده است.")+'</div>'}
 let historyRequest=0;
-function renderReminders(items){$("reminderList").innerHTML=items.length?items.map(r=>{const text="سلام "+(r.customer_name||"")+"، موعد سرویس "+r.vehicle_make+" "+r.vehicle_model+" شما "+jalaliDate(r.next_due_date)+" است. "+(currentWorkshop?.name||"");return '<article class="card" style="padding:10px;margin:0;background:#0b1524"><b>'+esc(r.customer_name||"مشتری")+' · '+esc(r.vehicle_make)+' '+esc(r.vehicle_model)+'</b><div class="muted">سررسید: '+esc(jalaliDate(r.next_due_date))+(r.next_due_km?' · '+esc(r.next_due_km)+' کیلومتر':'')+'</div><div class="actions"><a class="link-button" href="sms:'+esc(String(r.customer_phone).replace(/[^0-9+]/g,""))+'?&body='+esc(encodeURIComponent(text))+'">نوشتن پیامک</a></div></article>'}).join(""):'<div class="empty">سررسیدی نیست.</div>'}
-async function loadReminders(){try{renderReminders((await api("/api/workshop/reminders")).reminders||[])}catch{$("reminderList").innerHTML='<div class="empty">یادآوری‌ها بارگذاری نشد.</div>'}}
+function reminderCard(r){const car=r.vehicle_make+" "+r.vehicle_model,when=[r.next_due_date?jalaliDate(r.next_due_date):"",r.next_due_km?"کیلومتر "+r.next_due_km:""].filter(Boolean).join(" یا "),text="سلام "+(r.customer_name||"")+"، موعد سرویس "+car+" شما: "+when+". "+(currentWorkshop?.name||"");const state=r.status==="due"?"سررسید شده"+(r.due_by.includes("km")?" (برآورد کارکرد "+r.estimated_km+" کیلومتر)":""):r.status==="km_unknown"?"کیلومتری؛ کارکرد فعلی را از مشتری بپرسید":"هنوز نرسیده (برآورد "+r.estimated_km+" کیلومتر)";return '<article class="card" style="padding:10px;margin:0;background:#0b1524"><b>'+esc(r.customer_name||"مشتری")+' · '+esc(car)+'</b><div class="muted">سرویس بعدی: '+esc(when)+'<br>'+esc(state)+'</div><div class="actions"><a class="link-button" href="sms:'+esc(String(r.customer_phone).replace(/[^0-9+]/g,""))+'?&body='+esc(encodeURIComponent(text))+'">نوشتن پیامک</a></div></article>'}
+function renderReminders(items){$("reminderList").innerHTML=items.length?items.map(reminderCard).join(""):'<div class="empty">سررسیدی نیست.</div>'}
+async function loadReminders(){try{const r=await api("/api/workshop/reminders");renderReminders([...(r.reminders||[]),...(r.upcoming_km||[])])}catch{$("reminderList").innerHTML='<div class="empty">یادآوری‌ها بارگذاری نشد.</div>'}}
 async function loadServiceHistory(){const q=$("historySearch").value.trim(),current=++historyRequest;const r=await api("/api/workshop/service-records"+(q?"?q="+encodeURIComponent(q):""));if(current===historyRequest)renderServiceHistory(r.records)}
 let historyTimer;
 $("historySearch").addEventListener("input",()=>{clearTimeout(historyTimer);historyTimer=setTimeout(()=>loadServiceHistory().then(()=>{$("historyMessage").textContent=""}).catch(err=>{$("historyMessage").textContent=err.message}),300)});
