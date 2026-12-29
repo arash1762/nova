@@ -13,7 +13,7 @@
 main{width:min(760px,100%);margin:0 auto}.glass{background:rgba(17,31,49,.78);border:1px solid rgba(164,190,220,.18);box-shadow:0 20px 70px rgba(0,0,0,.28);backdrop-filter:blur(18px);border-radius:22px;padding:22px;margin:14px 0}
 .brand{display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{font-size:22px;font-weight:800;letter-spacing:1px;color:#f5c842}.pill{font-size:12px;color:#b8c8d9;border:1px solid #30445a;padding:7px 10px;border-radius:999px}
 h1{font-size:24px;margin:20px 0 8px}h2{font-size:16px;margin:0 0 14px;color:#f4c94a}.muted{color:#9eafc2;font-size:13px;line-height:1.9}.vehicle{font-size:20px;font-weight:700;margin:8px 0 12px}.meta{display:flex;gap:8px;flex-wrap:wrap}.meta span{background:#0b1c2d;border:1px solid #263d55;border-radius:12px;padding:8px 10px;font-size:13px}
-.record{border:1px solid #253b52;border-radius:15px;padding:14px;margin:10px 0;background:rgba(7,17,31,.65)}.record-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.date{color:#f3ca50;font-weight:700}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.item{background:#102238;border-radius:10px;padding:9px;font-size:13px;line-height:1.7}.item b{display:block;color:#9eb4c9;font-size:11px;font-weight:400}.empty,.error{padding:18px;border:1px dashed #344b62;border-radius:14px;text-align:center;color:#aabbd0}.error{color:#ffb5a8;border-color:#80504b}
+.record{border:1px solid #253b52;border-radius:15px;padding:14px;margin:10px 0;background:rgba(7,17,31,.65)}.record-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.date{color:#f3ca50;font-weight:700}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.item{background:#102238;border-radius:10px;padding:9px;font-size:13px;line-height:1.7}.item b{display:block;color:#9eb4c9;font-size:11px;font-weight:400}.consent{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.consent button{font:inherit;border-radius:12px;padding:12px 18px;border:1px solid #30445a;background:#102238;color:#eaf1fb;cursor:pointer}.consent button.yes{background:#f5c842;border-color:#f5c842;color:#111;font-weight:700}.consent button:disabled{opacity:.6}.empty,.error{padding:18px;border:1px dashed #344b62;border-radius:14px;text-align:center;color:#aabbd0}.error{color:#ffb5a8;border-color:#80504b}
 footer{text-align:center;color:#758ba2;font-size:11px;padding:12px}
 @media(max-width:480px){body{padding:12px 9px}.glass{padding:16px;border-radius:17px}.grid{grid-template-columns:1fr}h1{font-size:21px}}
 </style>
@@ -35,15 +35,33 @@ const $=id=>document.getElementById(id);
 const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const fmt=value=>value===null||value===undefined||value===""?"—":Number(value).toLocaleString("fa-IR");
 const date=value=>{const s=String(value||"").slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return esc(s||"—");return new Intl.DateTimeFormat("fa-IR-u-ca-persian",{dateStyle:"medium",timeZone:"Asia/Tehran"}).format(new Date(s+"T12:00:00+03:30"))};
+const TERMS="فقط همین سرویس نمایش داده می‌شود: تاریخ، کارکرد، روغن موتور (برند، محصول، گرانروی، لیتر)، برند فیلترهای روغن، هوا و کابین، روغن گیربکس (برند، محصول، گرانروی، لیتر)، موعد سرویس بعدی، نام و شهر تعمیرگاه و سازنده، مدل و سال خودرو. نام، شماره، پلاک، یادداشت و مبلغ نمایش داده نمی‌شود.";
+// Nothing about the service is public until the customer answers here, on their own device.
+function ask(token,c,v){
+ $("content").innerHTML='<div class="meta"><span>'+esc(c.workshop_name)+'</span><span>'+esc(c.workshop_city||"")+'</span></div><div class="vehicle">'+esc(v.make)+' '+esc(v.model)+'</div><p>آیا می‌خواهید کارت دیجیتال سرویس '+date(c.records[0].service_date)+' ساخته شود؟</p><p class="muted">'+TERMS+' هر کسی که این QR را اسکن کند کارت را می‌بیند؛ برای لغو به تعمیرگاه مراجعه کنید.</p><div class="consent"><button type="button" class="yes" data-agree="yes">موافقم</button><button type="button" data-agree="no">نه، نمی‌خواهم</button></div><p id="answer" class="muted" role="status"></p>';
+ $("content").querySelectorAll("[data-agree]").forEach(button=>button.addEventListener("click",async()=>{
+  const agree=button.dataset.agree==="yes",all=$("content").querySelectorAll("[data-agree]");all.forEach(b=>b.disabled=true);
+  try{
+   const data=await send("/api/public/service-card/consent",{token,agree});
+   if(data.status==="active")await load();else $("content").innerHTML='<div class="empty">کارتی ساخته نشد و اطلاعات سرویس شما عمومی نشده است.</div>';
+  }catch(error){$("answer").textContent=error.message||"ثبت پاسخ ناموفق بود؛ دوباره تلاش کنید.";all.forEach(b=>b.disabled=false)}
+ }));
+}
+async function send(path,body){
+ const response=await fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});
+ const data=await response.json();
+ if(!response.ok||!data.ok)throw new Error(data.error||"کارت سرویس در دسترس نیست.");
+ return data;
+}
 async function load(){
  // the token is in the fragment, which browsers never send to the web host
  const token=new URLSearchParams(location.hash.slice(1)).get("t");
  if(!token){$("content").innerHTML='<div class="error">لینک کارت معتبر نیست.</div>';return}
  try{
-  const response=await fetch(API+"/api/public/service-card",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token}),cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});
-  const data=await response.json();
-  if(!response.ok||!data.ok||!data.card)throw new Error(data.error||"کارت سرویس در دسترس نیست.");
+  const data=await send("/api/public/service-card",{token});
+  if(!data.card)throw new Error("کارت سرویس در دسترس نیست.");
   const c=data.card,v=c.vehicle||{};
+  if(data.pending){ask(token,c,v);return}
   $("content").innerHTML='<div class="meta"><span>'+esc(c.workshop_name)+'</span><span>'+esc(c.workshop_city||"")+'</span></div><div class="vehicle">'+esc(v.make)+' '+esc(v.model)+'</div><div class="meta">'+(v.year?'<span>سال ساخت: '+esc(v.year)+'</span>':"")+'</div><h2 style="margin-top:24px">سرویس ثبت‌شده</h2>'+((c.records||[]).length?(c.records||[]).map(r=>'<article class="record"><div class="record-head"><span class="date">'+date(r.service_date)+'</span><span class="muted">کارکرد: '+fmt(r.odometer_km)+' کیلومتر</span></div><div class="grid">'+(r.engine_oil_brand||r.engine_oil_product||r.engine_oil_viscosity||r.engine_oil_liters?'<div class="item"><b>روغن موتور</b>'+esc([r.engine_oil_brand,r.engine_oil_product,r.engine_oil_viscosity].filter(Boolean).join(" · ")||"—")+(r.engine_oil_liters?" · "+esc(r.engine_oil_liters)+" لیتر":"")+'</div>':"")+(r.oil_filter_brand?'<div class="item"><b>فیلتر روغن</b>'+esc(r.oil_filter_brand)+'</div>':"")+(r.air_filter_brand?'<div class="item"><b>فیلتر هوا</b>'+esc(r.air_filter_brand)+'</div>':"")+(r.cabin_filter_brand?'<div class="item"><b>فیلتر کابین</b>'+esc(r.cabin_filter_brand)+'</div>':"")+(r.gearbox_oil_brand||r.gearbox_oil_product||r.gearbox_oil_viscosity||r.gearbox_oil_liters?'<div class="item"><b>روغن گیربکس</b>'+esc([r.gearbox_oil_brand,r.gearbox_oil_product,r.gearbox_oil_viscosity].filter(Boolean).join(" · ")||"—")+(r.gearbox_oil_liters?" · "+esc(r.gearbox_oil_liters)+" لیتر":"")+'</div>':"")+(r.next_due_km||r.next_due_date?'<div class="item"><b>سرویس بعدی</b>'+[r.next_due_date?date(r.next_due_date):"",r.next_due_km?fmt(r.next_due_km)+" کیلومتر":""].filter(Boolean).join(" یا ")+'</div>':"")+'</div></article>').join(""):'<div class="empty">سابقه‌ای برای نمایش وجود ندارد.</div>');
  }catch(error){$("content").innerHTML='<div class="error">'+esc(error.message||"خطا در دریافت کارت سرویس.")+'</div>'}
 }
