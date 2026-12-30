@@ -53,6 +53,8 @@ const sent = [];
 await mockApi(page, sent);
 await page.goto(base + "/workshop.html");
 await page.waitForSelector("#profileCard:not(.hidden)", {timeout: 8000});
+// Show every panel view at once: this test is about date handling, not navigation.
+await page.addStyleTag({content: "#deskMain>[data-view]{display:block!important}"});
 
 const today = await page.evaluate(() => NovaDate.todayJalali());
 for (const id of ["invoiceDate", "paymentDate", "expenseDate", "serviceDate"]) {

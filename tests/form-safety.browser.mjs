@@ -197,18 +197,10 @@ for (const file of ["workshop.html", "inventory.html"]) {
   }, { file });
 }
 
-await check("changing the password signs the workshop out", async ({ page, state }) => {
+await check("the workshop cannot change its own password", async ({ page }) => {
   await page.click("details.profile-edit summary");
-  await page.fill("#currentPassword", "password-123");
-  await page.fill("#newPassword", "another-password-1");
-  await page.fill("#repeatPassword", "another-password-2");
-  await page.click("#passwordBtn");
-  assert.equal(state.posts.filter((p) => p.path.endsWith("/password")).length, 0);
-  await page.fill("#repeatPassword", "another-password-1");
-  await Promise.all([page.waitForEvent("load"), page.click("#passwordBtn")]);
-  await page.waitForSelector("#loginCard", { state: "visible" });
-  assert.match(await page.textContent("#loginMessage"), /رمز تغییر کرد/);
-  assert.equal(await page.evaluate(() => localStorage.getItem("nova_workshop_session")), null);
+  assert.equal(await page.$("#passwordForm"), null);
+  assert.match(await page.textContent("details.profile-edit"), /فقط توسط مدیر/);
 });
 
 await check("an expired session returns to a clean login page", async ({ page, state }) => {
